@@ -26,6 +26,15 @@ services:
     volumes:
       - static:/app/staticfiles
 
+  frontend:
+    build: ./fleetview.app
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"     # App unter http://localhost:8080
+    volumes:
+      - static:/var/www/static:ro
+
 volumes:
   db-data:
   static:
