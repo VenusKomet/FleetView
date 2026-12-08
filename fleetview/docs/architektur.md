@@ -220,7 +220,8 @@ export const LayoutStore = signalStore(
 
 ```ts
 // app.config.ts
-provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+// errorInterceptor außen: sieht erst das Ergebnis, nachdem der authInterceptor bei 401 den Token erneuert hat
+provideHttpClient(withInterceptors([errorInterceptor, authInterceptor])),
 provideTranslateService({
   loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
   lang: 'de',
