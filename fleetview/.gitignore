@@ -10,6 +10,3 @@ fleetview.backend/staticfiles/
 node_modules/
 dist/
 .angular/
-
-#AI
-CLAUDE.md
