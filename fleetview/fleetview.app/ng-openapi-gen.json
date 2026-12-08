@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
+  "input": "http://localhost:8000/api/schema/?format=json",
+  "output": "src/app/core/api",
+  "services": true,
+  "promises": false,
+  "indexFile": true,
+  "removeStaleFiles": true,
+  "endOfLineStyle": "lf"
+}

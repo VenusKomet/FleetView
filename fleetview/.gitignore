@@ -1,0 +1,15 @@
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+fleetview.backend/staticfiles/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+#AI
+CLAUDE.md

@@ -1,0 +1,57 @@
+/*
+ * Globale Styles: Tailwind v4 und die Design-Tokens aus docs/architektur.md (Abschnitt Styling).
+ * Komponenten verwenden nur diese Token-Namen als Tailwind-Klassen (bg-primary, text-ink-muted …),
+ * nie Hex-Werte. Diese Datei ist die einzige Stelle mit Farbwerten.
+ */
+
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Grundfarben */
+  --color-primary: #1f5fad;
+  --color-primary-hover: #194f91;
+  --color-surface: #ffffff;
+  --color-canvas: #f3f5f7;
+  --color-ink: #17202a;
+  --color-ink-muted: #5a6573;
+  --color-line: #e2e6eb;
+
+  /* Seitenleiste (nav) – Zusatztokens, aus dem Entwurf abgeleitet */
+  --color-nav: #16212e;
+  --color-nav-active: #233447;
+  --color-nav-ink: #d3dbe4;
+  --color-nav-ink-muted: #93a1b2;
+  --color-nav-icon-active: #7fb0f0;
+  --color-nav-line: #2b3847;
+  --color-nav-badge: #f2a65a;
+
+  /* Status: Hintergrund und Schrift als Paar */
+  --color-status-free: #e3f4ea;
+  --color-status-free-ink: #1d6b3f;
+  --color-status-use: #e4eefb;
+  --color-status-use-ink: #1f4f8f;
+  --color-status-shop: #fdebd9;
+  --color-status-shop-ink: #8a4208;
+  --color-status-off: #eceef1;
+  --color-status-off-ink: #3e4955;
+  --color-danger: #fce4e4;
+  --color-danger-ink: #a61b1b;
+}
+
+@layer base {
+  html {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  /* Zahlen in Tabellen und Kennzahlen stehen bündig untereinander */
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}

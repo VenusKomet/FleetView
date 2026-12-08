@@ -1,0 +1,14 @@
+{
+  "common": {
+    "app": {
+      "name": "Fuhrpark",
+      "company": "SensorTec Automation GmbH"
+    },
+    "placeholder": {
+      "comingSoon": "Diese Seite folgt in einem späteren Schritt."
+    }
+  },
+  "dashboard": {
+    "title": "Übersicht"
+  }
+}
