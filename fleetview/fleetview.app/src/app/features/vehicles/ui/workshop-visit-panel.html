@@ -1,0 +1,142 @@
+@let f = form();
+<app-side-panel panelId="workshop-visit" [titleKey]="isNew() ? 'vehicles.visit.titleNew' : 'vehicles.visit.titleOpen'"
+  [titleParams]="{ plate: licensePlate() }" (closed)="closed.emit()">
+  <form id="workshop-visit-form" [formGroup]="f" novalidate class="space-y-5" (ngSubmit)="completeVisit.emit()">
+    @if (formErrors().length > 0) {
+      <div role="alert" class="rounded-xl bg-danger px-5 py-4 text-danger-ink">
+        @for (message of formErrors(); track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    }
+
+    <app-form-field fieldId="visit-workshop" labelKey="vehicles.visit.workshop" [control]="f.controls.workshop_id">
+      <select id="visit-workshop" formControlName="workshop_id" aria-describedby="visit-workshop-message"
+        class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+        <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+        @for (workshop of workshops(); track workshop.id) {
+          <option [ngValue]="workshop.id">{{ workshop.name }}, {{ workshop.city }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <app-form-field fieldId="visit-start" labelKey="vehicles.visit.from" [control]="f.controls.start_date">
+        <input id="visit-start" type="date" formControlName="start_date" aria-describedby="visit-start-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+      <app-form-field fieldId="visit-end" labelKey="vehicles.visit.to" hintKey="vehicles.visit.hints.to" [control]="f.controls.end_date">
+        <input id="visit-end" type="date" formControlName="end_date" aria-describedby="visit-end-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+      <app-form-field fieldId="visit-mileage" labelKey="vehicles.visit.mileage" [control]="f.controls.mileage">
+        <input id="visit-mileage" type="number" inputmode="numeric" min="0" formControlName="mileage" aria-describedby="visit-mileage-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+    </div>
+
+    <!-- Positionen -->
+    <section aria-labelledby="visit-items-title">
+      <div class="flex items-center justify-between gap-4">
+        <h3 id="visit-items-title" class="text-lg font-semibold text-ink">{{ 'vehicles.visit.items' | translate }}</h3>
+        <button type="button" class="min-h-11 rounded-lg border border-line bg-surface px-4 font-semibold text-ink hover:bg-canvas" (click)="addItem.emit()">
+          {{ 'vehicles.visit.addItem' | translate }}
+        </button>
+      </div>
+      <ul class="mt-3 space-y-2" formArrayName="items">
+        @for (item of f.controls.items.controls; track item; let i = $index) {
+          <li [formGroupName]="i" class="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[11rem_1fr_7rem_auto]">
+            <label [for]="'visit-item-' + i + '-type'" class="sr-only">{{ 'vehicles.visit.itemType' | translate: { n: i + 1 } }}</label>
+            <select [id]="'visit-item-' + i + '-type'" formControlName="service_type_id"
+              class="col-span-2 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink sm:col-span-1"
+              [attr.aria-invalid]="item.controls.service_type_id.invalid && item.controls.service_type_id.touched ? true : null">
+              <option [ngValue]="null" disabled>{{ 'vehicles.visit.itemTypePlaceholder' | translate }}</option>
+              @for (type of serviceTypes(); track type.id) {
+                <option [ngValue]="type.id">{{ type.name }}</option>
+              }
+            </select>
+            <label [for]="'visit-item-' + i + '-description'" class="sr-only">{{ 'vehicles.visit.itemDescription' | translate: { n: i + 1 } }}</label>
+            <input [id]="'visit-item-' + i + '-description'" formControlName="description" maxlength="200"
+              [placeholder]="'vehicles.visit.itemDescriptionPlaceholder' | translate"
+              class="col-span-2 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink sm:col-span-1" />
+            <label [for]="'visit-item-' + i + '-cost'" class="sr-only">{{ 'vehicles.visit.itemCost' | translate: { n: i + 1 } }}</label>
+            <input [id]="'visit-item-' + i + '-cost'" type="number" inputmode="decimal" min="0" step="0.01" formControlName="cost"
+              [placeholder]="'vehicles.visit.itemCostPlaceholder' | translate"
+              [attr.aria-invalid]="item.controls.cost.invalid && item.controls.cost.touched ? true : null"
+              class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-right text-ink" />
+            <button type="button" class="inline-flex size-11 items-center justify-center rounded-lg text-ink-muted hover:bg-canvas hover:text-danger-ink"
+              [attr.aria-label]="'vehicles.visit.removeItem' | translate: { n: i + 1 }" (click)="removeItem.emit(i)">
+              <app-icon name="trash" />
+            </button>
+          </li>
+        }
+      </ul>
+      @if (f.controls.items.touched && f.controls.items.invalid) {
+        <p class="mt-2 text-sm text-danger-ink">{{ 'vehicles.visit.hints.itemInvalid' | translate }}</p>
+      }
+      <div class="mt-3 flex justify-between border-t-2 border-line pt-3 text-lg font-semibold text-ink">
+        <span>{{ 'vehicles.visit.total' | translate }}</span>
+        <span>{{ total() | currency: 'EUR' }}</span>
+      </div>
+    </section>
+
+    <!-- Mit diesem Besuch erledigt -->
+    @if (appointments().length > 0) {
+      <fieldset>
+        <legend class="text-lg font-semibold text-ink">{{ 'vehicles.visit.completes' | translate }}</legend>
+        <div class="mt-3 space-y-2">
+          @for (entry of appointments(); track entry.due.appointment.id) {
+            @let a = entry.due.appointment;
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line px-4 py-3 hover:bg-canvas"
+              [class.border-primary]="entry.checked">
+              <input type="checkbox" class="mt-1 size-5 shrink-0 accent-primary" [checked]="entry.checked" (change)="toggleAppointment.emit(a.id)" />
+              <span>
+                <span class="block font-semibold text-ink">
+                  {{ a.service_type.name }} ·
+                  @if (a.due_date && a.due_mileage != null) {
+                    {{ 'vehicles.visit.dueBoth' | translate: { date: (a.due_date | date: 'dd.MM.yyyy'), km: (a.due_mileage | number) } }}
+                  } @else if (a.due_date) {
+                    {{ 'vehicles.visit.dueDate' | translate: { date: (a.due_date | date: 'dd.MM.yyyy') } }}
+                  } @else {
+                    {{ 'vehicles.visit.dueKm' | translate: { km: (a.due_mileage | number) } }}
+                  }
+                </span>
+                <span class="block text-sm text-ink-muted">
+                  @if (!entry.checked) {
+                    {{ 'vehicles.visit.onlyIfDone' | translate }}
+                  } @else if (entry.followUp; as next) {
+                    @if (next.due_date && next.due_mileage != null) {
+                      {{ 'vehicles.visit.followUpBoth' | translate: { date: (next.due_date | date: 'dd.MM.yyyy'), km: (next.due_mileage | number) } }}
+                    } @else if (next.due_date) {
+                      {{ 'vehicles.visit.followUpDate' | translate: { date: (next.due_date | date: 'dd.MM.yyyy') } }}
+                    } @else {
+                      {{ 'vehicles.visit.followUpKm' | translate: { km: (next.due_mileage | number) } }}
+                    }
+                  } @else {
+                    {{ 'vehicles.visit.noFollowUp' | translate }}
+                  }
+                </span>
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+    }
+
+    <app-form-field fieldId="visit-notes" labelKey="vehicles.visit.notes" [optional]="true" [control]="f.controls.notes">
+      <textarea id="visit-notes" formControlName="notes" rows="3" aria-describedby="visit-notes-message"
+        class="block w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink"></textarea>
+    </app-form-field>
+  </form>
+
+  <ng-container panelFooter>
+    <button type="button" [disabled]="saving()" class="min-h-11 rounded-lg border border-line bg-surface px-5 font-semibold text-ink hover:bg-canvas disabled:opacity-60"
+      (click)="saveDraft.emit()">
+      {{ 'vehicles.visit.saveDraft' | translate }}
+    </button>
+    <button type="submit" form="workshop-visit-form" [disabled]="saving()"
+      class="min-h-11 rounded-lg bg-primary px-5 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60">
+      {{ (saving() ? 'common.actions.saving' : 'vehicles.visit.complete') | translate }}
+    </button>
+  </ng-container>
+</app-side-panel>

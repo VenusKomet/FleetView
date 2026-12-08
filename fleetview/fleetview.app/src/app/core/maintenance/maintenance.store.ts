@@ -58,6 +58,15 @@ export const MaintenanceStore = signalStore(
       later: computed(() => due().filter((d) => d.group === 'later')),
       /** Zahl an „Wartung & Termine“ in der Seitenleiste */
       attentionCount: computed(() => overdue().length + dueIn30Days().length),
+      /** alle offenen Termine je Fahrzeug-ID, dringendste zuerst */
+      dueByVehicle: computed(() => {
+        const map = new Map<number, AppointmentDue[]>();
+        const rank = { overdue: 0, soon: 1, later: 2 } as const;
+        for (const d of [...due()].sort((a, b) => rank[a.group] - rank[b.group] || compareDue(a, b))) {
+          map.set(d.appointment.vehicle.id, [...(map.get(d.appointment.vehicle.id) ?? []), d]);
+        }
+        return map;
+      }),
       /** dringendster Termin je Fahrzeug-ID */
       nextByVehicle: computed(() => {
         const map = new Map<number, AppointmentDue>();

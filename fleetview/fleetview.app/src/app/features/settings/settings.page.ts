@@ -2,25 +2,27 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, i
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { ServiceTypeRequest } from '../../core/api/models';
+import { ServiceTypeRequest, WorkshopRequest } from '../../core/api/models';
 import { ApiError } from '../../core/http/api-error';
 import { MasterDataStore, SaveResult } from '../../core/master-data/master-data.store';
 import { TabItem, TabsComponent } from '../../shared/ui/tabs/tabs';
 import { ServiceTypesTabComponent } from './ui/service-types-tab';
 import { CatalogDraft, VehicleCatalogTabComponent } from './ui/vehicle-catalog-tab';
+import { WorkshopsTabComponent } from './ui/workshops-tab';
 
 const TABS: readonly TabItem[] = [
   { id: 'fahrzeugdaten', labelKey: 'settings.tabs.vehicleData' },
   { id: 'leistungsarten', labelKey: 'settings.tabs.serviceTypes' },
+  { id: 'werkstaetten', labelKey: 'settings.tabs.workshops' },
 ];
 
 /** Was gerade hinzugefügt wird (nur eins zur Zeit, über alle Tabs) */
-type Draft = CatalogDraft | { readonly kind: 'serviceType' };
+type Draft = CatalogDraft | { readonly kind: 'serviceType' } | { readonly kind: 'workshop' };
 
 /** Einstellungen mit Reitern; der aktive Reiter steht im Query-Parameter `tab`. */
 @Component({
   selector: 'app-settings-page',
-  imports: [TranslatePipe, TabsComponent, VehicleCatalogTabComponent, ServiceTypesTabComponent],
+  imports: [TranslatePipe, TabsComponent, VehicleCatalogTabComponent, ServiceTypesTabComponent, WorkshopsTabComponent],
   template: `
     <h1 class="text-3xl font-semibold text-ink">{{ 'settings.title' | translate }}</h1>
     <p class="mt-1 text-ink-muted">{{ 'settings.subtitle' | translate }}</p>
@@ -44,6 +46,17 @@ type Draft = CatalogDraft | { readonly kind: 'serviceType' };
                 (startDraft)="startDraft({ kind: 'serviceType' })"
                 (cancelDraft)="cancelDraft()"
                 (submitDraft)="addServiceType($event)"
+              />
+            }
+            @case ('werkstaetten') {
+              <app-workshops-tab
+                [workshops]="masterData.workshops()"
+                [draftOpen]="draft()?.kind === 'workshop'"
+                [draftError]="draftError()"
+                [saving]="saving()"
+                (startDraft)="startDraft({ kind: 'workshop' })"
+                (cancelDraft)="cancelDraft()"
+                (submitDraft)="addWorkshop($event)"
               />
             }
             @default {
@@ -79,7 +92,7 @@ export default class SettingsPage implements OnInit {
   protected readonly draft = signal<Draft | null>(null);
   protected readonly catalogDraft = computed(() => {
     const draft = this.draft();
-    return draft && draft.kind !== 'serviceType' ? draft : null;
+    return draft && draft.kind !== 'serviceType' && draft.kind !== 'workshop' ? draft : null;
   });
   protected readonly draftError = signal<string | null>(null);
   protected readonly saving = signal(false);
@@ -126,6 +139,10 @@ export default class SettingsPage implements OnInit {
 
   protected addServiceType(body: ServiceTypeRequest): Promise<void> {
     return this.run(() => this.masterData.addServiceType(body));
+  }
+
+  protected addWorkshop(body: WorkshopRequest): Promise<void> {
+    return this.run(() => this.masterData.addWorkshop(body));
   }
 
   private async run(action: () => Promise<SaveResult>): Promise<void> {

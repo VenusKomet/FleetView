@@ -172,7 +172,36 @@
       "edit": "Bearbeiten",
       "blocked": "Gesperrt:",
       "decommissioned": "Außer Dienst seit {{date}}",
-      "notFound": "Dieses Fahrzeug gibt es nicht."
+      "notFound": "Dieses Fahrzeug gibt es nicht.",
+      "recordVisit": "Werkstattbesuch erfassen",
+      "continueVisit": "Werkstattbesuch fortsetzen",
+      "overdueKm": "{{service}} seit {{km}} km überfällig.",
+      "overdueDays": "{{service}} seit {{days}} Tagen überfällig.",
+      "overdueOneDay": "{{service}} seit einem Tag überfällig.",
+      "inShopSince": "In der Werkstatt seit {{date}} ({{workshop}}).",
+      "tabs": {
+        "history": "Werkstatthistorie",
+        "appointments": "Termine"
+      },
+      "costs": {
+        "title": "Werkstattkosten",
+        "thisYear": "Kosten {{year}}",
+        "total": "Gesamt",
+        "visits": "Besuche"
+      },
+      "history": {
+        "empty": "Noch keine Werkstattbesuche.",
+        "period": "Zeitraum",
+        "workshop": "Werkstatt",
+        "km": "km-Stand",
+        "items": "Leistungen",
+        "cost": "Kosten",
+        "since": "seit {{date}}",
+        "continue": "Fortsetzen"
+      },
+      "appointments": {
+        "empty": "Keine offenen Termine."
+      }
     },
     "form": {
       "titleNew": "Fahrzeug anlegen",
@@ -187,6 +216,45 @@
         "modelNeedsManufacturer": "Erst einen Hersteller wählen.",
         "blockedReason": "Ausgefüllt sperrt das Fahrzeug für Buchungen."
       }
+    },
+    "visit": {
+      "titleNew": "Werkstattbesuch · {{plate}}",
+      "titleOpen": "Laufender Besuch · {{plate}}",
+      "workshop": "Werkstatt",
+      "from": "Von",
+      "to": "Bis",
+      "mileage": "km-Stand",
+      "hints": {
+        "to": "Leer lassen, solange das Fahrzeug in der Werkstatt ist.",
+        "itemInvalid": "Leistungsart wählen und Kosten ab 0 € angeben.",
+        "needsItem": "Zum Abschließen braucht der Besuch ein Ende-Datum und mindestens eine Position."
+      },
+      "items": "Positionen",
+      "addItem": "+ Position",
+      "itemType": "Leistungsart Position {{n}}",
+      "itemTypePlaceholder": "Leistungsart wählen",
+      "itemDescription": "Beschreibung Position {{n}}",
+      "itemDescriptionPlaceholder": "Beschreibung (optional)",
+      "itemCost": "Kosten Position {{n}} in Euro",
+      "itemCostPlaceholder": "0,00",
+      "removeItem": "Position {{n}} entfernen",
+      "total": "Summe",
+      "completes": "Erledigt damit",
+      "dueBoth": "fällig {{date}} / {{km}} km",
+      "dueDate": "fällig {{date}}",
+      "dueKm": "fällig bei {{km}} km",
+      "onlyIfDone": "Nur anhaken, wenn die Leistung gemacht wurde.",
+      "followUpBoth": "Folgetermin: {{date}} / {{km}} km",
+      "followUpDate": "Folgetermin: {{date}}",
+      "followUpKm": "Folgetermin bei {{km}} km",
+      "noFollowUp": "Kein Folgetermin (kein Intervall)",
+      "notes": "Notizen",
+      "saveDraft": "Zwischenspeichern",
+      "complete": "Besuch abschließen",
+      "savedDraft": "Besuch gespeichert.",
+      "completed": "Besuch abgeschlossen.",
+      "completedOne": "Besuch abgeschlossen, Folgetermin angelegt.",
+      "completedMany": "Besuch abgeschlossen, Folgetermine angelegt."
     }
   },
   "maintenance": {
@@ -200,7 +268,9 @@
       "empty": "Keine Termine."
     },
     "list": {
-      "editFor": "Termin {{service}} für {{plate}} bearbeiten"
+      "editFor": "Termin {{service}} für {{plate}} bearbeiten",
+      "recordVisit": "Besuch erfassen",
+      "recordVisitFor": "Werkstattbesuch für {{plate}} erfassen ({{service}})"
     },
     "serviceTypes": {
       "title": "Leistungsarten & Intervalle",
@@ -230,7 +300,8 @@
     "title": "Einstellungen",
     "tabs": {
       "vehicleData": "Fahrzeugdaten",
-      "serviceTypes": "Leistungsarten"
+      "serviceTypes": "Leistungsarten",
+      "workshops": "Werkstätten"
     },
     "vehicleData": {
       "manufacturers": "Hersteller & Modelle",
@@ -253,6 +324,18 @@
       "name": "Name",
       "months": "Monate",
       "km": "km"
+    },
+    "workshops": {
+      "title": "Werkstätten",
+      "subtitle": "Auswahl im Werkstatt-Panel der Fahrzeuge.",
+      "add": "+ Werkstatt",
+      "name": "Name",
+      "street": "Straße",
+      "houseNumber": "Nr.",
+      "postalCode": "PLZ",
+      "city": "Ort",
+      "phone": "Telefon",
+      "empty": "Noch keine Werkstätten."
     }
   },
   "status": {

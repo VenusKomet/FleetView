@@ -51,6 +51,16 @@ export const ICONS = {
   logout: [path('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'), path('m16 17 5-5-5-5'), path('M21 12H9')],
   close: [path('M18 6 6 18'), path('m6 6 12 12')],
   menu: [path('M4 6h16'), path('M4 12h16'), path('M4 18h16')],
+  alert: [
+    path('m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'),
+    path('M12 9v4'),
+    path('M12 17h.01'),
+  ],
+  trash: [
+    path('M3 6h18'),
+    path('M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'),
+    path('M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'),
+  ],
 } satisfies Record<string, readonly IconShape[]>;
 
 export type IconName = keyof typeof ICONS;

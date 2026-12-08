@@ -112,14 +112,23 @@ class Vehicle(models.Model):
         return self.license_plate
 
     @property
+    def has_open_visit(self) -> bool:
+        count = getattr(self, "open_visit_count", None)
+        if count is not None:
+            return count > 0
+        return self.workshop_visits.filter(end_date__isnull=True).exists()
+
+    @property
     def status(self) -> str:
         """Abgeleiteter Status – gespeichert wird nur der Sperrgrund.
 
-        In Nutzung (aktive Buchung) und In Werkstatt (offener Werkstattbesuch) kommen mit den
-        Features Fahrzeugnutzung und Werkstatthistorie dazu.
+        In Werkstatt: offener Werkstattbesuch (App maintenance). Die Liste liefert das als Annotation
+        `open_visit_count`, sonst wird nachgefragt. In Nutzung kommt mit der Fahrzeugnutzung dazu.
         """
         if self.decommissioned_at and self.decommissioned_at <= date.today():
             return VehicleStatus.DECOMMISSIONED
+        if self.has_open_visit:
+            return VehicleStatus.IN_SHOP
         if self.blocked_reason:
             return VehicleStatus.BLOCKED
         return VehicleStatus.AVAILABLE

@@ -5,6 +5,11 @@ import { AppointmentStatus } from '../models/appointment-status';
 import { AppointmentVehicle } from '../models/appointment-vehicle';
 import { ServiceType } from '../models/service-type';
 export interface Appointment {
+
+  /**
+   * Werkstattbesuch, der den Termin erledigt hat
+   */
+  completed_by: number;
   due_date?: string | null;
   due_mileage?: number | null;
   id: number;

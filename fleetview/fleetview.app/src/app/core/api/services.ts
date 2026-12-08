@@ -9,3 +9,5 @@ export { VehicleModelsService } from './services/vehicle-models.service';
 export { VehiclePoolsService } from './services/vehicle-pools.service';
 export { VehicleTypesService } from './services/vehicle-types.service';
 export { VehiclesService } from './services/vehicles.service';
+export { WorkshopVisitsService } from './services/workshop-visits.service';
+export { WorkshopsService } from './services/workshops.service';
