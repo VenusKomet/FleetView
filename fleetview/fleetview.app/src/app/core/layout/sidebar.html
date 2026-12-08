@@ -49,7 +49,7 @@
     ariaCurrentWhenActive="page"
     [routerLinkActiveOptions]="{ exact: !!item.exact }"
     #rla="routerLinkActive"
-    class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-nav-ink hover:bg-nav-active"
+    class="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-nav-ink hover:bg-nav-active"
     [class.md:justify-center]="collapsed"
     [attr.aria-label]="collapsed ? label : null"
     [attr.title]="collapsed ? label : null"
@@ -57,5 +57,10 @@
   >
     <app-icon [name]="item.icon" [class.text-nav-icon-active]="rla.isActive" />
     <span class="truncate" [class.md:hidden]="collapsed">{{ label }}</span>
+    @let count = item.badge ? badgeCount() : 0;
+    @if (count > 0) {
+      <span class="ml-auto font-semibold text-nav-badge" [class.md:hidden]="collapsed" aria-hidden="true">{{ count }}</span>
+      <span class="sr-only">{{ 'nav.badges.maintenance' | translate: { count } }}</span>
+    }
   </a>
 </ng-template>

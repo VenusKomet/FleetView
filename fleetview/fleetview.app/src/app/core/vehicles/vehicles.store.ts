@@ -2,10 +2,10 @@ import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withProps, withState } from '@ngrx/signals';
 import { Observable, firstValueFrom, map } from 'rxjs';
 
-import { Vehicle, VehicleRequest, VehicleStatus } from '../../../core/api/models';
-import { VehiclesService } from '../../../core/api/services';
-import { ApiError, toApiError } from '../../../core/http/api-error';
-import { normalizeCode } from '../../../shared/forms/validators';
+import { Vehicle, VehicleRequest, VehicleStatus } from '../api/models';
+import { VehiclesService } from '../api/services';
+import { ApiError, toApiError } from '../http/api-error';
+import { normalizeCode } from '../../shared/forms/validators';
 
 export type VehicleSaveResult = { ok: true; vehicle: Vehicle } | { ok: false; error: ApiError };
 
@@ -37,6 +37,10 @@ function upsert(vehicles: Vehicle[], vehicle: Vehicle): Vehicle[] {
     : [...vehicles, vehicle];
 }
 
+/**
+ * Fahrzeuge. Liegt in `core`, weil neben dem Feature Fahrzeuge auch Wartung (Auswahl im Termin)
+ * und später Übersicht und Nutzung die Fahrzeuge brauchen.
+ */
 export const VehiclesStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),

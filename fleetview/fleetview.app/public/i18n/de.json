@@ -10,7 +10,8 @@
       "add": "Hinzufügen",
       "cancel": "Abbrechen",
       "save": "Speichern",
-      "saving": "Speichert …"
+      "saving": "Speichert …",
+      "edit": "Bearbeiten"
     },
     "errors": {
       "network": "Keine Verbindung zum Server.",
@@ -48,6 +49,29 @@
       "mileageDecreased": "Der km-Stand darf nicht kleiner werden (bisher {{previous}} km).",
       "invalid": "Ungültige Eingabe.",
       "optional": "(optional)"
+    },
+    "interval": {
+      "plain": {
+        "both": "{{months}} Monate / {{km}} km",
+        "months": "{{months}} Monate",
+        "km": "{{km}} km",
+        "none": "ohne Intervall"
+      },
+      "every": {
+        "both": "alle {{months}} Monate / {{km}} km",
+        "months": "alle {{months}} Monate",
+        "km": "alle {{km}} km"
+      }
+    },
+    "due": {
+      "atKm": "bei {{km}} km",
+      "kmLeft": "noch {{count}} km",
+      "kmOverdue": "{{count}} km überfällig",
+      "today": "heute fällig",
+      "tomorrow": "morgen fällig",
+      "overdueOne": "1 Tag überfällig",
+      "overdueDays": "{{count}} Tage überfällig",
+      "inDays": "in {{count}} Tagen"
     }
   },
   "auth": {
@@ -95,7 +119,10 @@
     "usagePlan": "Belegungsplan",
     "maintenance": "Wartung & Termine",
     "myBookings": "Meine Buchungen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "badges": {
+      "maintenance": "{{count}} fällige Termine"
+    }
   },
   "dashboard": {
     "title": "Übersicht"
@@ -121,7 +148,8 @@
         "vehicle": "Fahrzeug",
         "type": "Typ",
         "status": "Status",
-        "mileage": "km-Stand"
+        "mileage": "km-Stand",
+        "nextAppointment": "Nächster Termin"
       }
     },
     "fields": {
@@ -162,12 +190,47 @@
     }
   },
   "maintenance": {
-    "title": "Wartung & Termine"
+    "title": "Wartung & Termine",
+    "subtitle": "HU, Inspektionen, UVV-Prüfungen und Reparaturen – fällig nach Datum oder km-Stand",
+    "plan": "Termin planen",
+    "groups": {
+      "overdue": "Überfällig",
+      "soon": "Fällig in den nächsten 30 Tagen",
+      "later": "Später",
+      "empty": "Keine Termine."
+    },
+    "list": {
+      "editFor": "Termin {{service}} für {{plate}} bearbeiten"
+    },
+    "serviceTypes": {
+      "title": "Leistungsarten & Intervalle",
+      "subtitle": "Grundlage für den nächsten Termin",
+      "create": "Leistungsart anlegen"
+    },
+    "fields": {
+      "vehicle": "Fahrzeug",
+      "serviceType": "Leistungsart",
+      "dueDate": "Fällig am",
+      "dueMileage": "Fällig bei km-Stand",
+      "status": "Status"
+    },
+    "form": {
+      "titleNew": "Termin planen",
+      "titleEdit": "Termin bearbeiten",
+      "delete": "Termin löschen",
+      "confirmDelete": "Diesen Termin wirklich löschen?",
+      "notFound": "Diesen Termin gibt es nicht (mehr).",
+      "hints": {
+        "suggestion": "Datum und km-Stand werden aus dem Intervall vorgeschlagen.",
+        "dueDateOrMileage": "Datum oder km-Stand angeben."
+      }
+    }
   },
   "settings": {
     "title": "Einstellungen",
     "tabs": {
-      "vehicleData": "Fahrzeugdaten"
+      "vehicleData": "Fahrzeugdaten",
+      "serviceTypes": "Leistungsarten"
     },
     "vehicleData": {
       "manufacturers": "Hersteller & Modelle",
@@ -181,6 +244,15 @@
       "noModels": "Noch keine Modelle.",
       "vehicleTypes": "Fahrzeugtypen",
       "vehicleCount": "{{count}} Fahrzeuge"
+    },
+    "subtitle": "Stammdaten für Fuhrparkleitung und Admin.",
+    "serviceTypes": {
+      "title": "Leistungsarten",
+      "subtitle": "Die Intervalle sind die Grundlage für den nächsten Termin.",
+      "add": "+ Leistungsart",
+      "name": "Name",
+      "months": "Monate",
+      "km": "km"
     }
   },
   "status": {
@@ -190,6 +262,11 @@
       "in_shop": "In Werkstatt",
       "blocked": "Gesperrt",
       "decommissioned": "Außer Dienst"
+    },
+    "appointment": {
+      "open": "offen",
+      "scheduled": "geplant",
+      "done": "erledigt"
     }
   }
 }

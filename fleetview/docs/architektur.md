@@ -33,7 +33,10 @@ src/app/
 │  ├─ api/                  // generierte Models + Services aus OpenAPI (nicht von Hand ändern)
 │  ├─ auth/                 // AuthStore, JWT-Handling, authGuard, roleGuard, auth.interceptor.ts
 │  ├─ http/                 // error.interceptor.ts, api-error.ts
-│  └─ layout/               // ShellComponent, navbar, account-menu, sidebar, layout.store.ts, side-panel, toast-outlet
+│  ├─ layout/               // ShellComponent, navbar, account-menu, sidebar, layout.store.ts, side-panel, toast-outlet
+│  ├─ master-data/          // MasterDataStore (Stammdaten für mehrere Features)
+│  ├─ vehicles/             // VehiclesStore (Fahrzeuge, gebraucht von Fahrzeuge, Wartung, Übersicht, Nutzung)
+│  └─ maintenance/          // MaintenanceStore + Fälligkeitsberechnung (Wartung, Fahrzeugliste, Seitenleiste)
 ├─ shared/
 │  ├─ ui/                   // status-badge, kpi-card, data-table, tabs, empty-state, confirm-dialog, icon
 │  ├─ forms/                // form-field, date-range-input, validators (km, Kennzeichen, FIN)
@@ -42,15 +45,17 @@ src/app/
    ├─ dashboard/            // nur Fuhrparkleitung
    ├─ vehicles/
    │  ├─ vehicles.routes.ts
-   │  ├─ data/vehicles.store.ts
+   │  ├─ data/vehicle-form.ts, license-plate-available.validator.ts
    │  ├─ pages/vehicle-list.page.ts, vehicle-detail.page.ts, vehicle-form.page.ts
    │  └─ ui/vehicle-filter-bar, vehicle-table, vehicle-facts, workshop-visit-panel
    ├─ usage/                // Belegungsplan, Meine Buchungen, Buchen/Abholen/Zurückgeben
-   ├─ maintenance/          // Termine, WorkshopVisitStore
+   ├─ maintenance/          // Terminliste, Terminformular, WorkshopVisitStore
    └─ settings/             // Einstellungen: ein Tab je Stammdaten-Bereich, nutzt den MasterDataStore
 ```
 
 Jedes Feature hat dieselbe Innenaufteilung: `pages/` (an Routen gebunden, kennen den Store), `ui/` (reine Darstellung über `input()`/`output()`), `data/` (Store und feature-spezifische Mapper).
+
+**Stores, die mehrere Features brauchen, liegen in `core/`** (`VehiclesStore`, `MaintenanceStore`, `MasterDataStore`), denn ein Feature importiert nie aus einem anderen Feature. Im Feature-Ordner `data/` bleibt, was nur dieses Feature braucht (Formulare, Mapper, eigene Stores).
 
 ## Routing
 
@@ -139,11 +144,11 @@ export const VehiclesStore = signalStore(
 | --- | --- | --- |
 | `AuthStore` (core) | angemeldeter Employee, Rollen, Access-Token (nur im Speicher) | `isEmployeeOnly`, `isFleetManager`, `isAdmin` |
 | `LayoutStore` (core) | Seitenleiste eingeklappt, Sprache | – |
-| `VehiclesStore` | Fahrzeuge, Filter, ausgewähltes Fahrzeug | `filtered`, `countByStatus` |
+| `VehiclesStore` (core) | Fahrzeuge, Filter, ausgewähltes Fahrzeug | `filtered`, `countByStatus` |
 | `UsageStore` | Buchungen im sichtbaren Monat, Auswahl im Plan, eigene Buchungen | `barsByVehicle`, `myBookings`, `selection`, `conflicts` |
-| `MaintenanceStore` | Termine, Leistungsarten | `overdue`, `dueIn30Days`, `later` |
+| `MaintenanceStore` (core) | offene und geplante Termine | `overdue`, `dueIn30Days`, `later`, `attentionCount`, `nextByVehicle` |
 | `WorkshopVisitStore` | offener Besuch im Panel, Positionen | `total`, `followUpSuggestions` |
-| `MasterDataStore` | Hersteller, Modelle, Typen, Werkstätten, Abteilungen, Pools | Auswahllisten für Selects |
+| `MasterDataStore` (core) | Hersteller, Modelle, Typen, Leistungsarten, Werkstätten, Abteilungen, Pools | Auswahllisten für Selects |
 
 Das Dashboard hat keinen eigenen Store, sondern liest aus `VehiclesStore`, `UsageStore` und `MaintenanceStore`. Filtern bei 14 Fahrzeugen clientseitig; bei den Buchungen lädt der Store nur den sichtbaren Monat (`?from=&to=`).
 

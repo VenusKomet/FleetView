@@ -1,0 +1,74 @@
+@let f = form();
+<form [formGroup]="f" (ngSubmit)="submitted.emit()" novalidate class="space-y-6">
+  @if (formErrors().length > 0) {
+    <div role="alert" class="rounded-xl bg-danger px-5 py-4 text-danger-ink">
+      @for (message of formErrors(); track $index) {
+        <p>{{ message }}</p>
+      }
+    </div>
+  }
+
+  <section class="rounded-xl border border-line bg-surface p-6 md:p-8">
+    <div class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <app-form-field fieldId="appointment-vehicle" labelKey="maintenance.fields.vehicle" [control]="f.controls.vehicle_id">
+        <select id="appointment-vehicle" formControlName="vehicle_id" aria-describedby="appointment-vehicle-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+          @for (vehicle of vehicles(); track vehicle.id) {
+            <option [ngValue]="vehicle.id">{{ vehicle.license_plate }} · {{ vehicle.manufacturer.name }} {{ vehicle.model.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field fieldId="appointment-service-type" labelKey="maintenance.fields.serviceType" [control]="f.controls.service_type_id">
+        <select id="appointment-service-type" formControlName="service_type_id" aria-describedby="appointment-service-type-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+          @for (type of serviceTypes(); track type.id) {
+            <option [ngValue]="type.id">{{ type.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field fieldId="appointment-due-date" labelKey="maintenance.fields.dueDate" [optional]="true" [control]="f.controls.due_date">
+        <input id="appointment-due-date" type="date" formControlName="due_date" aria-describedby="appointment-due-date-message appointment-due-error"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+
+      <app-form-field fieldId="appointment-due-mileage" labelKey="maintenance.fields.dueMileage" [optional]="true" [control]="f.controls.due_mileage">
+        <input id="appointment-due-mileage" type="number" inputmode="numeric" min="0" formControlName="due_mileage"
+          aria-describedby="appointment-due-mileage-message appointment-due-error"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+
+      <p id="appointment-due-error" class="text-sm text-ink-muted sm:col-span-2">
+        <span [class.font-semibold]="showDueError()" [class.text-danger-ink]="showDueError()" [attr.role]="showDueError() ? 'alert' : null">{{ 'maintenance.form.hints.dueDateOrMileage' | translate }}</span>
+        {{ 'maintenance.form.hints.suggestion' | translate }}
+      </p>
+
+      <app-form-field fieldId="appointment-status" labelKey="maintenance.fields.status" [control]="f.controls.status">
+        <select id="appointment-status" formControlName="status" aria-describedby="appointment-status-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          <option value="open">{{ 'status.appointment.open' | translate }}</option>
+          <option value="scheduled">{{ 'status.appointment.scheduled' | translate }}</option>
+        </select>
+      </app-form-field>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap items-center gap-3">
+    @if (canDelete()) {
+      <button type="button" [disabled]="saving()" class="min-h-11 rounded-lg px-4 font-semibold text-danger-ink hover:bg-danger disabled:opacity-60" (click)="deleted.emit()">
+        {{ 'maintenance.form.delete' | translate }}
+      </button>
+    }
+    <div class="ml-auto flex flex-wrap gap-3">
+      <button type="button" class="min-h-11 rounded-lg border border-line bg-surface px-5 font-semibold text-ink hover:bg-canvas" (click)="cancelled.emit()">
+        {{ 'common.actions.cancel' | translate }}
+      </button>
+      <button type="submit" [disabled]="saving()" class="min-h-11 rounded-lg bg-primary px-5 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60">
+        {{ (saving() ? 'common.actions.saving' : 'common.actions.save') | translate }}
+      </button>
+    </div>
+  </div>
+</form>

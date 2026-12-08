@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "accounts",
     "vehicles",
+    "maintenance",
 ]
 
 MIDDLEWARE = [
@@ -117,6 +118,7 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "RoleName": "accounts.models.Role.Name",
         "VehicleStatus": "vehicles.models.VehicleStatus",
+        "AppointmentStatus": "maintenance.models.AppointmentStatus",
     },
 }
 

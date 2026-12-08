@@ -10,7 +10,7 @@ import { mileageNotBelow } from '../../../shared/forms/validators';
 import { applyServerErrors } from '../../../shared/forms/server-errors';
 import { licensePlateAvailable } from '../data/license-plate-available.validator';
 import { createVehicleForm, toVehicleFormValue, toVehicleRequest } from '../data/vehicle-form';
-import { VehiclesStore } from '../data/vehicles.store';
+import { VehiclesStore } from '../../../core/vehicles/vehicles.store';
 import { VehicleFormComponent } from '../ui/vehicle-form';
 
 /** Fahrzeug anlegen (`/fahrzeuge/neu`) oder bearbeiten (`/fahrzeuge/:id/bearbeiten`). Nur Fuhrparkleitung. */

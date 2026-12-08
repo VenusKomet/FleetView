@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, untracked } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { IconComponent } from '../../shared/ui/icon/icon';
+import { AuthStore } from '../auth/auth.store';
+import { MaintenanceStore } from '../maintenance/maintenance.store';
 import { LayoutStore } from './layout.store';
 
 /**
@@ -20,4 +22,16 @@ import { LayoutStore } from './layout.store';
 })
 export class SidebarComponent {
   protected readonly layout = inject(LayoutStore);
+  private readonly auth = inject(AuthStore);
+  private readonly maintenance = inject(MaintenanceStore);
+
+  /** fällige Termine (überfällig + nächste 30 Tage) an „Wartung & Termine“ */
+  protected readonly badgeCount = this.maintenance.attentionCount;
+
+  constructor() {
+    // Termine nur für die Fuhrparkleitung laden – nur sie sieht den Menüpunkt
+    effect(() => {
+      if (this.auth.isFleetManager()) untracked(() => void this.maintenance.load());
+    });
+  }
 }

@@ -6,12 +6,14 @@ export interface NavItem {
   readonly icon: IconName;
   /** nur bei exakt gleicher URL aktiv (für „/“) */
   readonly exact?: boolean;
+  /** Zähler neben dem Eintrag (z. B. fällige Termine) */
+  readonly badge?: 'maintenance';
 }
 
 const dashboard: NavItem = { path: '/', labelKey: 'nav.dashboard', icon: 'dashboard', exact: true };
 const vehicles: NavItem = { path: '/fahrzeuge', labelKey: 'nav.vehicles', icon: 'truck' };
 const usagePlan: NavItem = { path: '/belegung', labelKey: 'nav.usagePlan', icon: 'calendar' };
-const maintenance: NavItem = { path: '/wartung', labelKey: 'nav.maintenance', icon: 'wrench' };
+const maintenance: NavItem = { path: '/wartung', labelKey: 'nav.maintenance', icon: 'wrench', badge: 'maintenance' };
 const myBookings: NavItem = { path: '/meine-buchungen', labelKey: 'nav.myBookings', icon: 'bookmark' };
 
 /** Fuhrparkleitung: Reihenfolge wie im Entwurf */

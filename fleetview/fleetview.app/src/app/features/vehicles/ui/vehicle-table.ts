@@ -4,12 +4,14 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Vehicle } from '../../../core/api/models';
+import { AppointmentDue } from '../../../core/maintenance/appointment-due';
+import { DueTextComponent } from '../../../shared/ui/due-text/due-text';
 import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-badge';
 
-/** Fahrzeugtabelle. Spalten „Nächster Termin“ und „Aktuell bei“ kommen mit Wartung und Nutzung dazu. */
+/** Fahrzeugtabelle. Die Spalte „Aktuell bei“ kommt mit der Fahrzeugnutzung dazu. */
 @Component({
   selector: 'app-vehicle-table',
-  imports: [DecimalPipe, RouterLink, TranslatePipe, StatusBadgeComponent],
+  imports: [DecimalPipe, RouterLink, TranslatePipe, DueTextComponent, StatusBadgeComponent],
   template: `
     <div class="overflow-x-auto">
       <table class="w-full text-left">
@@ -19,6 +21,7 @@ import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-bad
             <th scope="col" class="px-4 py-3">{{ 'vehicles.list.columns.vehicle' | translate }}</th>
             <th scope="col" class="px-4 py-3">{{ 'vehicles.list.columns.type' | translate }}</th>
             <th scope="col" class="px-4 py-3">{{ 'vehicles.list.columns.status' | translate }}</th>
+            <th scope="col" class="px-4 py-3">{{ 'vehicles.list.columns.nextAppointment' | translate }}</th>
             <th scope="col" class="px-6 py-3 text-right">{{ 'vehicles.list.columns.mileage' | translate }}</th>
           </tr>
         </thead>
@@ -33,6 +36,13 @@ import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-bad
               <td class="px-4 py-3.5 text-ink">{{ vehicle.manufacturer.name }} {{ vehicle.model.name }}</td>
               <td class="px-4 py-3.5 text-ink">{{ vehicle.vehicle_type.name }}</td>
               <td class="px-4 py-3.5"><app-status-badge [status]="vehicle.status" /></td>
+              <td class="px-4 py-3.5 whitespace-nowrap">
+                @if (nextAppointments().get(vehicle.id); as next) {
+                  <app-due-text [due]="next" [label]="next.appointment.service_type.name" />
+                } @else {
+                  <span class="text-ink-muted">{{ 'common.empty' | translate }}</span>
+                }
+              </td>
               <td class="px-6 py-3.5 text-right text-ink">{{ vehicle.mileage | number }}</td>
             </tr>
           }
@@ -44,4 +54,6 @@ import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-bad
 })
 export class VehicleTableComponent {
   readonly vehicles = input.required<readonly Vehicle[]>();
+  /** dringendster offener Termin je Fahrzeug-ID */
+  readonly nextAppointments = input<ReadonlyMap<number, AppointmentDue>>(new Map());
 }

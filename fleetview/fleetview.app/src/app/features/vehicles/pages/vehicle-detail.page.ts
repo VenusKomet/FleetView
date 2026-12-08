@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthStore } from '../../../core/auth/auth.store';
 import { IconComponent } from '../../../shared/ui/icon/icon';
-import { VehiclesStore } from '../data/vehicles.store';
+import { VehiclesStore } from '../../../core/vehicles/vehicles.store';
 import { VehicleFactsComponent } from '../ui/vehicle-facts';
 import { VehicleHeaderComponent } from '../ui/vehicle-header';
 

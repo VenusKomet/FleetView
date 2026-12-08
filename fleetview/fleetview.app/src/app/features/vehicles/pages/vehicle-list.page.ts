@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthStore } from '../../../core/auth/auth.store';
-import { VehiclesStore } from '../data/vehicles.store';
+import { MaintenanceStore } from '../../../core/maintenance/maintenance.store';
+import { VehiclesStore } from '../../../core/vehicles/vehicles.store';
 import { VehicleTableComponent } from '../ui/vehicle-table';
 
 @Component({
@@ -42,7 +43,7 @@ import { VehicleTableComponent } from '../ui/vehicle-table';
           <span>{{ 'vehicles.list.count' | translate: { shown: store.sorted().length, total: store.vehicles().length } }}</span>
           <span>{{ 'vehicles.list.sortedBy' | translate }}</span>
         </div>
-        <app-vehicle-table [vehicles]="store.sorted()" />
+        <app-vehicle-table [vehicles]="store.sorted()" [nextAppointments]="maintenance.nextByVehicle()" />
       }
     </section>
   `,
@@ -51,9 +52,11 @@ import { VehicleTableComponent } from '../ui/vehicle-table';
 export default class VehicleListPage implements OnInit {
   protected readonly store = inject(VehiclesStore);
   protected readonly auth = inject(AuthStore);
+  protected readonly maintenance = inject(MaintenanceStore);
 
   ngOnInit(): void {
     // Bei jedem Öffnen frisch laden – der Status kann sich inzwischen geändert haben
     void this.store.load(true);
+    void this.maintenance.load(true);
   }
 }

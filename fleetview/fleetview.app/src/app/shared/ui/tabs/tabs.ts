@@ -13,7 +13,7 @@ export interface TabItem {
   selector: 'app-tabs',
   imports: [TranslatePipe],
   template: `
-    <div role="tablist" class="flex gap-2 overflow-x-auto overflow-y-hidden border-b border-line px-4 md:px-8">
+    <div role="tablist" class="flex gap-2 overflow-x-auto overflow-y-hidden border-b border-line px-3 md:px-4">
       @for (tab of tabs(); track tab.id) {
         <button
           type="button"
