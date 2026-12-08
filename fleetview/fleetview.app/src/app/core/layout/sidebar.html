@@ -1,0 +1,61 @@
+@let collapsed = layout.sidebarCollapsed();
+
+<aside
+  id="app-sidebar"
+  class="fixed top-16 bottom-0 left-0 z-40 w-62 flex-col bg-nav p-3 md:static md:flex md:transition-[width]"
+  [class.hidden]="!layout.mobileNavOpen()"
+  [class.flex]="layout.mobileNavOpen()"
+  [class.md:w-62]="!collapsed"
+  [class.md:w-18]="collapsed"
+  [attr.aria-label]="'layout.sidebar' | translate"
+>
+  <nav class="flex flex-1 flex-col">
+    <ul class="space-y-1">
+      @for (item of layout.mainNavItems(); track item.path) {
+        <li><ng-container [ngTemplateOutlet]="navLink" [ngTemplateOutletContext]="{ $implicit: item }" /></li>
+      }
+    </ul>
+
+    <ul class="mt-auto space-y-1 border-t border-nav-line pt-3">
+      @for (item of layout.footerNavItems(); track item.path) {
+        <li><ng-container [ngTemplateOutlet]="navLink" [ngTemplateOutletContext]="{ $implicit: item }" /></li>
+      }
+      <li class="hidden md:block">
+        <button
+          type="button"
+          class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-nav-ink-muted hover:bg-nav-active hover:text-nav-ink"
+          [class.justify-center]="collapsed"
+          aria-controls="app-sidebar"
+          [attr.aria-expanded]="!collapsed"
+          [attr.aria-label]="collapsed ? ('layout.expand' | translate) : null"
+          [attr.title]="collapsed ? ('layout.expand' | translate) : null"
+          (click)="layout.toggleSidebar()"
+        >
+          <app-icon [name]="collapsed ? 'panel-open' : 'panel-close'" />
+          @if (!collapsed) {
+            <span>{{ 'layout.collapse' | translate }}</span>
+          }
+        </button>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<ng-template #navLink let-item>
+  @let label = item.labelKey | translate;
+  <a
+    [routerLink]="item.path"
+    routerLinkActive="bg-nav-active font-semibold text-surface"
+    ariaCurrentWhenActive="page"
+    [routerLinkActiveOptions]="{ exact: !!item.exact }"
+    #rla="routerLinkActive"
+    class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-nav-ink hover:bg-nav-active"
+    [class.md:justify-center]="collapsed"
+    [attr.aria-label]="collapsed ? label : null"
+    [attr.title]="collapsed ? label : null"
+    (click)="layout.closeMobileNav()"
+  >
+    <app-icon [name]="item.icon" [class.text-nav-icon-active]="rla.isActive" />
+    <span class="truncate" [class.md:hidden]="collapsed">{{ label }}</span>
+  </a>
+</ng-template>

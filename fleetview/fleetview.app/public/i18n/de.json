@@ -4,11 +4,96 @@
       "name": "Fuhrpark",
       "company": "SensorTec Automation GmbH"
     },
+    "actions": {
+      "retry": "Erneut versuchen",
+      "close": "Schließen"
+    },
+    "errors": {
+      "network": "Keine Verbindung zum Server.",
+      "server": "Beim Server ist ein Fehler aufgetreten.",
+      "validation": "Bitte prüfe deine Eingaben.",
+      "unauthorized": "Bitte melde dich erneut an.",
+      "forbidden": "Dafür fehlt dir die Berechtigung.",
+      "notFound": "Nicht gefunden.",
+      "unknown": "Es ist ein unerwarteter Fehler aufgetreten."
+    },
     "placeholder": {
       "comingSoon": "Diese Seite folgt in einem späteren Schritt."
     }
   },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung läuft …",
+      "errors": {
+        "invalid": "E-Mail oder Passwort ist falsch.",
+        "emailRequired": "Bitte gib deine E-Mail-Adresse ein.",
+        "emailInvalid": "Das ist keine gültige E-Mail-Adresse.",
+        "passwordRequired": "Bitte gib dein Passwort ein."
+      }
+    }
+  },
+  "account": {
+    "open": "Konto-Menü von {{name}}",
+    "employeeNumber": "Pers.-Nr. {{number}}",
+    "language": "Sprache",
+    "languages": {
+      "de": "Deutsch"
+    },
+    "changePassword": "Passwort ändern",
+    "changePasswordSoon": "Passwort ändern folgt in einem späteren Schritt.",
+    "logout": "Abmelden"
+  },
+  "roles": {
+    "employee": "Mitarbeiter",
+    "fleet_manager": "Fuhrparkleitung",
+    "admin": "Admin"
+  },
+  "layout": {
+    "sidebar": "Hauptmenü",
+    "collapse": "Einklappen",
+    "expand": "Ausklappen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "home": "Zur Startseite"
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "vehicles": "Fahrzeuge",
+    "usagePlan": "Belegungsplan",
+    "maintenance": "Wartung & Termine",
+    "myBookings": "Meine Buchungen",
+    "settings": "Einstellungen"
+  },
   "dashboard": {
     "title": "Übersicht"
+  },
+  "usage": {
+    "myBookings": {
+      "title": "Meine Buchungen"
+    },
+    "plan": {
+      "title": "Belegungsplan"
+    }
+  },
+  "vehicles": {
+    "list": {
+      "title": "Fahrzeuge"
+    },
+    "detail": {
+      "title": "Fahrzeugdetail"
+    },
+    "form": {
+      "title": "Fahrzeugformular"
+    }
+  },
+  "maintenance": {
+    "title": "Wartung & Termine"
+  },
+  "settings": {
+    "title": "Einstellungen"
   }
 }

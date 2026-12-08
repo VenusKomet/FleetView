@@ -1,0 +1,67 @@
+<main class="flex min-h-dvh items-center justify-center bg-canvas p-4">
+  <div class="w-full max-w-sm rounded-xl border border-line bg-surface p-8 shadow-sm">
+    <div class="mb-8 flex items-center gap-3">
+      <span class="flex size-11 items-center justify-center rounded-lg bg-primary text-surface">
+        <app-icon name="car" [size]="24" />
+      </span>
+      <div>
+        <p class="text-lg font-bold text-ink">{{ 'common.app.name' | translate }}</p>
+        <p class="text-sm text-ink-muted">{{ 'common.app.company' | translate }}</p>
+      </div>
+    </div>
+
+    <h1 class="mb-6 text-2xl font-semibold text-ink">{{ 'auth.login.title' | translate }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+      @if (auth.loginErrorKey(); as errorKey) {
+        <p role="alert" class="rounded-lg bg-danger px-3 py-2.5 text-sm text-danger-ink">
+          {{ errorKey | translate }}
+        </p>
+      }
+
+      <div>
+        <label for="login-email" class="block text-sm font-medium text-ink">{{ 'auth.login.email' | translate }}</label>
+        <input
+          id="login-email"
+          type="email"
+          formControlName="email"
+          autocomplete="username"
+          [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          aria-describedby="login-email-error"
+          class="mt-1.5 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink focus:border-primary"
+        />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p id="login-email-error" class="mt-1 text-sm text-danger-ink">
+            {{ (form.controls.email.hasError('required') ? 'auth.login.errors.emailRequired' : 'auth.login.errors.emailInvalid') | translate }}
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="login-password" class="block text-sm font-medium text-ink">{{ 'auth.login.password' | translate }}</label>
+        <input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          aria-describedby="login-password-error"
+          class="mt-1.5 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink focus:border-primary"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <p id="login-password-error" class="mt-1 text-sm text-danger-ink">
+            {{ 'auth.login.errors.passwordRequired' | translate }}
+          </p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="auth.loginPending()"
+        class="min-h-11 w-full rounded-lg bg-primary px-4 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60"
+      >
+        {{ (auth.loginPending() ? 'auth.login.submitting' : 'auth.login.submit') | translate }}
+      </button>
+    </form>
+  </div>
+</main>

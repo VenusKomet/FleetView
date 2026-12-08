@@ -1,7 +1,37 @@
 import { Routes } from '@angular/router';
 
-// Vorläufig (Teilschritt 3): nur die Übersicht. Das vollständige Routing mit Shell und Guards folgt in Teilschritt 4.
+import { authGuard, guestGuard, roleGuard } from './core/auth/auth.guard';
+import { ShellComponent } from './core/layout/shell';
+
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./features/dashboard/dashboard.page') },
+  { path: 'login', canActivate: [guestGuard], loadComponent: () => import('./core/auth/login.page') },
+  {
+    path: '',
+    component: ShellComponent, // Navbar + Seitenleiste + <router-outlet>
+    canActivate: [authGuard],
+    children: [
+      // Startseite: Fuhrparkleitung → Übersicht; alle anderen fallen auf die Weiterleitung durch
+      {
+        path: '',
+        pathMatch: 'full',
+        canMatch: [roleGuard('fleet_manager')],
+        loadComponent: () => import('./features/dashboard/dashboard.page'),
+      },
+      { path: '', pathMatch: 'full', redirectTo: 'meine-buchungen' },
+      { path: 'meine-buchungen', loadComponent: () => import('./features/usage/pages/my-bookings.page') },
+      { path: 'belegung', loadComponent: () => import('./features/usage/pages/usage-plan.page') },
+      { path: 'fahrzeuge', loadChildren: () => import('./features/vehicles/vehicles.routes') },
+      {
+        path: 'wartung',
+        canMatch: [roleGuard('fleet_manager')],
+        loadChildren: () => import('./features/maintenance/maintenance.routes'),
+      },
+      {
+        path: 'einstellungen',
+        canMatch: [roleGuard('fleet_manager', 'admin')],
+        loadComponent: () => import('./features/settings/settings.page'),
+      },
+    ],
+  },
   { path: '**', redirectTo: '' },
 ];
