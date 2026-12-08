@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "accounts",
+    "vehicles",
 ]
 
 MIDDLEWARE = [
@@ -113,7 +114,10 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
-    "ENUM_NAME_OVERRIDES": {"RoleName": "accounts.models.Role.Name"},
+    "ENUM_NAME_OVERRIDES": {
+        "RoleName": "accounts.models.Role.Name",
+        "VehicleStatus": "vehicles.models.VehicleStatus",
+    },
 }
 
 # --- JWT --------------------------------------------------------------------

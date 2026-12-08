@@ -6,7 +6,11 @@
     },
     "actions": {
       "retry": "Erneut versuchen",
-      "close": "Schließen"
+      "close": "Schließen",
+      "add": "Hinzufügen",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "saving": "Speichert …"
     },
     "errors": {
       "network": "Keine Verbindung zum Server.",
@@ -19,6 +23,31 @@
     },
     "placeholder": {
       "comingSoon": "Diese Seite folgt in einem späteren Schritt."
+    },
+    "states": {
+      "loading": "Wird geladen …"
+    },
+    "breadcrumb": "Brotkrumen-Navigation",
+    "empty": "–",
+    "units": {
+      "km": "{{value}} km"
+    },
+    "select": {
+      "placeholder": "Bitte wählen"
+    },
+    "validation": {
+      "required": "Pflichtfeld.",
+      "email": "Das ist keine gültige E-Mail-Adresse.",
+      "min": "Der Wert muss mindestens {{min}} sein.",
+      "max": "Der Wert darf höchstens {{max}} sein.",
+      "minlength": "Mindestens {{requiredLength}} Zeichen.",
+      "maxlength": "Höchstens {{requiredLength}} Zeichen.",
+      "vin": "Die FIN hat 17 Zeichen (ohne I, O und Q).",
+      "licensePlate": "Format wie OS-ST 101.",
+      "licensePlateTaken": "Dieses Kennzeichen ist schon vergeben.",
+      "mileageDecreased": "Der km-Stand darf nicht kleiner werden (bisher {{previous}} km).",
+      "invalid": "Ungültige Eingabe.",
+      "optional": "(optional)"
     }
   },
   "auth": {
@@ -81,19 +110,86 @@
   },
   "vehicles": {
     "list": {
-      "title": "Fahrzeuge"
+      "title": "Fahrzeuge",
+      "subtitle": "Alle Fahrzeuge des Fuhrparks",
+      "create": "Fahrzeug anlegen",
+      "empty": "Noch keine Fahrzeuge vorhanden.",
+      "count": "{{shown}} von {{total}} Fahrzeugen",
+      "sortedBy": "Sortiert nach Kennzeichen",
+      "columns": {
+        "licensePlate": "Kennzeichen",
+        "vehicle": "Fahrzeug",
+        "type": "Typ",
+        "status": "Status",
+        "mileage": "km-Stand"
+      }
+    },
+    "fields": {
+      "licensePlate": "Kennzeichen",
+      "vin": "FIN",
+      "manufacturer": "Hersteller",
+      "model": "Modell",
+      "vehicleType": "Fahrzeugtyp",
+      "yearOfManufacture": "Baujahr",
+      "mileage": "km-Stand",
+      "decommissionedAt": "Außer Dienst ab",
+      "blockedReason": "Sperrgrund",
+      "pool": "Pool"
     },
     "detail": {
-      "title": "Fahrzeugdetail"
+      "title": "Fahrzeugdetail",
+      "facts": {
+        "title": "Stammdaten"
+      },
+      "edit": "Bearbeiten",
+      "blocked": "Gesperrt:",
+      "decommissioned": "Außer Dienst seit {{date}}",
+      "notFound": "Dieses Fahrzeug gibt es nicht."
     },
     "form": {
-      "title": "Fahrzeugformular"
+      "titleNew": "Fahrzeug anlegen",
+      "titleEdit": "Fahrzeug bearbeiten",
+      "sections": {
+        "vehicle": "Fahrzeug",
+        "condition": "Zustand"
+      },
+      "hints": {
+        "licensePlate": "Zum Beispiel OS-ST 101",
+        "vin": "17 Zeichen, steht im Fahrzeugschein",
+        "modelNeedsManufacturer": "Erst einen Hersteller wählen.",
+        "blockedReason": "Ausgefüllt sperrt das Fahrzeug für Buchungen."
+      }
     }
   },
   "maintenance": {
     "title": "Wartung & Termine"
   },
   "settings": {
-    "title": "Einstellungen"
+    "title": "Einstellungen",
+    "tabs": {
+      "vehicleData": "Fahrzeugdaten"
+    },
+    "vehicleData": {
+      "manufacturers": "Hersteller & Modelle",
+      "addManufacturer": "+ Hersteller",
+      "addModel": "+ Modell",
+      "addModelFor": "Modell für {{manufacturer}} hinzufügen",
+      "addType": "+ Typ",
+      "manufacturerName": "Name des Herstellers",
+      "modelName": "Name des Modells",
+      "typeName": "Name des Typs",
+      "noModels": "Noch keine Modelle.",
+      "vehicleTypes": "Fahrzeugtypen",
+      "vehicleCount": "{{count}} Fahrzeuge"
+    }
+  },
+  "status": {
+    "vehicle": {
+      "available": "Verfügbar",
+      "in_use": "In Nutzung",
+      "in_shop": "In Werkstatt",
+      "blocked": "Gesperrt",
+      "decommissioned": "Außer Dienst"
+    }
   }
 }

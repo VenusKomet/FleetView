@@ -1,0 +1,104 @@
+@let f = form();
+<form [formGroup]="f" (ngSubmit)="submitted.emit()" novalidate class="space-y-6">
+  @if (formErrors().length > 0) {
+    <div role="alert" class="rounded-xl bg-danger px-5 py-4 text-danger-ink">
+      @for (message of formErrors(); track $index) {
+        <p>{{ message }}</p>
+      }
+    </div>
+  }
+
+  <section class="rounded-xl border border-line bg-surface p-6 md:p-8">
+    <h2 class="text-xl font-semibold text-ink">{{ 'vehicles.form.sections.vehicle' | translate }}</h2>
+    <div class="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <app-form-field fieldId="vehicle-license-plate" labelKey="vehicles.fields.licensePlate" hintKey="vehicles.form.hints.licensePlate" [control]="f.controls.license_plate">
+        <input id="vehicle-license-plate" formControlName="license_plate" autocomplete="off" aria-describedby="vehicle-license-plate-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink uppercase" />
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-vin" labelKey="vehicles.fields.vin" hintKey="vehicles.form.hints.vin" [control]="f.controls.vin">
+        <input id="vehicle-vin" formControlName="vin" autocomplete="off" maxlength="17" aria-describedby="vehicle-vin-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink uppercase" />
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-manufacturer" labelKey="vehicles.fields.manufacturer" [control]="f.controls.manufacturer_id">
+        <select id="vehicle-manufacturer" formControlName="manufacturer_id" aria-describedby="vehicle-manufacturer-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+          @for (manufacturer of manufacturers(); track manufacturer.id) {
+            <option [ngValue]="manufacturer.id">{{ manufacturer.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-model" labelKey="vehicles.fields.model" [control]="f.controls.model_id"
+        [hintKey]="f.controls.manufacturer_id.value === null ? 'vehicles.form.hints.modelNeedsManufacturer' : undefined">
+        <select id="vehicle-model" formControlName="model_id" aria-describedby="vehicle-model-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink disabled:bg-canvas">
+          <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+          @for (model of models(); track model.id) {
+            <option [ngValue]="model.id">{{ model.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-type" labelKey="vehicles.fields.vehicleType" [control]="f.controls.vehicle_type_id">
+        <select id="vehicle-type" formControlName="vehicle_type_id" aria-describedby="vehicle-type-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+          @for (type of vehicleTypes(); track type.id) {
+            <option [ngValue]="type.id">{{ type.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-year" labelKey="vehicles.fields.yearOfManufacture" [control]="f.controls.year_of_manufacture">
+        <input id="vehicle-year" type="number" inputmode="numeric" formControlName="year_of_manufacture" aria-describedby="vehicle-year-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+
+      @if (showPool()) {
+        <app-form-field fieldId="vehicle-pool" labelKey="vehicles.fields.pool" [control]="f.controls.pool_id">
+          <select id="vehicle-pool" formControlName="pool_id" aria-describedby="vehicle-pool-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+            <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+            @for (pool of pools(); track pool.id) {
+              <option [ngValue]="pool.id">{{ pool.name }}</option>
+            }
+          </select>
+        </app-form-field>
+      }
+    </div>
+  </section>
+
+  <section class="rounded-xl border border-line bg-surface p-6 md:p-8">
+    <h2 class="text-xl font-semibold text-ink">{{ 'vehicles.form.sections.condition' | translate }}</h2>
+    <div class="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <app-form-field fieldId="vehicle-mileage" labelKey="vehicles.fields.mileage" [control]="f.controls.mileage">
+        <input id="vehicle-mileage" type="number" inputmode="numeric" min="0" formControlName="mileage" aria-describedby="vehicle-mileage-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+
+      <app-form-field fieldId="vehicle-decommissioned" labelKey="vehicles.fields.decommissionedAt" [optional]="true" [control]="f.controls.decommissioned_at">
+        <input id="vehicle-decommissioned" type="date" formControlName="decommissioned_at" aria-describedby="vehicle-decommissioned-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+      </app-form-field>
+
+      <div class="sm:col-span-2">
+        <app-form-field fieldId="vehicle-blocked" labelKey="vehicles.fields.blockedReason" hintKey="vehicles.form.hints.blockedReason" [optional]="true" [control]="f.controls.blocked_reason">
+          <input id="vehicle-blocked" formControlName="blocked_reason" maxlength="200" aria-describedby="vehicle-blocked-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+        </app-form-field>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex flex-wrap justify-end gap-3">
+    <button type="button" class="min-h-11 rounded-lg border border-line bg-surface px-5 font-semibold text-ink hover:bg-canvas" (click)="cancelled.emit()">
+      {{ 'common.actions.cancel' | translate }}
+    </button>
+    <button type="submit" [disabled]="saving()" class="min-h-11 rounded-lg bg-primary px-5 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60">
+      {{ (saving() ? 'common.actions.saving' : 'common.actions.save') | translate }}
+    </button>
+  </div>
+</form>

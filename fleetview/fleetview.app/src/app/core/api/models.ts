@@ -3,5 +3,21 @@
 
 export type { AccessToken } from './models/access-token';
 export type { LoginRequest } from './models/login-request';
+export type { Manufacturer } from './models/manufacturer';
+export type { ManufacturerModel } from './models/manufacturer-model';
+export type { ManufacturerRequest } from './models/manufacturer-request';
 export type { Me } from './models/me';
+export type { NamedRef } from './models/named-ref';
+export type { PatchedManufacturerRequest } from './models/patched-manufacturer-request';
+export type { PatchedVehicleModelRequest } from './models/patched-vehicle-model-request';
+export type { PatchedVehicleRequest } from './models/patched-vehicle-request';
+export type { PatchedVehicleTypeRequest } from './models/patched-vehicle-type-request';
 export type { RoleName } from './models/role-name';
+export type { Vehicle } from './models/vehicle';
+export type { VehicleModel } from './models/vehicle-model';
+export type { VehicleModelRequest } from './models/vehicle-model-request';
+export type { VehiclePool } from './models/vehicle-pool';
+export type { VehicleRequest } from './models/vehicle-request';
+export type { VehicleStatus } from './models/vehicle-status';
+export type { VehicleType } from './models/vehicle-type';
+export type { VehicleTypeRequest } from './models/vehicle-type-request';
