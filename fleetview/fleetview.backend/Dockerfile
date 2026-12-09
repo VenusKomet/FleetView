@@ -12,5 +12,5 @@ COPY . .
 # Windows-Zeilenenden entfernen, falls Git sie beim Auschecken eingefügt hat
 RUN sed -i 's/\r$//' entrypoint.sh && chmod +x entrypoint.sh
 
-EXPOSE 8000
+EXPOSE 5000
 ENTRYPOINT ["./entrypoint.sh"]

@@ -22,7 +22,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8000:8000"   # direkt erreichbar für ng serve und die Typgenerierung
+      - "5000:5000"   # direkt erreichbar für ng serve und die Typgenerierung
     volumes:
       - static:/app/staticfiles
 

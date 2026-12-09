@@ -11,4 +11,4 @@ if [ "${DJANGO_SEED_DEMO:-false}" = "true" ]; then
   python manage.py seed_usage
 fi
 
-exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+exec gunicorn config.wsgi:application --bind 0.0.0.0:5000 --workers 3 --access-logfile -

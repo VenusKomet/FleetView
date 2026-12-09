@@ -32,7 +32,7 @@ Mit `DJANGO_SEED_DEMO=true` legt das Backend beim Start diese Konten an. Alle mi
 docker compose up -d db backend
 cd fleetview.app
 npm install
-npm start                 # http://localhost:4200, /api wird an localhost:8000 weitergeleitet
+npm start                 # http://localhost:4200, /api wird an localhost:5000 weitergeleitet
 npm run api:generate      # nach jeder API-Änderung: Typen aus /api/schema/ neu erzeugen
 ```
 
