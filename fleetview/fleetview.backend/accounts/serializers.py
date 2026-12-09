@@ -22,3 +22,14 @@ class MeSerializer(serializers.ModelSerializer):
         model = Employee
         fields = ["id", "email", "first_name", "last_name", "employee_number", "department", "roles"]
         read_only_fields = fields
+
+
+class EmployeeRefSerializer(serializers.ModelSerializer):
+    """Mitarbeiter als Auswahl, z. B. Fahrer beim Buchen: nur ID und Name."""
+
+    name = serializers.CharField(source="get_full_name", read_only=True)
+
+    class Meta:
+        model = Employee
+        fields = ["id", "name"]
+        read_only_fields = fields

@@ -1,4 +1,4 @@
-from django.db.models import Count, Prefetch, ProtectedError, Q
+from django.db.models import Count, Prefetch, ProtectedError
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
@@ -40,10 +40,7 @@ class VehicleViewSet(viewsets.ModelViewSet):
     http_method_names = ["get", "post", "put", "patch", "head", "options"]
 
     def get_queryset(self):
-        queryset = Vehicle.objects.select_related("model__manufacturer", "vehicle_type", "pool").annotate(
-            # für den Status „In Werkstatt“ ohne Abfrage pro Fahrzeug
-            open_visit_count=Count("workshop_visits", filter=Q(workshop_visits__end_date__isnull=True))
-        )
+        queryset = Vehicle.objects.with_status().select_related("model__manufacturer", "vehicle_type", "pool")
         license_plate = self.request.query_params.get("license_plate")
         if license_plate:
             queryset = queryset.filter(license_plate__iexact=" ".join(license_plate.split()))

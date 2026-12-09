@@ -1,0 +1,29 @@
+// Grid des Belegungsplans: Spalte für die Zeilenbeschriftung, dann ein Tag pro Spalte.
+// Balken und Marker liegen in denselben Grid-Zellen über den Tageszellen.
+:host {
+  display: block;
+  --label-width: 10.5rem;
+  --day-min: 2.5rem;
+}
+
+.timeline-body {
+  // schmaler Bildschirm: waagerecht scrollen statt die Tage zu quetschen
+  min-width: calc(var(--label-width) + var(--days) * var(--day-min));
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: var(--label-width) repeat(var(--days), minmax(0, 1fr));
+  grid-template-rows: minmax(3.5rem, auto);
+  align-items: center;
+}
+
+.timeline-row > * {
+  grid-row: 1;
+  // lange Balkentexte dürfen die Spalten nicht verbreitern
+  min-width: 0;
+}
+
+.timeline-label {
+  grid-column: 1;
+}

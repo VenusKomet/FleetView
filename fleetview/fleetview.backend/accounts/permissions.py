@@ -17,3 +17,13 @@ class IsFleetManagerOrReadOnly(BasePermission):
         if request.method in SAFE_METHODS:
             return True
         return user.has_role(Role.Name.FLEET_MANAGER)
+
+
+class IsFleetManager(BasePermission):
+    """Nur die Fuhrparkleitung (lesen und schreiben)."""
+
+    message = "Dafür fehlt dir die Berechtigung."
+
+    def has_permission(self, request, view) -> bool:
+        user = request.user
+        return bool(user and user.is_authenticated and user.has_role(Role.Name.FLEET_MANAGER))

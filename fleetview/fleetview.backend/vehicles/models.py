@@ -2,6 +2,7 @@ from datetime import date
 
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
+from django.db.models import Count, Q
 
 from accounts.models import Department
 
@@ -88,6 +89,17 @@ class VehicleStatus(models.TextChoices):
     DECOMMISSIONED = "decommissioned", "Außer Dienst"
 
 
+class VehicleQuerySet(models.QuerySet):
+    def with_status(self):
+        """Alles, was der abgeleitete Status braucht, als Annotation (keine Abfrage pro Fahrzeug)."""
+        return self.annotate(
+            open_visit_count=Count(
+                "workshop_visits", filter=Q(workshop_visits__end_date__isnull=True), distinct=True
+            ),
+            active_booking_count=Count("bookings", filter=Q(bookings__status="active"), distinct=True),
+        )
+
+
 class Vehicle(models.Model):
     license_plate = models.CharField(
         "Kennzeichen", max_length=12, unique=True, validators=[LICENSE_PLATE_VALIDATOR]
@@ -102,6 +114,8 @@ class Vehicle(models.Model):
     mileage = models.PositiveIntegerField("km-Stand")
     decommissioned_at = models.DateField("außer Dienst seit", null=True, blank=True)
     blocked_reason = models.CharField("Sperrgrund", max_length=200, null=True, blank=True)
+
+    objects = VehicleQuerySet.as_manager()
 
     class Meta:
         ordering = ["license_plate"]
@@ -119,16 +133,25 @@ class Vehicle(models.Model):
         return self.workshop_visits.filter(end_date__isnull=True).exists()
 
     @property
+    def has_active_booking(self) -> bool:
+        count = getattr(self, "active_booking_count", None)
+        if count is not None:
+            return count > 0
+        return self.bookings.filter(status="active").exists()
+
+    @property
     def status(self) -> str:
         """Abgeleiteter Status – gespeichert wird nur der Sperrgrund.
 
-        In Werkstatt: offener Werkstattbesuch (App maintenance). Die Liste liefert das als Annotation
-        `open_visit_count`, sonst wird nachgefragt. In Nutzung kommt mit der Fahrzeugnutzung dazu.
+        In Werkstatt: offener Werkstattbesuch (App maintenance), In Nutzung: laufende Buchung (App usage).
+        Listen liefern beides über `Vehicle.objects.with_status()`, sonst wird nachgefragt.
         """
         if self.decommissioned_at and self.decommissioned_at <= date.today():
             return VehicleStatus.DECOMMISSIONED
         if self.has_open_visit:
             return VehicleStatus.IN_SHOP
+        if self.has_active_booking:
+            return VehicleStatus.IN_USE
         if self.blocked_reason:
             return VehicleStatus.BLOCKED
         return VehicleStatus.AVAILABLE

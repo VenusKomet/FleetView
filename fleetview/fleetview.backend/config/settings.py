@@ -30,9 +30,11 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
+    "django.contrib.postgres",
     "accounts",
     "vehicles",
     "maintenance",
+    "usage",
 ]
 
 MIDDLEWARE = [
@@ -119,6 +121,7 @@ SPECTACULAR_SETTINGS = {
         "RoleName": "accounts.models.Role.Name",
         "VehicleStatus": "vehicles.models.VehicleStatus",
         "AppointmentStatus": "maintenance.models.AppointmentStatus",
+        "BookingStatus": "usage.models.BookingStatus",
     },
 }
 

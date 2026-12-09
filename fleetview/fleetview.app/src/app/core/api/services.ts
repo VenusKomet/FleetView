@@ -3,6 +3,8 @@
 
 export { AppointmentsService } from './services/appointments.service';
 export { AuthService } from './services/auth.service';
+export { BookingsService } from './services/bookings.service';
+export { EmployeesService } from './services/employees.service';
 export { ManufacturersService } from './services/manufacturers.service';
 export { ServiceTypesService } from './services/service-types.service';
 export { VehicleModelsService } from './services/vehicle-models.service';

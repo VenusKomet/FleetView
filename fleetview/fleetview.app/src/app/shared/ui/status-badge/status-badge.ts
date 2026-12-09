@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { AppointmentStatus, VehicleStatus } from '../../../core/api/models';
+import { AppointmentStatus, BookingStatus, VehicleStatus } from '../../../core/api/models';
 
 /** Die einzige Stelle, an der ein Status auf eine Farbe abgebildet wird. */
 const STATUS_CLASSES = {
@@ -17,6 +17,12 @@ const STATUS_CLASSES = {
     scheduled: 'bg-status-use text-status-use-ink',
     done: 'bg-status-free text-status-free-ink',
   } satisfies Record<AppointmentStatus, string>,
+  booking: {
+    reserved: 'bg-status-use text-status-use-ink',
+    active: 'bg-primary text-surface',
+    completed: 'bg-status-off text-status-off-ink',
+    cancelled: 'bg-danger text-danger-ink',
+  } satisfies Record<BookingStatus, string>,
 };
 
 type BadgeKind = keyof typeof STATUS_CLASSES;
@@ -32,8 +38,8 @@ type BadgeKind = keyof typeof STATUS_CLASSES;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusBadgeComponent {
-  readonly status = input.required<VehicleStatus | AppointmentStatus>();
-  /** Fahrzeug- oder Terminstatus */
+  readonly status = input.required<VehicleStatus | AppointmentStatus | BookingStatus>();
+  /** Fahrzeug-, Termin- oder Buchungsstatus */
   readonly kind = input<BadgeKind>('vehicle');
 
   protected readonly classes = computed(

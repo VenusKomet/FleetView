@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { MaintenanceStore } from '../../../core/maintenance/maintenance.store';
 import { WorkshopVisitsStore } from '../../../core/maintenance/workshop-visits.store';
+import { UsageStore } from '../../../core/usage/usage.store';
 import { VehiclesStore } from '../../../core/vehicles/vehicles.store';
 import { IconComponent } from '../../../shared/ui/icon/icon';
 import { TabItem, TabsComponent } from '../../../shared/ui/tabs/tabs';
@@ -13,20 +14,21 @@ import { VehicleAppointmentTableComponent } from '../ui/vehicle-appointment-tabl
 import { VehicleCostSummaryComponent } from '../ui/vehicle-cost-summary';
 import { VehicleFactsComponent } from '../ui/vehicle-facts';
 import { VehicleHeaderComponent } from '../ui/vehicle-header';
+import { UsageHistoryTableComponent } from '../ui/usage-history-table';
 import { VisitHistoryTableComponent } from '../ui/visit-history-table';
 import { WorkshopVisitEditorComponent } from './workshop-visit-editor';
 
-/** Reiter „Nutzung“ kommt mit der Fahrzeugnutzung dazu. */
 const TABS: readonly TabItem[] = [
   { id: 'historie', labelKey: 'vehicles.detail.tabs.history' },
   { id: 'termine', labelKey: 'vehicles.detail.tabs.appointments' },
+  { id: 'nutzung', labelKey: 'vehicles.detail.tabs.usage' },
 ];
 
 const optionalId = (value: unknown) => (value == null || value === '' ? null : numberAttribute(value));
 
 /**
  * Fahrzeugdetail: Stammdaten, Kosten, Werkstatthistorie und Termine.
- * Query-Parameter: `tab` (historie | termine), `werkstatt=offen` öffnet das Werkstatt-Panel,
+ * Query-Parameter: `tab` (historie | termine | nutzung), `werkstatt=offen` öffnet das Werkstatt-Panel,
  * `termin=<id>` hakt diesen Termin im Panel schon an.
  */
 @Component({
@@ -34,7 +36,7 @@ const optionalId = (value: unknown) => (value == null || value === '' ? null : n
   imports: [
     DatePipe, DecimalPipe, RouterLink, TranslatePipe, IconComponent, TabsComponent,
     VehicleAppointmentTableComponent, VehicleCostSummaryComponent, VehicleFactsComponent, VehicleHeaderComponent,
-    VisitHistoryTableComponent, WorkshopVisitEditorComponent,
+    UsageHistoryTableComponent, VisitHistoryTableComponent, WorkshopVisitEditorComponent,
   ],
   template: `
     <nav [attr.aria-label]="'common.breadcrumb' | translate" class="text-sm">
@@ -103,7 +105,9 @@ const optionalId = (value: unknown) => (value == null || value === '' ? null : n
       <div class="mt-6 rounded-xl border border-line bg-surface">
         <app-tabs [tabs]="tabs" [activeId]="activeTab()" (selected)="selectTab($event)" />
         <div [id]="'tabpanel-' + activeTab()" role="tabpanel" [attr.aria-labelledby]="'tab-' + activeTab()">
-          @if (activeTab() === 'termine') {
+          @if (activeTab() === 'nutzung') {
+            <app-usage-history-table [bookings]="usage.vehicleBookings()" [vehicleId]="vehicle.id" />
+          } @else if (activeTab() === 'termine') {
             <app-vehicle-appointment-table [items]="appointments()" [vehicleId]="vehicle.id" [canEdit]="auth.isFleetManager()" />
           } @else if (!visits.loaded()) {
             <p class="px-6 py-8 text-ink-muted" role="status">{{ 'common.states.loading' | translate }}</p>
@@ -137,6 +141,7 @@ export default class VehicleDetailPage {
   protected readonly store = inject(VehiclesStore);
   protected readonly auth = inject(AuthStore);
   protected readonly visits = inject(WorkshopVisitsStore);
+  protected readonly usage = inject(UsageStore);
   private readonly maintenance = inject(MaintenanceStore);
   private readonly router = inject(Router);
 
@@ -158,7 +163,10 @@ export default class VehicleDetailPage {
   constructor() {
     effect(() => {
       const id = this.id();
-      untracked(() => void this.store.select(id));
+      untracked(() => {
+        void this.store.select(id);
+        void this.usage.loadVehicle(id);
+      });
     });
     // Historie und Termine frisch laden (Kosten, Status und Fälligkeiten können sich geändert haben)
     void this.visits.load(true);

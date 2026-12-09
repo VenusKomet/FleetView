@@ -33,7 +33,13 @@ export function toApiError(error: unknown): ApiError {
 
   const status = error instanceof HttpErrorResponse ? error.status : 0;
   const body: unknown = error instanceof HttpErrorResponse ? error.error : null;
-  const detail = isRecord(body) && typeof body['detail'] === 'string' ? body['detail'] : null;
+  // DRF: { detail: "…" } – oder eine Liste, wenn eine View selbst eine ValidationError wirft
+  const detail =
+    isRecord(body) && typeof body['detail'] === 'string'
+      ? body['detail']
+      : Array.isArray(body) && body.length > 0 && body.every((m) => typeof m === 'string')
+        ? body.join(' ')
+        : null;
 
   return {
     kind: 'api-error',

@@ -7,7 +7,7 @@
 
 from django.conf import settings
 from drf_spectacular.utils import OpenApiResponse, extend_schema
-from rest_framework import status
+from rest_framework import generics, status
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -16,7 +16,9 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import AccessTokenSerializer, LoginSerializer, MeSerializer
+from .models import Employee
+from .permissions import IsFleetManager
+from .serializers import AccessTokenSerializer, EmployeeRefSerializer, LoginSerializer, MeSerializer
 
 COOKIE = settings.REFRESH_COOKIE
 
@@ -126,3 +128,12 @@ class MeView(APIView):
     @extend_schema(operation_id="auth_me", responses=MeSerializer)
     def get(self, request):
         return Response(MeSerializer(request.user).data)
+
+
+class EmployeeListView(generics.ListAPIView):
+    """GET /api/employees/ – aktive Mitarbeiter mit Namen, z. B. als Fahrer beim Buchen. Nur Fuhrparkleitung."""
+
+    permission_classes = [IsFleetManager]
+    serializer_class = EmployeeRefSerializer
+    pagination_class = None
+    queryset = Employee.objects.filter(is_active=True).order_by("last_name", "first_name")

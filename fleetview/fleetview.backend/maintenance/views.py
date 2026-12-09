@@ -1,4 +1,4 @@
-from django.db.models import Count, Prefetch, ProtectedError, Q
+from django.db.models import Prefetch, ProtectedError
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view, inline_serializer
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
@@ -44,9 +44,7 @@ class WorkshopViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
 
 def vehicles_with_status():
     """Fahrzeuge mit allem, was der abgeleitete Status braucht (ohne Abfrage pro Zeile)."""
-    return Vehicle.objects.select_related("model__manufacturer").annotate(
-        open_visit_count=Count("workshop_visits", filter=Q(workshop_visits__end_date__isnull=True))
-    )
+    return Vehicle.objects.with_status().select_related("model__manufacturer")
 
 
 @extend_schema_view(

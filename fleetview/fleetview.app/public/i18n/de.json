@@ -72,6 +72,12 @@
       "overdueOne": "1 Tag überfällig",
       "overdueDays": "{{count}} Tage überfällig",
       "inDays": "in {{count}} Tagen"
+    },
+    "timeline": {
+      "bookDay": "{{row}}, {{day}}: frei – buchen",
+      "barLabel": "{{label}}, {{from}} bis {{to}}",
+      "cluster": "{{count}}×",
+      "clusterLabel": "{{count}} Einträge am {{day}}"
     }
   },
   "auth": {
@@ -121,18 +127,121 @@
     "myBookings": "Meine Buchungen",
     "settings": "Einstellungen",
     "badges": {
-      "maintenance": "{{count}} fällige Termine"
+      "maintenance": "{{count}} fällige Termine",
+      "myBookings": "{{count}} anstehende Buchungen"
     }
   },
   "dashboard": {
     "title": "Übersicht"
   },
   "usage": {
-    "myBookings": {
-      "title": "Meine Buchungen"
-    },
     "plan": {
-      "title": "Belegungsplan"
+      "title": "Belegungsplan",
+      "subtitle": "Balken anklicken für Details · freien Tag anklicken, um zu buchen",
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat",
+      "count": "{{shown}} von {{total}} Fahrzeugen",
+      "marker": "{{service}} fällig ({{plate}})",
+      "legend": {
+        "active": "Läuft",
+        "reserved": "Reserviert",
+        "done": "Abgeschlossen",
+        "workshop": "Werkstatt",
+        "due": "Termin fällig",
+        "occupiedHint": "Grau: belegt"
+      },
+      "bar": {
+        "booking": "{{driver}} · {{purpose}}",
+        "mine": "{{purpose}}",
+        "occupied": "belegt",
+        "workshop": "Werkstatt · {{workshop}}"
+      }
+    },
+    "details": {
+      "booking": "Buchung",
+      "workshopStay": "Werkstattaufenthalt",
+      "appointment": "Termin fällig",
+      "period": "Zeitraum",
+      "driver": "Fahrer",
+      "purpose": "Zweck",
+      "mileage": "km-Stand",
+      "workshop": "Werkstatt",
+      "since": "seit {{date}}",
+      "completed": "Erledigt dabei",
+      "total": "Gesamt",
+      "totalSoFar": "Bisher",
+      "occupiedHint": "Belegt. Namen und Zweck anderer Buchungen sieht nur die Fuhrparkleitung.",
+      "several": "Mehrere Einträge – bitte auswählen"
+    },
+    "actions": {
+      "book": "Fahrzeug buchen",
+      "edit": "Ändern",
+      "cancel": "Stornieren",
+      "openVehicle": "Fahrzeug öffnen",
+      "completeVisit": "Besuch abschließen",
+      "editAppointment": "Termin bearbeiten",
+      "confirmCancel": "Buchung wirklich stornieren?",
+      "cancelled": "Buchung storniert."
+    },
+    "form": {
+      "titleNew": "Fahrzeug buchen",
+      "titleEdit": "Buchung ändern",
+      "vehicle": "Fahrzeug",
+      "driver": "Fahrer",
+      "period": "Zeitraum",
+      "startDate": "Von (Tag)",
+      "startTime": "Uhrzeit von",
+      "endDate": "Bis (Tag)",
+      "endTime": "Uhrzeit bis",
+      "purpose": "Zweck",
+      "purposePlaceholder": "z. B. Kundenbesuch Bremen",
+      "create": "Buchen",
+      "created": "Fahrzeug gebucht.",
+      "saved": "Buchung gespeichert.",
+      "applySuggestion": "Freies Zeitfenster übernehmen",
+      "hints": {
+        "endBeforeStart": "Das Ende muss nach dem Start liegen.",
+        "booked": "Schon gebucht:",
+        "workshop": "In der Werkstatt:",
+        "nextFree": "Gleich lang frei ab {{date}}.",
+        "self": "Du buchst für dich selbst."
+      }
+    },
+    "myBookings": {
+      "title": "Meine Buchungen",
+      "subtitle": "Fahrzeug buchen, abholen und zurückgeben – nur für dich selbst",
+      "next": "Nächste Buchung",
+      "current": "Laufende Fahrt",
+      "vehicleType": "Fahrzeugtyp",
+      "mileageAtPickup": "km-Stand bei Abholung",
+      "mileagePending": "wird beim Abholen erfasst",
+      "pickUp": "Abholen",
+      "giveBack": "Zurückgeben",
+      "confirmPickUp": "Abholen bestätigen",
+      "confirmGiveBack": "Rückgabe bestätigen",
+      "pickUpFrom": "Abholen ab {{date}}",
+      "mileageStart": "km-Stand jetzt",
+      "mileageEnd": "km-Stand bei Rückgabe",
+      "pickUpHint": "Beim Abholen wird der aktuelle km-Stand des Fahrzeugs übernommen; stimmt er nicht, kannst du ihn korrigieren.",
+      "giveBackHint": "Gib den km-Stand vom Tacho ein. Gibst du früher zurück, wird der Rest des Zeitraums frei.",
+      "pickedUp": "Fahrzeug abgeholt. Gute Fahrt!",
+      "givenBack": "Fahrzeug zurückgegeben. Danke!",
+      "none": "Du hast gerade keine Buchung.",
+      "noneAction": "Im Belegungsplan siehst du, wann welches Fahrzeug frei ist.",
+      "upcoming": "Weitere Buchungen",
+      "noUpcoming": "Keine weiteren Buchungen.",
+      "past": "Vergangene Fahrten",
+      "noPast": "Noch keine Fahrten.",
+      "columns": {
+        "date": "Datum",
+        "vehicle": "Fahrzeug",
+        "purpose": "Zweck",
+        "km": "km",
+        "driven": "Gefahren"
+      },
+      "privacy": "Im Belegungsplan siehst du, wann ein Fahrzeug belegt ist, aber nicht von wem. Namen und Zwecke anderer Buchungen sieht nur die Fuhrparkleitung.",
+      "editFor": "Buchung {{plate}} ändern",
+      "cancelFor": "Buchung {{plate}} stornieren"
     }
   },
   "vehicles": {
@@ -181,7 +290,8 @@
       "inShopSince": "In der Werkstatt seit {{date}} ({{workshop}}).",
       "tabs": {
         "history": "Werkstatthistorie",
-        "appointments": "Termine"
+        "appointments": "Termine",
+        "usage": "Nutzung"
       },
       "costs": {
         "title": "Werkstattkosten",
@@ -201,6 +311,14 @@
       },
       "appointments": {
         "empty": "Keine offenen Termine."
+      },
+      "usage": {
+        "empty": "Noch keine Buchungen.",
+        "period": "Zeitraum",
+        "driver": "Fahrer",
+        "purpose": "Zweck",
+        "driven": "Gefahren",
+        "status": "Status"
       }
     },
     "form": {
@@ -350,6 +468,12 @@
       "open": "offen",
       "scheduled": "geplant",
       "done": "erledigt"
+    },
+    "booking": {
+      "reserved": "reserviert",
+      "active": "läuft",
+      "completed": "abgeschlossen",
+      "cancelled": "storniert"
     }
   }
 }

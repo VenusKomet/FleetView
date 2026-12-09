@@ -1,0 +1,94 @@
+@let f = form();
+<app-side-panel panelId="booking" [titleKey]="isNew() ? 'usage.form.titleNew' : 'usage.form.titleEdit'" (closed)="closed.emit()">
+  <form id="booking-form" [formGroup]="f" novalidate class="space-y-1" (ngSubmit)="save.emit()">
+    @if (formErrors().length > 0) {
+      <div role="alert" class="mb-4 rounded-xl bg-danger px-5 py-4 text-danger-ink">
+        @for (message of formErrors(); track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    }
+
+    <app-form-field fieldId="booking-vehicle" labelKey="usage.form.vehicle" [control]="f.controls.vehicle_id">
+      <select id="booking-vehicle" formControlName="vehicle_id" aria-describedby="booking-vehicle-message"
+        class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+        <option [ngValue]="null" disabled>{{ 'common.select.placeholder' | translate }}</option>
+        @for (vehicle of vehicles(); track vehicle.id) {
+          <option [ngValue]="vehicle.id">{{ vehicle.label }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    @if (employees().length > 0) {
+      <app-form-field fieldId="booking-driver" labelKey="usage.form.driver" [control]="f.controls.driver_id">
+        <select id="booking-driver" formControlName="driver_id" aria-describedby="booking-driver-message"
+          class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink">
+          @for (employee of employees(); track employee.id) {
+            <option [ngValue]="employee.id">{{ employee.name }}</option>
+          }
+        </select>
+      </app-form-field>
+    }
+
+    <fieldset>
+      <legend class="sr-only">{{ 'usage.form.period' | translate }}</legend>
+      <div class="grid gap-x-4 sm:grid-cols-[1fr_8rem]">
+        <app-form-field fieldId="booking-start-date" labelKey="usage.form.startDate" [control]="f.controls.start_date">
+          <input id="booking-start-date" type="date" formControlName="start_date" aria-describedby="booking-start-date-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+        </app-form-field>
+        <app-form-field fieldId="booking-start-time" labelKey="usage.form.startTime" [control]="f.controls.start_time">
+          <input id="booking-start-time" type="time" step="900" formControlName="start_time" aria-describedby="booking-start-time-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+        </app-form-field>
+        <app-form-field fieldId="booking-end-date" labelKey="usage.form.endDate" [control]="f.controls.end_date">
+          <input id="booking-end-date" type="date" formControlName="end_date" aria-describedby="booking-end-date-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+        </app-form-field>
+        <app-form-field fieldId="booking-end-time" labelKey="usage.form.endTime" [control]="f.controls.end_time">
+          <input id="booking-end-time" type="time" step="900" formControlName="end_time" aria-describedby="booking-end-time-message"
+            class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+        </app-form-field>
+      </div>
+    </fieldset>
+
+    @if (f.hasError('endBeforeStart') && (f.controls.end_date.touched || f.controls.end_time.touched)) {
+      <p role="alert" class="mb-4 text-sm text-danger-ink">{{ 'usage.form.hints.endBeforeStart' | translate }}</p>
+    } @else if (conflict(); as c) {
+      <!-- Vorabprüfung: Hinweis mit freiem Zeitfenster -->
+      <div role="status" class="mb-4 rounded-xl bg-status-shop px-5 py-4 text-status-shop-ink">
+        <p>
+          {{ (c.kind === 'workshop' ? 'usage.form.hints.workshop' : 'usage.form.hints.booked') | translate }}
+          <app-period [start]="c.blocker.start" [end]="c.blocker.end" [withTime]="c.kind !== 'workshop'" />.
+        </p>
+        <p class="mt-1">
+          {{ 'usage.form.hints.nextFree' | translate: { date: (c.nextFree.start | date: 'EE, dd.MM. HH:mm') } }}
+        </p>
+        <button type="button" class="mt-3 min-h-11 rounded-lg border border-status-shop-ink/40 bg-surface px-4 font-semibold text-ink hover:bg-canvas"
+          (click)="applySuggestion.emit()">
+          {{ 'usage.form.applySuggestion' | translate }}
+        </button>
+      </div>
+    }
+
+    <app-form-field fieldId="booking-purpose" labelKey="usage.form.purpose" [control]="f.controls.purpose">
+      <input id="booking-purpose" type="text" maxlength="200" formControlName="purpose" autocomplete="off" aria-describedby="booking-purpose-message"
+        [placeholder]="'usage.form.purposePlaceholder' | translate"
+        class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink" />
+    </app-form-field>
+
+    @if (employees().length === 0) {
+      <p class="text-sm text-ink-muted">{{ 'usage.form.hints.self' | translate }}</p>
+    }
+  </form>
+
+  <ng-container panelFooter>
+    <button type="button" class="min-h-11 rounded-lg border border-line bg-surface px-5 font-semibold text-ink hover:bg-canvas" (click)="closed.emit()">
+      {{ 'common.actions.cancel' | translate }}
+    </button>
+    <button type="submit" form="booking-form" [disabled]="saving()"
+      class="min-h-11 rounded-lg bg-primary px-5 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60">
+      {{ (saving() ? 'common.actions.saving' : isNew() ? 'usage.form.create' : 'common.actions.save') | translate }}
+    </button>
+  </ng-container>
+</app-side-panel>

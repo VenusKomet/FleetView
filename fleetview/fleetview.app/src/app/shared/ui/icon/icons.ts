@@ -47,6 +47,8 @@ export const ICONS = {
   'panel-close': [rect(3, 3, 18, 18, 2), path('M9 3v18'), path('m16 15-3-3 3-3')],
   'panel-open': [rect(3, 3, 18, 18, 2), path('M9 3v18'), path('m14 9 3 3-3 3')],
   'chevron-down': [path('m6 9 6 6 6-6')],
+  'chevron-left': [path('m15 18-6-6 6-6')],
+  'chevron-right': [path('m9 18 6-6-6-6')],
   lock: [rect(3, 11, 18, 11, 2), path('M7 11V7a5 5 0 0 1 10 0v4')],
   logout: [path('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'), path('m16 17 5-5-5-5'), path('M21 12H9')],
   close: [path('M18 6 6 18'), path('m6 6 12 12')],

@@ -1,0 +1,81 @@
+<div class="overflow-x-auto overflow-y-hidden" [style.--days]="days().length">
+  <div class="timeline-body">
+    <!-- Kopf: Wochentag und Tag; der Inhalt der Zeilen trägt eigene Beschriftungen für Screenreader -->
+    <div class="timeline-row border-b border-line" aria-hidden="true">
+      <div class="timeline-label sticky left-0 z-20 h-full bg-surface"></div>
+      @for (day of days(); track $index) {
+        <div class="flex h-full flex-col items-center justify-center py-2 text-sm leading-tight"
+          [style.grid-column]="column($index)"
+          [class.bg-canvas]="isWeekend(day) && $index !== todayIndex()"
+          [class.bg-status-use]="$index === todayIndex()"
+          [class.text-primary]="$index === todayIndex()"
+          [class.font-semibold]="$index === todayIndex()"
+          [class.text-ink-muted]="$index !== todayIndex()">
+          <span>{{ day | date: 'EEEEEE' }}</span>
+          <span class="text-base" [class.text-ink]="$index !== todayIndex()">{{ day | date: 'd' }}</span>
+        </div>
+      }
+    </div>
+
+    @for (row of rows(); track row.id) {
+      <div class="timeline-row border-b border-line last:border-b-0" role="group" [attr.aria-label]="row.label">
+        <div class="timeline-label sticky left-0 z-20 flex h-full flex-col justify-center bg-surface py-2 pr-3">
+          <span class="font-semibold text-ink">{{ row.label }}</span>
+          @if (row.sublabel) {
+            <span class="text-sm text-ink-muted">{{ row.sublabel }}</span>
+          }
+        </div>
+
+        <!-- Tageszellen: Wochenende und heute hinterlegt, freie Tage als Button -->
+        @for (day of days(); track $index) {
+          <div class="h-full self-stretch p-0.5" [style.grid-column]="column($index)"
+            [class.bg-canvas]="isWeekend(day) && $index !== todayIndex()"
+            [class.bg-status-use]="$index === todayIndex()">
+            @if (canBook(row, $index)) {
+              <button type="button" class="size-full min-h-11 rounded-md hover:bg-primary/10 focus-visible:bg-primary/10"
+                [attr.aria-label]="'common.timeline.bookDay' | translate: { row: row.label, day: (day | date: 'EEEE, d. MMMM') }"
+                (click)="freeSlotClick.emit({ rowId: row.id, day })"></button>
+            }
+          </div>
+        }
+
+        @for (cluster of clusters().get(row.id) ?? []; track cluster.key) {
+          @let first = cluster.bars[0];
+          <button type="button"
+            class="relative z-10 mx-0.5 min-h-9 truncate rounded-md px-1.5 text-left text-sm font-semibold"
+            [class]="barClasses[first.kind]"
+            [class.ring-2]="isSelected(cluster)"
+            [class.ring-ink]="isSelected(cluster)"
+            [style.grid-column]="column(cluster.from, cluster.to)"
+            [attr.aria-pressed]="isSelected(cluster)"
+            [attr.title]="cluster.bars.length > 1 ? null : (first.labelKey | translate: first.labelParams)"
+            [attr.aria-label]="cluster.bars.length > 1
+              ? ('common.timeline.clusterLabel' | translate: { count: cluster.bars.length, day: (first.start | date: 'EEEE, d. MMMM') })
+              : ('common.timeline.barLabel' | translate: {
+                  label: (first.labelKey | translate: first.labelParams),
+                  from: (first.start | date: 'd.M. HH:mm'),
+                  to: (first.end | date: 'd.M. HH:mm') })"
+            (click)="barClick.emit(cluster.bars)">
+            @if (cluster.bars.length > 1) {
+              {{ 'common.timeline.cluster' | translate: { count: cluster.bars.length } }}
+            } @else {
+              {{ first.labelKey | translate: first.labelParams }}
+            }
+          </button>
+        }
+
+        @for (m of markersByRow().get(row.id) ?? []; track m.marker.id) {
+          <button type="button" class="relative z-10 inline-flex size-9 items-center justify-center justify-self-center rounded-md"
+            [style.grid-column]="column(m.index)"
+            [class.ring-2]="selectedIds().includes(m.marker.id)"
+            [class.ring-ink]="selectedIds().includes(m.marker.id)"
+            [attr.aria-label]="m.marker.labelKey | translate: m.marker.labelParams"
+            [attr.title]="m.marker.labelKey | translate: m.marker.labelParams"
+            (click)="markerClick.emit(m.marker)">
+            <span class="size-3.5 rotate-45 bg-danger-ink" aria-hidden="true"></span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
