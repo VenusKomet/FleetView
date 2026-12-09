@@ -31,6 +31,8 @@ export const routes: Routes = [
         canMatch: [roleGuard('fleet_manager', 'admin')],
         loadComponent: () => import('./features/settings/settings.page'),
       },
+      // unbekannte Adresse oder fehlende Rolle: Hinweis statt stiller Weiterleitung
+      { path: '**', loadComponent: () => import('./core/layout/not-found.page') },
     ],
   },
   { path: '**', redirectTo: '' },

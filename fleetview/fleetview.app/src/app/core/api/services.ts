@@ -4,6 +4,8 @@
 export { AppointmentsService } from './services/appointments.service';
 export { AuthService } from './services/auth.service';
 export { BookingsService } from './services/bookings.service';
+export { DepartmentsService } from './services/departments.service';
+export { EmployeeAccountsService } from './services/employee-accounts.service';
 export { EmployeesService } from './services/employees.service';
 export { ManufacturersService } from './services/manufacturers.service';
 export { ServiceTypesService } from './services/service-types.service';

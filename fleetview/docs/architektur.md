@@ -33,12 +33,13 @@ src/app/
 │  ├─ api/                  // generierte Models + Services aus OpenAPI (nicht von Hand ändern)
 │  ├─ auth/                 // AuthStore, JWT-Handling, authGuard, roleGuard, auth.interceptor.ts
 │  ├─ http/                 // error.interceptor.ts, api-error.ts
-│  ├─ layout/               // ShellComponent, navbar, account-menu, sidebar, layout.store.ts, side-panel, toast-outlet
+│  ├─ layout/               // ShellComponent, navbar, account-menu, change-password-panel, sidebar, layout.store.ts, toast-outlet, not-found.page
 │  ├─ master-data/          // MasterDataStore (Stammdaten für mehrere Features)
 │  ├─ vehicles/             // VehiclesStore (Fahrzeuge, gebraucht von Fahrzeuge, Wartung, Übersicht, Nutzung)
-│  └─ maintenance/          // MaintenanceStore + Fälligkeitsberechnung (Wartung, Fahrzeugliste, Seitenleiste)
+│  ├─ maintenance/          // MaintenanceStore, WorkshopVisitsStore + Fälligkeitsberechnung (Wartung, Fahrzeugliste, Seitenleiste)
+│  └─ usage/                // UsageStore + Regeln (Belegungsplan, Meine Buchungen, Fahrzeugdetail, Übersicht)
 ├─ shared/
-│  ├─ ui/                   // status-badge, kpi-card, data-table, tabs, empty-state, confirm-dialog, icon
+│  ├─ ui/                   // status-badge, kpi-card, tabs, side-panel, icon, asset-timeline (Monat), day-timeline (Stunden)
 │  ├─ forms/                // form-field, date-range-input, validators (km, Kennzeichen, FIN)
 │  └─ pipes/                // km.pipe, due-label.pipe, euro.pipe
 └─ features/
@@ -50,12 +51,12 @@ src/app/
    │  └─ ui/vehicle-filter-bar, vehicle-table, vehicle-facts, workshop-visit-panel
    ├─ usage/                // Belegungsplan, Meine Buchungen, Buchen/Abholen/Zurückgeben
    ├─ maintenance/          // Terminliste, Terminformular, WorkshopVisitStore
-   └─ settings/             // Einstellungen: ein Tab je Stammdaten-Bereich, nutzt den MasterDataStore
+   └─ settings/             // Einstellungen: ein Tab je Stammdaten-Bereich (MasterDataStore); Admin-Tabs mit EmployeeAccountsStore in data/
 ```
 
 Jedes Feature hat dieselbe Innenaufteilung: `pages/` (an Routen gebunden, kennen den Store), `ui/` (reine Darstellung über `input()`/`output()`), `data/` (Store und feature-spezifische Mapper).
 
-**Stores, die mehrere Features brauchen, liegen in `core/`** (`VehiclesStore`, `MaintenanceStore`, `MasterDataStore`), denn ein Feature importiert nie aus einem anderen Feature. Im Feature-Ordner `data/` bleibt, was nur dieses Feature braucht (Formulare, Mapper, eigene Stores).
+**Stores, die mehrere Features brauchen, liegen in `core/`** (`VehiclesStore`, `MaintenanceStore`, `WorkshopVisitsStore`, `UsageStore`, `MasterDataStore`), denn ein Feature importiert nie aus einem anderen Feature. Im Feature-Ordner `data/` bleibt, was nur dieses Feature braucht (Formulare, Mapper, eigene Stores).
 
 ## Routing
 
@@ -66,7 +67,7 @@ Jedes Feature wird lazy geladen; die Shell mit Navbar und Seitenleiste liegt um 
 | `/login` | Anmeldung (ohne Shell) | – |
 | `/` | Startseite: Fuhrparkleitung → Übersicht, Mitarbeiter → Weiterleitung auf `/meine-buchungen` | `authGuard` |
 | `/meine-buchungen` | Meine Buchungen (abholen, zurückgeben) | `authGuard` |
-| `/belegung?monat=2026-12&auswahl=&datum=` | Belegungsplan mit Detailpanel und Tagesansicht | `authGuard` |
+| `/belegung?monat=2026-12&auswahl=&datum=&pool=` | Belegungsplan mit Detailpanel und Tagesansicht | `authGuard` |
 | `/fahrzeuge?status=&typ=&q=&faellig=` | Fahrzeugliste mit Filter | `authGuard` |
 | `/fahrzeuge/:id?tab=historie\|termine\|nutzung&werkstatt=offen` | Fahrzeugdetail, Werkstatt-Panel per Query-Parameter | `authGuard`, Panel nur `fleet_manager` |
 | `/fahrzeuge/neu`, `/fahrzeuge/:id/bearbeiten` | Fahrzeugformular | `roleGuard('fleet_manager')` |
@@ -91,7 +92,7 @@ export const routes: Routes = [
       { path: 'einstellungen', canMatch: [roleGuard('fleet_manager', 'admin')], loadComponent: () => import('./features/settings/settings.page') },
     ],
   },
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: '' }, // ohne Anmeldung; angemeldet greift der '**'-Eintrag in der Shell (Seite nicht gefunden)
 ];
 ```
 
@@ -145,10 +146,11 @@ export const VehiclesStore = signalStore(
 | `AuthStore` (core) | angemeldeter Employee, Rollen, Access-Token (nur im Speicher) | `isEmployeeOnly`, `isFleetManager`, `isAdmin` |
 | `LayoutStore` (core) | Seitenleiste eingeklappt, Sprache | – |
 | `VehiclesStore` (core) | Fahrzeuge, Filter, ausgewähltes Fahrzeug | `filtered`, `countByStatus` |
-| `UsageStore` | Buchungen im sichtbaren Monat, Auswahl im Plan, eigene Buchungen | `barsByVehicle`, `myBookings`, `selection`, `conflicts` |
+| `UsageStore` (core) | Buchungen im sichtbaren Monat, Auswahl im Plan, eigene Buchungen | `barsByVehicle`, `myBookings`, `selection`, `conflicts` |
 | `MaintenanceStore` (core) | offene und geplante Termine | `overdue`, `dueIn30Days`, `later`, `attentionCount`, `nextByVehicle` |
-| `WorkshopVisitStore` | offener Besuch im Panel, Positionen | `total`, `followUpSuggestions` |
-| `MasterDataStore` (core) | Hersteller, Modelle, Typen, Leistungsarten, Werkstätten, Abteilungen, Pools | Auswahllisten für Selects |
+| `WorkshopVisitsStore` (core) | Werkstattbesuche, offener Besuch im Panel, Positionen | `total`, `followUpSuggestions` |
+| `MasterDataStore` (core) | Hersteller, Modelle, Typen, Leistungsarten, Werkstätten, Abteilungen, Pools | Auswahllisten für Selects, `hasMultiplePools` |
+| `EmployeeAccountsStore` (settings) | Mitarbeiterkonten für den Admin-Tab | `sorted` |
 
 Das Dashboard hat keinen eigenen Store, sondern liest aus `VehiclesStore`, `UsageStore` und `MaintenanceStore`. Filtern bei 14 Fahrzeugen clientseitig; bei den Buchungen lädt der Store nur den sichtbaren Monat (`?from=&to=`).
 
@@ -266,6 +268,7 @@ Die Überschneidungsprüfung läuft im `UsageStore` über die geladenen Buchunge
 - `401` → erst Token erneuern, sonst abmelden und zur Anmeldung mit `returnUrl`
 - `403` → Toast „Dafür fehlt dir die Berechtigung.“
 - `5xx` oder Netzwerkfehler → Toast mit „Erneut versuchen“
+- unbekannte Adresse oder fehlende Rolle für eine Route → Seite „Seite nicht gefunden“ in der Shell (`path: '**'` unter den geschützten Routen)
 
 **Anmeldung per JWT** mit `djangorestframework-simplejwt`:
 

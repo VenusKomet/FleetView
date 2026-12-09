@@ -29,7 +29,7 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
  * Belegungsplan: ein Monat, alle Fahrzeuge. Query-Parameter:
  * `monat=2026-12`, `auswahl=buchung-12` (Detailpanel; mehrere durch Komma),
  * `buchen=neu|<id>` (Buchungsformular), `fahrzeug=<id>&tag=2026-12-10` (Vorbelegung),
- * `datum=2026-12-07` (Tag der Tagesansicht).
+ * `datum=2026-12-07` (Tag der Tagesansicht), `pool=<id>` (nur bei mehreren Pools).
  */
 @Component({
   selector: 'app-usage-plan-page',
@@ -44,6 +44,15 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
         <p class="mt-1 text-ink-muted">{{ 'usage.plan.subtitle' | translate }}</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        @if (masterData.hasMultiplePools()) {
+          <label for="plan-pool" class="sr-only">{{ 'usage.plan.pool' | translate }}</label>
+          <select id="plan-pool" class="min-h-11 rounded-lg border border-line bg-surface px-3 text-ink" (change)="selectPool($any($event.target).value)">
+            <option value="" [selected]="poolId() === null">{{ 'usage.plan.allPools' | translate }}</option>
+            @for (p of masterData.pools(); track p.id) {
+              <option [value]="p.id" [selected]="poolId() === p.id">{{ p.name }}</option>
+            }
+          </select>
+        }
         <button type="button" class="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-canvas"
           [attr.aria-label]="'usage.plan.previousMonth' | translate" (click)="goToMonth(-1)">
           <app-icon name="chevron-left" />
@@ -60,7 +69,7 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
     </div>
 
     <section class="mt-6 rounded-xl border border-line bg-surface" [attr.aria-label]="'usage.plan.title' | translate">
-      <app-plan-legend [showMarkers]="auth.isFleetManager()" [shown]="rows().length" [total]="vehicles.vehicles().length" />
+      <app-plan-legend [showMarkers]="auth.isFleetManager()" [shown]="rows().length" [total]="activeVehicleCount()" />
       @if (usage.errorKey(); as errorKey) {
         <p role="alert" class="mx-6 mb-4 rounded-lg bg-danger px-4 py-3 text-danger-ink">{{ errorKey | translate }}</p>
       }
@@ -152,13 +161,14 @@ export default class UsagePlanPage {
   readonly fahrzeug = input(null, { transform: optionalId });
   readonly tag = input<string | undefined>();
   readonly datum = input<string | undefined>();
+  readonly pool = input(null, { transform: optionalId });
 
   protected readonly auth = inject(AuthStore);
   protected readonly usage = inject(UsageStore);
   protected readonly vehicles = inject(VehiclesStore);
   private readonly visits = inject(WorkshopVisitsStore);
   private readonly maintenance = inject(MaintenanceStore);
-  private readonly masterData = inject(MasterDataStore);
+  protected readonly masterData = inject(MasterDataStore);
   private readonly toasts = inject(ToastStore);
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
@@ -169,11 +179,18 @@ export default class UsagePlanPage {
   /** Tag der Tagesansicht */
   protected readonly day = computed(() => planDay(this.datum(), this.range(), this.today));
 
-  /** alle Fahrzeuge außer ausgemusterten; gesperrte sind sichtbar, aber nicht buchbar */
+  /** Pool-Filter greift nur, wenn es mehrere Pools gibt und der Pool existiert */
+  protected readonly poolId = computed(() => {
+    const id = this.pool();
+    return this.masterData.hasMultiplePools() && this.masterData.pools().some((p) => p.id === id) ? id : null;
+  });
+  private readonly activeVehicles = computed(() => this.vehicles.sorted().filter((v) => v.status !== 'decommissioned'));
+  protected readonly activeVehicleCount = computed(() => this.activeVehicles().length);
+
+  /** alle Fahrzeuge außer ausgemusterten (ggf. nur ein Pool); gesperrte sind sichtbar, aber nicht buchbar */
   protected readonly rows = computed<TimelineRow[]>(() =>
-    this.vehicles
-      .sorted()
-      .filter((v) => v.status !== 'decommissioned')
+    this.activeVehicles()
+      .filter((v) => this.poolId() === null || v.pool.id === this.poolId())
       .map((v) => ({ id: String(v.id), label: v.license_plate, sublabel: v.model.name, bookable: v.status !== 'blocked' })),
   );
   protected readonly bars = computed(() => this.usage.barsFor(this.range(), this.today));
@@ -239,6 +256,10 @@ export default class UsagePlanPage {
 
   protected workshopOf(id: number) {
     return this.masterData.workshops().find((w) => w.id === id) ?? null;
+  }
+
+  protected selectPool(value: string): void {
+    this.navigate({ pool: value === '' ? null : value, auswahl: null }, true);
   }
 
   protected goToMonth(delta: number): void {

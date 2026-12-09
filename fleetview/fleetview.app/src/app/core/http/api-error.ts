@@ -32,7 +32,7 @@ export function toApiError(error: unknown): ApiError {
   if (isApiError(error)) return error;
 
   const status = error instanceof HttpErrorResponse ? error.status : 0;
-  const body: unknown = error instanceof HttpErrorResponse ? error.error : null;
+  const body = parseBody(error instanceof HttpErrorResponse ? error.error : null);
   // DRF: { detail: "…" } – oder eine Liste, wenn eine View selbst eine ValidationError wirft
   const detail =
     isRecord(body) && typeof body['detail'] === 'string'
@@ -48,6 +48,16 @@ export function toApiError(error: unknown): ApiError {
     detail,
     fieldErrors: status === 400 && isRecord(body) ? extractFieldErrors(body) : {},
   };
+}
+
+/** Endpunkte ohne Antwortinhalt (204) fragen Text an; ein Fehler kommt dann als JSON-String */
+function parseBody(body: unknown): unknown {
+  if (typeof body !== 'string') return body;
+  try {
+    return JSON.parse(body);
+  } catch {
+    return null;
+  }
 }
 
 function messageKeyFor(status: number): string {

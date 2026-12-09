@@ -17,6 +17,8 @@ import { authLogout } from '../fn/auth/auth-logout';
 import { AuthLogout$Params } from '../fn/auth/auth-logout';
 import { authMe } from '../fn/auth/auth-me';
 import { AuthMe$Params } from '../fn/auth/auth-me';
+import { authPasswordChange } from '../fn/auth/auth-password-change';
+import { AuthPasswordChange$Params } from '../fn/auth/auth-password-change';
 import { authRefresh } from '../fn/auth/auth-refresh';
 import { AuthRefresh$Params } from '../fn/auth/auth-refresh';
 import { Me } from '../models/me';
@@ -90,6 +92,37 @@ export class AuthService extends BaseService {
     const resp = this.authMe$Response(params, context);
     return resp.pipe(
       map((r: StrictHttpResponse<Me>): Me => r.body)
+    );
+  }
+
+  /** Path part for operation `authPasswordChange()` */
+  static readonly AuthPasswordChangePath = '/api/auth/password/';
+
+  /**
+   * POST /api/auth/password/ – eigenes Passwort ändern (altes Passwort zur Bestätigung).
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `authPasswordChange()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  authPasswordChange$Response(params: AuthPasswordChange$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
+    const obs = authPasswordChange(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * POST /api/auth/password/ – eigenes Passwort ändern (altes Passwort zur Bestätigung).
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `authPasswordChange$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  authPasswordChange(params: AuthPasswordChange$Params, context?: HttpContext): Observable<void> {
+    const resp = this.authPasswordChange$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<void>): void => r.body)
     );
   }
 

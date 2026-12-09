@@ -11,10 +11,18 @@ import { ApiConfiguration } from '../api-configuration';
 import { StrictHttpResponse } from '../strict-http-response';
 
 import { VehiclePool } from '../models/vehicle-pool';
+import { vehiclePoolsCreate } from '../fn/vehicle-pools/vehicle-pools-create';
+import { VehiclePoolsCreate$Params } from '../fn/vehicle-pools/vehicle-pools-create';
+import { vehiclePoolsDestroy } from '../fn/vehicle-pools/vehicle-pools-destroy';
+import { VehiclePoolsDestroy$Params } from '../fn/vehicle-pools/vehicle-pools-destroy';
 import { vehiclePoolsList } from '../fn/vehicle-pools/vehicle-pools-list';
 import { VehiclePoolsList$Params } from '../fn/vehicle-pools/vehicle-pools-list';
+import { vehiclePoolsPartialUpdate } from '../fn/vehicle-pools/vehicle-pools-partial-update';
+import { VehiclePoolsPartialUpdate$Params } from '../fn/vehicle-pools/vehicle-pools-partial-update';
 import { vehiclePoolsRetrieve } from '../fn/vehicle-pools/vehicle-pools-retrieve';
 import { VehiclePoolsRetrieve$Params } from '../fn/vehicle-pools/vehicle-pools-retrieve';
+import { vehiclePoolsUpdate } from '../fn/vehicle-pools/vehicle-pools-update';
+import { VehiclePoolsUpdate$Params } from '../fn/vehicle-pools/vehicle-pools-update';
 
 @Injectable({ providedIn: 'root' })
 export class VehiclePoolsService extends BaseService {
@@ -26,7 +34,7 @@ export class VehiclePoolsService extends BaseService {
   static readonly VehiclePoolsListPath = '/api/vehicle-pools/';
 
   /**
-   * Pools nur lesen; gepflegt werden sie später im Admin-Tab „Abteilungen & Pools“.
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
    *
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
    * To access only the response body, use `vehiclePoolsList()` instead.
@@ -39,7 +47,7 @@ export class VehiclePoolsService extends BaseService {
   }
 
   /**
-   * Pools nur lesen; gepflegt werden sie später im Admin-Tab „Abteilungen & Pools“.
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
    *
    * This method provides access only to the response body.
    * To access the full response (for headers, for example), `vehiclePoolsList$Response()` instead.
@@ -53,11 +61,42 @@ export class VehiclePoolsService extends BaseService {
     );
   }
 
+  /** Path part for operation `vehiclePoolsCreate()` */
+  static readonly VehiclePoolsCreatePath = '/api/vehicle-pools/';
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `vehiclePoolsCreate()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsCreate$Response(params: VehiclePoolsCreate$Params, context?: HttpContext): Observable<StrictHttpResponse<VehiclePool>> {
+    const obs = vehiclePoolsCreate(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `vehiclePoolsCreate$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsCreate(params: VehiclePoolsCreate$Params, context?: HttpContext): Observable<VehiclePool> {
+    const resp = this.vehiclePoolsCreate$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<VehiclePool>): VehiclePool => r.body)
+    );
+  }
+
   /** Path part for operation `vehiclePoolsRetrieve()` */
   static readonly VehiclePoolsRetrievePath = '/api/vehicle-pools/{id}/';
 
   /**
-   * Pools nur lesen; gepflegt werden sie später im Admin-Tab „Abteilungen & Pools“.
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
    *
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
    * To access only the response body, use `vehiclePoolsRetrieve()` instead.
@@ -70,7 +109,7 @@ export class VehiclePoolsService extends BaseService {
   }
 
   /**
-   * Pools nur lesen; gepflegt werden sie später im Admin-Tab „Abteilungen & Pools“.
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
    *
    * This method provides access only to the response body.
    * To access the full response (for headers, for example), `vehiclePoolsRetrieve$Response()` instead.
@@ -79,6 +118,99 @@ export class VehiclePoolsService extends BaseService {
    */
   vehiclePoolsRetrieve(params: VehiclePoolsRetrieve$Params, context?: HttpContext): Observable<VehiclePool> {
     const resp = this.vehiclePoolsRetrieve$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<VehiclePool>): VehiclePool => r.body)
+    );
+  }
+
+  /** Path part for operation `vehiclePoolsUpdate()` */
+  static readonly VehiclePoolsUpdatePath = '/api/vehicle-pools/{id}/';
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `vehiclePoolsUpdate()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsUpdate$Response(params: VehiclePoolsUpdate$Params, context?: HttpContext): Observable<StrictHttpResponse<VehiclePool>> {
+    const obs = vehiclePoolsUpdate(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `vehiclePoolsUpdate$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsUpdate(params: VehiclePoolsUpdate$Params, context?: HttpContext): Observable<VehiclePool> {
+    const resp = this.vehiclePoolsUpdate$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<VehiclePool>): VehiclePool => r.body)
+    );
+  }
+
+  /** Path part for operation `vehiclePoolsDestroy()` */
+  static readonly VehiclePoolsDestroyPath = '/api/vehicle-pools/{id}/';
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `vehiclePoolsDestroy()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  vehiclePoolsDestroy$Response(params: VehiclePoolsDestroy$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
+    const obs = vehiclePoolsDestroy(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `vehiclePoolsDestroy$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  vehiclePoolsDestroy(params: VehiclePoolsDestroy$Params, context?: HttpContext): Observable<void> {
+    const resp = this.vehiclePoolsDestroy$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<void>): void => r.body)
+    );
+  }
+
+  /** Path part for operation `vehiclePoolsPartialUpdate()` */
+  static readonly VehiclePoolsPartialUpdatePath = '/api/vehicle-pools/{id}/';
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `vehiclePoolsPartialUpdate()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsPartialUpdate$Response(params: VehiclePoolsPartialUpdate$Params, context?: HttpContext): Observable<StrictHttpResponse<VehiclePool>> {
+    const obs = vehiclePoolsPartialUpdate(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge.
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `vehiclePoolsPartialUpdate$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  vehiclePoolsPartialUpdate(params: VehiclePoolsPartialUpdate$Params, context?: HttpContext): Observable<VehiclePool> {
+    const resp = this.vehiclePoolsPartialUpdate$Response(params, context);
     return resp.pipe(
       map((r: StrictHttpResponse<VehiclePool>): VehiclePool => r.body)
     );

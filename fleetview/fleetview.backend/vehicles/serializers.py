@@ -4,7 +4,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
-from accounts.models import Role
+from accounts.models import Department, Role
 
 from .models import (
     CurrentHolderKind,
@@ -70,20 +70,32 @@ class ManufacturerSerializer(serializers.ModelSerializer):
         }
 
 
-class VehiclePoolSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = VehiclePool
-        fields = ["id", "name", "is_company_wide"]
-
-
-# --- Fahrzeug -------------------------------------------------------------------
-
-
 class NamedRefSerializer(serializers.Serializer):
     """Verweis mit Anzeigenamen, z. B. { id: 3, name: "Volkswagen" }."""
 
     id = serializers.IntegerField()
     name = serializers.CharField()
+
+
+class VehiclePoolSerializer(serializers.ModelSerializer):
+    """Pool mit Fahrzeugzahl und den Abteilungen, die ihn buchen dürfen (gepflegt vom admin)."""
+
+    name = serializers.CharField(
+        max_length=100,
+        validators=[UniqueValidator(VehiclePool.objects.all(), "Diesen Pool gibt es schon.", lookup="iexact")],
+    )
+    vehicle_count = serializers.IntegerField(read_only=True, default=0)
+    departments = NamedRefSerializer(many=True, read_only=True)
+    department_ids = serializers.PrimaryKeyRelatedField(
+        source="departments", queryset=Department.objects.all(), many=True, write_only=True, required=False
+    )
+
+    class Meta:
+        model = VehiclePool
+        fields = ["id", "name", "is_company_wide", "vehicle_count", "departments", "department_ids"]
+
+
+# --- Fahrzeug -------------------------------------------------------------------
 
 
 class CurrentHolderSerializer(serializers.Serializer):

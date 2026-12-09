@@ -7,7 +7,7 @@ import { startWith, switchMap } from 'rxjs';
 /** Fehler, deren Meldung über einen Schlüssel `common.validation.<name>` kommt (Reihenfolge = Priorität). */
 const KNOWN_ERRORS = [
   'required', 'email', 'min', 'max', 'minlength', 'maxlength',
-  'vin', 'licensePlate', 'licensePlateTaken', 'mileageDecreased',
+  'vin', 'licensePlate', 'licensePlateTaken', 'mileageDecreased', 'passwordMismatch',
 ] as const;
 
 /**
@@ -19,6 +19,7 @@ const KNOWN_ERRORS = [
 @Component({
   selector: 'app-form-field',
   imports: [TranslatePipe],
+  host: { class: 'block' },
   template: `
     <label [for]="fieldId()" class="block text-sm font-medium text-ink">
       {{ labelKey() | translate }}

@@ -15,7 +15,16 @@ docker compose up -d --build
 | http://localhost:8080/api/docs/ | API-Dokumentation (Swagger UI) |
 | http://localhost:8080/admin/ | Django-Admin (Konto per `docker compose exec backend python manage.py createsuperuser`) |
 
-Beispielkonten für `employee` und `fleet_manager` stehen in `.env.example` (`DJANGO_SEED_DEMO=true`).
+### Beispielkonten
+
+Mit `DJANGO_SEED_DEMO=true` legt das Backend beim Start diese Konten an. Alle mit Login nutzen dasselbe Passwort aus `DEMO_PASSWORD` in der `.env`.
+
+| Konto | Name | Rollen | Sieht |
+| --- | --- | --- | --- |
+| `j.hoffmann@sensortec.example` | Jonas Hoffmann | employee | Belegungsplan, Meine Buchungen |
+| `m.becker@sensortec.example` | Maria Becker | employee, fleet_manager | alles außer den Admin-Einstellungen |
+| `r.krause@sensortec.example` | Ralf Krause | employee, admin | Buchungen und Einstellungen „Mitarbeiter & Rollen“, „Abteilungen & Pools“ |
+| `p.richter@sensortec.example` | Paula Richter (Vertrieb) | employee | kein Login, bis ein Admin ein Passwort vergibt |
 
 ## Entwicklung Frontend
 

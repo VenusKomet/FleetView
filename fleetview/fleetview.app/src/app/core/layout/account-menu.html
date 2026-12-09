@@ -77,3 +77,9 @@
     </div>
   </div>
 }
+
+@if (passwordPanelOpen()) {
+  @defer {
+    <app-change-password-panel (closed)="passwordPanelOpen.set(false)" />
+  }
+}

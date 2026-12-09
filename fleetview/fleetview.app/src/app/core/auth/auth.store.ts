@@ -5,7 +5,7 @@ import { Observable, finalize, firstValueFrom, map, shareReplay, tap } from 'rxj
 
 import { Me, RoleName } from '../api/models';
 import { AuthService } from '../api/services';
-import { toApiError } from '../http/api-error';
+import { ApiError, toApiError } from '../http/api-error';
 
 interface AuthState {
   /** Access-Token nur im Arbeitsspeicher – nie im localStorage. Nach dem Neuladen holt restoreSession() einen neuen. */
@@ -109,6 +109,18 @@ export const AuthStore = signalStore(
           await loadEmployee();
         } catch {
           clearSession();
+        }
+      },
+
+      /** Eigenes Passwort ändern. Die Anmeldung bleibt bestehen. */
+      async changePassword(oldPassword: string, newPassword: string): Promise<{ ok: true } | { ok: false; error: ApiError }> {
+        try {
+          await firstValueFrom(
+            store._api.authPasswordChange({ body: { old_password: oldPassword, new_password: newPassword } }),
+          );
+          return { ok: true };
+        } catch (error) {
+          return { ok: false, error: toApiError(error) };
         }
       },
 

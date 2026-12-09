@@ -6,8 +6,9 @@
 """
 
 from django.conf import settings
+from django.db.models import Count, ProtectedError
 from drf_spectacular.utils import OpenApiResponse, extend_schema
-from rest_framework import generics, status
+from rest_framework import generics, mixins, status, viewsets
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -16,9 +17,17 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import Employee
-from .permissions import IsFleetManager
-from .serializers import AccessTokenSerializer, EmployeeRefSerializer, LoginSerializer, MeSerializer
+from .models import Department, Employee
+from .permissions import IsAdmin, IsAdminOrReadOnly, IsFleetManager
+from .serializers import (
+    AccessTokenSerializer,
+    DepartmentSerializer,
+    EmployeeAccountSerializer,
+    EmployeeRefSerializer,
+    LoginSerializer,
+    MeSerializer,
+    PasswordChangeSerializer,
+)
 
 COOKIE = settings.REFRESH_COOKIE
 
@@ -137,3 +146,48 @@ class EmployeeListView(generics.ListAPIView):
     serializer_class = EmployeeRefSerializer
     pagination_class = None
     queryset = Employee.objects.filter(is_active=True).order_by("last_name", "first_name")
+
+
+class PasswordChangeView(APIView):
+    """POST /api/auth/password/ – eigenes Passwort ändern (altes Passwort zur Bestätigung)."""
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(operation_id="auth_password_change", request=PasswordChangeSerializer, responses={204: None})
+    def post(self, request):
+        serializer = PasswordChangeSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        request.user.set_password(serializer.validated_data["new_password"])
+        request.user.save(update_fields=["password"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class EmployeeAccountViewSet(
+    mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.CreateModelMixin, mixins.UpdateModelMixin,
+    viewsets.GenericViewSet,
+):
+    """Mitarbeiterkonten (nur admin). Gelöscht wird nicht – Konten werden deaktiviert, Buchungen bleiben."""
+
+    permission_classes = [IsAdmin]
+    serializer_class = EmployeeAccountSerializer
+    pagination_class = None
+    queryset = Employee.objects.select_related("department").prefetch_related("roles").order_by("last_name", "first_name")
+
+
+class DepartmentViewSet(viewsets.ModelViewSet):
+    """Abteilungen: lesen alle, pflegen nur admin. Löschen nur ohne Mitarbeiter."""
+
+    permission_classes = [IsAdminOrReadOnly]
+    serializer_class = DepartmentSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Department.objects.annotate(employee_count=Count("employees")).order_by("name")
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {"detail": "Der Abteilung sind noch Mitarbeiter zugeordnet."}, status=status.HTTP_409_CONFLICT
+            )

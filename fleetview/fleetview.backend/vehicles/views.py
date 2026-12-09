@@ -3,7 +3,7 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
-from accounts.permissions import IsFleetManagerOrReadOnly
+from accounts.permissions import IsAdminOrReadOnly, IsFleetManagerOrReadOnly
 
 from .models import Manufacturer, Vehicle, VehicleModel, VehiclePool, VehicleType
 from .serializers import (
@@ -73,9 +73,12 @@ class VehicleTypeViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
         return VehicleType.objects.annotate(vehicle_count=Count("vehicles"))
 
 
-class VehiclePoolViewSet(viewsets.ReadOnlyModelViewSet):
-    """Pools nur lesen; gepflegt werden sie später im Admin-Tab „Abteilungen & Pools“."""
+class VehiclePoolViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
+    """Pools: lesen alle, pflegen nur admin (Tab „Abteilungen & Pools“). Löschen nur ohne Fahrzeuge."""
 
     serializer_class = VehiclePoolSerializer
-    permission_classes = [IsFleetManagerOrReadOnly]
-    queryset = VehiclePool.objects.all()
+    permission_classes = [IsAdminOrReadOnly]
+    protected_message = "Im Pool sind noch Fahrzeuge und er kann nicht gelöscht werden."
+
+    def get_queryset(self):
+        return VehiclePool.objects.annotate(vehicle_count=Count("vehicles", distinct=True)).prefetch_related("departments")

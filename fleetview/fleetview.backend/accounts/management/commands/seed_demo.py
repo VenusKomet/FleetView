@@ -1,4 +1,7 @@
-"""Legt Beispielkonten für die Rollen `employee` und `fleet_manager` an.
+"""Legt Beispielkonten für die Rollen `employee`, `fleet_manager` und `admin` an.
+
+Dazu die Abteilung „Vertrieb“ mit einem Mitarbeiter ohne Login: Vertrieb darf den Pool „Logistik“
+nicht buchen. Der Admin kann ihm ein Passwort geben, dann sieht man die Buchungsregel.
 
 Aufruf: python manage.py seed_demo
 Das Passwort kommt aus der Umgebungsvariable DEMO_PASSWORD (siehe .env.example).
@@ -27,11 +30,27 @@ DEMO_EMPLOYEES = [
         "employee_number": "P-1002",
         "roles": [Role.Name.EMPLOYEE, Role.Name.FLEET_MANAGER],
     },
+    {
+        "email": "r.krause@sensortec.example",
+        "first_name": "Ralf",
+        "last_name": "Krause",
+        "employee_number": "P-1003",
+        "roles": [Role.Name.EMPLOYEE, Role.Name.ADMIN],
+        "department": None,  # IT, keine Fachabteilung
+    },
 ]
+
+# ohne Passwort: kann sich erst anmelden, wenn der Admin eins vergibt
+SALES_EMPLOYEE = {
+    "email": "p.richter@sensortec.example",
+    "first_name": "Paula",
+    "last_name": "Richter",
+    "employee_number": "P-2001",
+}
 
 
 class Command(BaseCommand):
-    help = "Legt Beispielkonten für employee und fleet_manager an."
+    help = "Legt Beispielkonten für employee, fleet_manager und admin an."
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -40,6 +59,7 @@ class Command(BaseCommand):
             raise CommandError("DEMO_PASSWORD ist nicht gesetzt.")
 
         department, _ = Department.objects.get_or_create(name="Logistik")
+        sales, _ = Department.objects.get_or_create(name="Vertrieb")
 
         for data in DEMO_EMPLOYEES:
             if Employee.objects.filter(email=data["email"]).exists():
@@ -51,7 +71,12 @@ class Command(BaseCommand):
                 first_name=data["first_name"],
                 last_name=data["last_name"],
                 employee_number=data["employee_number"],
-                department=department,
+                department=data.get("department", department),
             )
             employee.roles.set(Role.objects.filter(name__in=data["roles"]))
             self.stdout.write(self.style.SUCCESS(f"angelegt: {data['email']}"))
+
+        if not Employee.objects.filter(email=SALES_EMPLOYEE["email"]).exists():
+            employee = Employee.objects.create_user(password=None, department=sales, **SALES_EMPLOYEE)
+            employee.roles.set(Role.objects.filter(name=Role.Name.EMPLOYEE))
+            self.stdout.write(self.style.SUCCESS(f"angelegt (ohne Login): {SALES_EMPLOYEE['email']}"))

@@ -11,7 +11,8 @@
       "cancel": "Abbrechen",
       "save": "Speichern",
       "saving": "Speichert …",
-      "edit": "Bearbeiten"
+      "edit": "Bearbeiten",
+      "delete": "Löschen"
     },
     "errors": {
       "network": "Keine Verbindung zum Server.",
@@ -48,7 +49,8 @@
       "licensePlateTaken": "Dieses Kennzeichen ist schon vergeben.",
       "mileageDecreased": "Der km-Stand darf nicht kleiner werden (bisher {{previous}} km).",
       "invalid": "Ungültige Eingabe.",
-      "optional": "(optional)"
+      "optional": "(optional)",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein."
     },
     "interval": {
       "plain": {
@@ -112,8 +114,16 @@
       "de": "Deutsch"
     },
     "changePassword": "Passwort ändern",
-    "changePasswordSoon": "Passwort ändern folgt in einem späteren Schritt.",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "password": {
+      "title": "Passwort ändern",
+      "old": "Aktuelles Passwort",
+      "new": "Neues Passwort",
+      "hint": "Mindestens 8 Zeichen, nicht nur Ziffern und nicht zu einfach.",
+      "repeat": "Neues Passwort wiederholen",
+      "submit": "Passwort ändern",
+      "changed": "Passwort geändert."
+    }
   },
   "roles": {
     "employee": "Mitarbeiter",
@@ -126,7 +136,12 @@
     "expand": "Ausklappen",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "home": "Zur Startseite"
+    "home": "Zur Startseite",
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Diese Adresse gibt es nicht, oder deine Rolle hat keinen Zugriff darauf.",
+      "home": "Zur Startseite"
+    }
   },
   "nav": {
     "dashboard": "Übersicht",
@@ -214,7 +229,9 @@
         "mine": "{{purpose}}",
         "occupied": "belegt",
         "workshop": "Werkstatt · {{workshop}}"
-      }
+      },
+      "pool": "Pool",
+      "allPools": "Alle Pools"
     },
     "details": {
       "booking": "Buchung",
@@ -502,7 +519,10 @@
     "tabs": {
       "vehicleData": "Fahrzeugdaten",
       "serviceTypes": "Leistungsarten",
-      "workshops": "Werkstätten"
+      "workshops": "Werkstätten",
+      "employees": "Mitarbeiter & Rollen",
+      "departmentsPools": "Abteilungen & Pools",
+      "adminBadge": "Admin"
     },
     "vehicleData": {
       "manufacturers": "Hersteller & Modelle",
@@ -537,6 +557,76 @@
       "city": "Ort",
       "phone": "Telefon",
       "empty": "Noch keine Werkstätten."
+    },
+    "employees": {
+      "title": "Mitarbeiter & Rollen",
+      "subtitle": "Konten, Abteilung und Rechte. Deaktivierte Konten können sich nicht mehr anmelden, ihre Buchungen bleiben erhalten.",
+      "add": "+ Mitarbeiter",
+      "name": "Name",
+      "number": "Personalnummer",
+      "email": "E-Mail",
+      "department": "Abteilung",
+      "roles": "Rollen",
+      "status": "Status",
+      "noLogin": "ohne Login",
+      "activeBadge": "aktiv",
+      "inactive": "deaktiviert",
+      "editFor": "{{name}} bearbeiten",
+      "titleNew": "Mitarbeiter anlegen",
+      "titleEdit": "{{name}} bearbeiten",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "noDepartment": "keine Abteilung",
+      "emailHint": "Damit meldet sich die Person an.",
+      "roleHints": {
+        "employee": "Fahrzeuge für sich selbst buchen, abholen und zurückgeben.",
+        "fleet_manager": "Für andere buchen, Fahrzeuge, Termine und Werkstattbesuche pflegen, Übersicht und Stammdaten.",
+        "admin": "Mitarbeiter, Rollen, Abteilungen und Pools verwalten."
+      },
+      "noRole": "Mindestens eine Rolle auswählen.",
+      "password": "Startpasswort",
+      "passwordHint": "Mindestens 8 Zeichen. Die Person kann es danach im Konto-Menü ändern.",
+      "newPassword": "Neues Passwort",
+      "newPasswordHint": "Leer lassen, um das Passwort nicht zu ändern.",
+      "active": "Konto aktiv",
+      "activeHint": "Ohne Haken kann sich die Person nicht mehr anmelden.",
+      "activeSelf": "Das eigene Konto lässt sich nicht deaktivieren.",
+      "create": "Anlegen",
+      "created": "Mitarbeiter angelegt.",
+      "saved": "Änderungen gespeichert."
+    },
+    "departments": {
+      "title": "Abteilungen",
+      "subtitle": "Mitarbeiter gehören zu einer Abteilung; Pools werden für Abteilungen freigegeben.",
+      "add": "+ Abteilung",
+      "name": "Name der Abteilung",
+      "employeeCount": "{{count}} Mitarbeiter",
+      "rename": "Umbenennen",
+      "renameFor": "{{name}} umbenennen",
+      "deleteFor": "{{name}} löschen",
+      "empty": "Noch keine Abteilungen.",
+      "confirmDelete": "Abteilung „{{name}}“ löschen?",
+      "deleted": "Abteilung gelöscht."
+    },
+    "pools": {
+      "title": "Fahrzeug-Pools",
+      "subtitle": "Wer welche Fahrzeuge buchen darf.",
+      "add": "+ Pool",
+      "companyWide": "unternehmensweit – alle dürfen buchen",
+      "bookableBy": "Buchen dürfen: {{departments}}",
+      "nobody": "noch keine Abteilung freigegeben – niemand kann buchen",
+      "editFor": "Pool {{name}} bearbeiten",
+      "titleNew": "Pool anlegen",
+      "titleEdit": "Pool bearbeiten",
+      "name": "Name",
+      "companyWideLabel": "Unternehmensweit",
+      "companyWideHint": "Alle Mitarbeiter dürfen die Fahrzeuge dieses Pools buchen.",
+      "departments": "Diese Abteilungen dürfen buchen",
+      "delete": "Pool löschen",
+      "deleteBlocked": "Löschen geht erst, wenn keine Fahrzeuge mehr im Pool sind ({{count}} Fahrzeuge).",
+      "confirmDelete": "Pool „{{name}}“ löschen?",
+      "saved": "Pool gespeichert.",
+      "deleted": "Pool gelöscht."
     }
   },
   "status": {

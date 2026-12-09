@@ -3,16 +3,19 @@ import { patchState, signalStore, withComputed, withMethods, withProps, withStat
 import { firstValueFrom, forkJoin } from 'rxjs';
 
 import {
+  Department,
   Manufacturer,
   ManufacturerModel,
   ServiceType,
   ServiceTypeRequest,
   VehiclePool,
+  VehiclePoolRequest,
   VehicleType,
   Workshop,
   WorkshopRequest,
 } from '../api/models';
 import {
+  DepartmentsService,
   ManufacturersService,
   ServiceTypesService,
   VehicleModelsService,
@@ -29,6 +32,8 @@ interface MasterDataState {
   manufacturers: Manufacturer[];
   vehicleTypes: VehicleType[];
   pools: VehiclePool[];
+  /** Abteilungen (Pool-Freigaben, Mitarbeiter) */
+  departments: Department[];
   /** Leistungsarten mit Intervallen (Wartung) */
   serviceTypes: ServiceType[];
   workshops: Workshop[];
@@ -41,6 +46,7 @@ const initialState: MasterDataState = {
   manufacturers: [],
   vehicleTypes: [],
   pools: [],
+  departments: [],
   serviceTypes: [],
   workshops: [],
   loaded: false,
@@ -62,6 +68,7 @@ export const MasterDataStore = signalStore(
     _poolsApi: inject(VehiclePoolsService),
     _serviceTypesApi: inject(ServiceTypesService),
     _workshopsApi: inject(WorkshopsService),
+    _departmentsApi: inject(DepartmentsService),
   })),
   withComputed(({ manufacturers, pools }) => ({
     /** Modelle je Hersteller-ID, für das abhängige Auswahlfeld */
@@ -83,16 +90,19 @@ export const MasterDataStore = signalStore(
     const reload = async (): Promise<void> => {
       patchState(store, { loading: true, errorKey: null });
       try {
-        const { manufacturers, vehicleTypes, pools, serviceTypes, workshops } = await firstValueFrom(
+        const { manufacturers, vehicleTypes, pools, departments, serviceTypes, workshops } = await firstValueFrom(
           forkJoin({
             manufacturers: store._manufacturersApi.manufacturersList(),
             vehicleTypes: store._typesApi.vehicleTypesList(),
             pools: store._poolsApi.vehiclePoolsList(),
+            departments: store._departmentsApi.departmentsList(),
             serviceTypes: store._serviceTypesApi.serviceTypesList(),
             workshops: store._workshopsApi.workshopsList(),
           }),
         );
-        patchState(store, { manufacturers, vehicleTypes, pools, serviceTypes, workshops, loaded: true, loading: false });
+        patchState(store, {
+          manufacturers, vehicleTypes, pools, departments, serviceTypes, workshops, loaded: true, loading: false,
+        });
       } catch (error) {
         patchState(store, { loading: false, errorKey: toApiError(error).messageKey });
       }
@@ -134,6 +144,28 @@ export const MasterDataStore = signalStore(
       },
       addServiceType(body: ServiceTypeRequest): Promise<SaveResult> {
         return write(() => firstValueFrom(store._serviceTypesApi.serviceTypesCreate({ body })));
+      },
+
+      // --- Admin: Abteilungen und Pools ---
+      addDepartment(name: string): Promise<SaveResult> {
+        return write(() => firstValueFrom(store._departmentsApi.departmentsCreate({ body: { name } })));
+      },
+      renameDepartment(id: number, name: string): Promise<SaveResult> {
+        return write(() => firstValueFrom(store._departmentsApi.departmentsPartialUpdate({ id, body: { name } })));
+      },
+      deleteDepartment(id: number): Promise<SaveResult> {
+        return write(() => firstValueFrom(store._departmentsApi.departmentsDestroy({ id })));
+      },
+      /** Pool anlegen (id = null) oder ändern */
+      savePool(id: number | null, body: VehiclePoolRequest): Promise<SaveResult> {
+        return write(() =>
+          firstValueFrom(
+            id === null ? store._poolsApi.vehiclePoolsCreate({ body }) : store._poolsApi.vehiclePoolsUpdate({ id, body }),
+          ),
+        );
+      },
+      deletePool(id: number): Promise<SaveResult> {
+        return write(() => firstValueFrom(store._poolsApi.vehiclePoolsDestroy({ id })));
       },
     };
   }),
