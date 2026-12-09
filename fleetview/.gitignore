@@ -10,3 +10,5 @@ fleetview.backend/staticfiles/
 node_modules/
 dist/
 .angular/
+# Lokale Docker-Erweiterungen (z.B. pgAdmin)
+docker-compose.override.yml
