@@ -2,15 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { FreeSlot, TimelineBar, TimelineBarKind, TimelineMarker, TimelineRow } from './timeline';
-
-const BAR_CLASSES: Record<TimelineBarKind, string> = {
-  active: 'bg-primary text-surface',
-  reserved: 'bg-status-use text-status-use-ink',
-  done: 'bg-status-off text-status-off-ink',
-  workshop: 'bg-status-shop text-status-shop-ink',
-  occupied: 'bg-status-off text-ink-muted',
-};
+import { FreeSlot, TIMELINE_BAR_CLASSES, TimelineBar, TimelineMarker, TimelineRow } from './timeline';
 
 /** Ein oder mehrere Balken, die sich in der Tagesansicht überschneiden („2×“) */
 interface PlacedCluster {
@@ -49,7 +41,7 @@ export class AssetTimelineComponent {
   readonly markerClick = output<TimelineMarker>();
   readonly freeSlotClick = output<FreeSlot>();
 
-  protected readonly barClasses = BAR_CLASSES;
+  protected readonly barClasses = TIMELINE_BAR_CLASSES;
   protected readonly todayIndex = computed(() => this.indexOf(this.today()));
 
   /** Balken je Zeile, auf Spalten gelegt und zu Gruppen zusammengefasst, wo sie sich überschneiden */

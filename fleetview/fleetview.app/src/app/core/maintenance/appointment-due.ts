@@ -82,3 +82,16 @@ export function mostUrgent(a: AppointmentDue, b: AppointmentDue): AppointmentDue
   if (a.group !== b.group) return GROUP_RANK[a.group] < GROUP_RANK[b.group] ? a : b;
   return compareDue(a, b) <= 0 ? a : b;
 }
+
+/** Abstand als Übersetzungsschlüssel mit Zahl: „in 8 Tagen“, „7 Tage überfällig“, „noch 1.060 km“ … */
+export function relativeDue(d: AppointmentDue): { key: string; count: number } {
+  if (d.by === 'km') {
+    const km = d.kmLeft ?? 0;
+    return km <= 0 ? { key: 'common.due.kmOverdue', count: -km } : { key: 'common.due.kmLeft', count: km };
+  }
+  const days = d.daysLeft ?? 0;
+  if (days === 0) return { key: 'common.due.today', count: 0 };
+  if (days === 1) return { key: 'common.due.tomorrow', count: 1 };
+  if (days === -1) return { key: 'common.due.overdueOne', count: 1 };
+  return days < 0 ? { key: 'common.due.overdueDays', count: -days } : { key: 'common.due.inDays', count: days };
+}

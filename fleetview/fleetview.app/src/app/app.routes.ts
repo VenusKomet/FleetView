@@ -15,7 +15,7 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         canMatch: [roleGuard('fleet_manager')],
-        loadComponent: () => import('./features/dashboard/dashboard.page'),
+        loadComponent: () => import('./features/dashboard/pages/dashboard.page'),
       },
       { path: '', pathMatch: 'full', redirectTo: 'meine-buchungen' },
       { path: 'meine-buchungen', loadComponent: () => import('./features/usage/pages/my-bookings.page') },

@@ -66,7 +66,7 @@ Jedes Feature wird lazy geladen; die Shell mit Navbar und Seitenleiste liegt um 
 | `/login` | Anmeldung (ohne Shell) | – |
 | `/` | Startseite: Fuhrparkleitung → Übersicht, Mitarbeiter → Weiterleitung auf `/meine-buchungen` | `authGuard` |
 | `/meine-buchungen` | Meine Buchungen (abholen, zurückgeben) | `authGuard` |
-| `/belegung?monat=2026-12&auswahl=` | Belegungsplan mit Detailpanel und Tagesansicht | `authGuard` |
+| `/belegung?monat=2026-12&auswahl=&datum=` | Belegungsplan mit Detailpanel und Tagesansicht | `authGuard` |
 | `/fahrzeuge?status=&typ=&q=&faellig=` | Fahrzeugliste mit Filter | `authGuard` |
 | `/fahrzeuge/:id?tab=historie\|termine\|nutzung&werkstatt=offen` | Fahrzeugdetail, Werkstatt-Panel per Query-Parameter | `authGuard`, Panel nur `fleet_manager` |
 | `/fahrzeuge/neu`, `/fahrzeuge/:id/bearbeiten` | Fahrzeugformular | `roleGuard('fleet_manager')` |
@@ -300,6 +300,7 @@ Die Farben aus dem UI-Entwurf werden einmal als Design-Tokens in Tailwind hinter
 | `status-shop` | #FDEBD9 auf #8A4208 | In Werkstatt, bald fällig |
 | `status-off` | #ECEEF1 auf #3E4955 | Außer Dienst, offen |
 | `danger` | #FCE4E4 auf #A61B1B | Überfällig, Fehler |
+| `chart-free` / `chart-use` / `chart-shop` / `chart-off` | #2E8B57 / #2F6FC6 / #E0812B / #9AA3AE | Flächen im Flottenstatus-Balken der Übersicht |
 
 In Tailwind v4 stehen die Tokens in `src/styles.css` im `@theme`-Block (`--color-primary: #1F5FAD;` …), danach gibt es Klassen wie `bg-primary` und `text-ink-muted`. Schrift: Inter, Zahlen mit `tabular-nums`.
 

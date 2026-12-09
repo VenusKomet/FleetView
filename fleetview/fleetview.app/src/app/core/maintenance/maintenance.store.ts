@@ -67,6 +67,10 @@ export const MaintenanceStore = signalStore(
         }
         return map;
       }),
+      /** Fahrzeuge mit Termin überfällig oder in den nächsten 30 Tagen (Filter „Termin fällig“) */
+      attentionVehicleIds: computed(
+        () => new Set([...overdue(), ...dueIn30Days()].map((d) => d.appointment.vehicle.id)) as ReadonlySet<number>,
+      ),
       /** dringendster Termin je Fahrzeug-ID */
       nextByVehicle: computed(() => {
         const map = new Map<number, AppointmentDue>();

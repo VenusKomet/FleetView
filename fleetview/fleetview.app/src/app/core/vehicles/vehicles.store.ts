@@ -2,10 +2,11 @@ import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withProps, withState } from '@ngrx/signals';
 import { Observable, firstValueFrom, map } from 'rxjs';
 
-import { Vehicle, VehicleRequest, VehicleStatus } from '../api/models';
+import { NamedRef, Vehicle, VehicleRequest } from '../api/models';
 import { VehiclesService } from '../api/services';
 import { ApiError, toApiError } from '../http/api-error';
 import { normalizeCode } from '../../shared/forms/validators';
+import { VehicleFilter, applyVehicleFilter, countByStatus, filterWithoutStatus } from './vehicle-filter';
 
 export type VehicleSaveResult = { ok: true; vehicle: Vehicle } | { ok: false; error: ApiError };
 
@@ -49,13 +50,24 @@ export const VehiclesStore = signalStore(
     /** Liste sortiert nach Kennzeichen (wie im Entwurf) */
     sorted: computed(() => [...vehicles()].sort((a, b) => a.license_plate.localeCompare(b.license_plate, 'de'))),
     selected: computed(() => vehicles().find((v) => v.id === selectedId()) ?? null),
-    countByStatus: computed(() => {
-      const counts: Partial<Record<VehicleStatus, number>> = {};
-      for (const v of vehicles()) counts[v.status] = (counts[v.status] ?? 0) + 1;
-      return counts;
+    countByStatus: computed(() => countByStatus(vehicles())),
+    /** Fahrzeugtypen, die im Bestand vorkommen (für den Typ-Filter) */
+    typesInUse: computed<NamedRef[]>(() => {
+      const types = new Map(vehicles().map((v) => [v.vehicle_type.id, v.vehicle_type]));
+      return [...types.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
     }),
   })),
   withMethods((store) => ({
+    /** Gefilterte Liste (sortiert) und Zähler für die Status-Chips */
+    filtered(filter: VehicleFilter, dueVehicleIds: ReadonlySet<number>) {
+      const sorted = store.sorted();
+      return {
+        vehicles: applyVehicleFilter(sorted, filter, dueVehicleIds),
+        statusCounts: countByStatus(filterWithoutStatus(sorted, { ...filter, status: null }, dueVehicleIds)),
+        matchingAll: filterWithoutStatus(sorted, { ...filter, status: null }, dueVehicleIds).length,
+      };
+    },
+
     async load(force = false): Promise<void> {
       if (store.loading() || (store.loaded() && !force)) return;
       patchState(store, { loading: true, errorKey: null });

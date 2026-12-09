@@ -3,6 +3,15 @@
 /** Farbe eines Balkens: läuft, reserviert, abgeschlossen, Werkstatt, fremd belegt (ohne Details) */
 export type TimelineBarKind = 'active' | 'reserved' | 'done' | 'workshop' | 'occupied';
 
+/** Die einzige Stelle, an der eine Balkenart auf Farben abgebildet wird (Monats- und Tagesansicht) */
+export const TIMELINE_BAR_CLASSES: Record<TimelineBarKind, string> = {
+  active: 'bg-primary text-surface',
+  reserved: 'bg-status-use text-status-use-ink',
+  done: 'bg-status-off text-status-off-ink',
+  workshop: 'bg-status-shop text-status-shop-ink',
+  occupied: 'bg-status-off text-ink-muted',
+};
+
 export interface TimelineRow {
   readonly id: string;
   readonly label: string;

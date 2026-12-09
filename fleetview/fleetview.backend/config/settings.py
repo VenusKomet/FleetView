@@ -122,6 +122,7 @@ SPECTACULAR_SETTINGS = {
         "VehicleStatus": "vehicles.models.VehicleStatus",
         "AppointmentStatus": "maintenance.models.AppointmentStatus",
         "BookingStatus": "usage.models.BookingStatus",
+        "CurrentHolderKind": "vehicles.models.CurrentHolderKind",
     },
 }
 

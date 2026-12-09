@@ -1,9 +1,13 @@
 from datetime import date
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
+from accounts.models import Role
+
 from .models import (
+    CurrentHolderKind,
     LICENSE_PLATE_VALIDATOR,
     VIN_VALIDATOR,
     Manufacturer,
@@ -82,6 +86,13 @@ class NamedRefSerializer(serializers.Serializer):
     name = serializers.CharField()
 
 
+class CurrentHolderSerializer(serializers.Serializer):
+    """Bei wem das Fahrzeug gerade ist. `name` ist leer, wenn der Betrachter den Fahrer nicht sehen darf."""
+
+    kind = serializers.ChoiceField(choices=CurrentHolderKind.choices)
+    name = serializers.CharField(allow_null=True)
+
+
 class VehicleSerializer(serializers.ModelSerializer):
     # Lesen: Verweise mit Namen; Schreiben: nur die IDs
     manufacturer = NamedRefSerializer(source="model.manufacturer", read_only=True)
@@ -99,6 +110,7 @@ class VehicleSerializer(serializers.ModelSerializer):
         help_text="Leer lassen, solange es nur einen Pool gibt.",
     )
     status = serializers.ChoiceField(choices=VehicleStatus.choices, read_only=True)
+    current_holder = serializers.SerializerMethodField()
 
     class Meta:
         model = Vehicle
@@ -108,6 +120,7 @@ class VehicleSerializer(serializers.ModelSerializer):
             "vehicle_type", "vehicle_type_id",
             "pool", "pool_id",
             "year_of_manufacture", "mileage", "decommissioned_at", "blocked_reason", "status",
+            "current_holder",
         ]
         extra_kwargs = {
             "license_plate": {
@@ -118,6 +131,30 @@ class VehicleSerializer(serializers.ModelSerializer):
             },
             "vin": {"validators": [VIN_VALIDATOR, UniqueValidator(Vehicle.objects.all(), "Diese FIN gibt es schon.")]},
         }
+
+    def _viewer(self) -> tuple[int, bool]:
+        """(ID, ist Fuhrparkleitung) – einmal pro Antwort, nicht pro Zeile."""
+        root = self.root
+        if not hasattr(root, "_viewer_cache"):
+            user = self.context["request"].user
+            root._viewer_cache = (user.id, user.has_role(Role.Name.FLEET_MANAGER))
+        return root._viewer_cache
+
+    @extend_schema_field(CurrentHolderSerializer(allow_null=True))
+    def get_current_holder(self, obj: Vehicle):
+        # Annotationen aus Vehicle.objects.with_status(); ohne sie (z. B. nach dem Anlegen) gibt es niemanden
+        workshop = getattr(obj, "open_visit_workshop", None)
+        if workshop:
+            return {"kind": CurrentHolderKind.WORKSHOP, "name": workshop}
+        driver_id = getattr(obj, "active_driver_id", None)
+        if driver_id is None:
+            return None
+        user_id, is_fleet_manager = self._viewer()
+        if not (is_fleet_manager or driver_id == user_id):
+            return {"kind": CurrentHolderKind.DRIVER, "name": None}  # Datensparsamkeit: nur „belegt“
+        first = obj.active_driver_first_name or ""
+        last = obj.active_driver_last_name or ""
+        return {"kind": CurrentHolderKind.DRIVER, "name": f"{first[:1]}. {last}" if first else last}
 
     def to_internal_value(self, data):
         # Schreibweise vereinheitlichen, bevor die Formatprüfung läuft

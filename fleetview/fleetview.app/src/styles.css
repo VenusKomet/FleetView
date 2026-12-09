@@ -39,6 +39,12 @@
   --color-status-off-ink: #3e4955;
   --color-danger: #fce4e4;
   --color-danger-ink: #a61b1b;
+
+  /* Kräftige Statusfarben für Diagramme (Flottenstatus, Legenden) */
+  --color-chart-free: #2e8b57;
+  --color-chart-use: #2f6fc6;
+  --color-chart-shop: #e0812b;
+  --color-chart-off: #9aa3ae;
 }
 
 @layer base {

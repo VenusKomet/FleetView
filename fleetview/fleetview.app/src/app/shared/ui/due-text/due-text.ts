@@ -2,7 +2,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { AppointmentDue } from '../../../core/maintenance/appointment-due';
+import { AppointmentDue, relativeDue } from '../../../core/maintenance/appointment-due';
 
 /**
  * Fälligkeit eines Termins in zwei Zeilen: Datum bzw. km-Stand und der Abstand
@@ -45,16 +45,5 @@ export class DueTextComponent {
     }
   });
 
-  protected readonly relative = computed(() => {
-    const d = this.due();
-    if (d.by === 'km') {
-      const km = d.kmLeft ?? 0;
-      return km <= 0 ? { key: 'common.due.kmOverdue', count: -km } : { key: 'common.due.kmLeft', count: km };
-    }
-    const days = d.daysLeft ?? 0;
-    if (days === 0) return { key: 'common.due.today', count: 0 };
-    if (days === 1) return { key: 'common.due.tomorrow', count: 1 };
-    if (days === -1) return { key: 'common.due.overdueOne', count: 1 };
-    return days < 0 ? { key: 'common.due.overdueDays', count: -days } : { key: 'common.due.inDays', count: days };
-  });
+  protected readonly relative = computed(() => relativeDue(this.due()));
 }

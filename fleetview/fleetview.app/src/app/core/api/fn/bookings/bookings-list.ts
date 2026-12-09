@@ -22,6 +22,11 @@ export interface BookingsList$Params {
   mine?: boolean;
 
 /**
+ * Nur Buchungen mit diesem Status, z. B. active für alle laufenden Fahrten
+ */
+  status?: 'active' | 'completed' | 'reserved';
+
+/**
  * Buchungen, die an diesem Tag oder früher beginnen
  */
   to?: string;
@@ -37,6 +42,7 @@ export function bookingsList(http: HttpClient, rootUrl: string, params?: Booking
   if (params) {
     rb.query('from', params.from, {});
     rb.query('mine', params.mine, {});
+    rb.query('status', params.status, {});
     rb.query('to', params.to, {});
     rb.query('vehicle', params.vehicle, {});
   }

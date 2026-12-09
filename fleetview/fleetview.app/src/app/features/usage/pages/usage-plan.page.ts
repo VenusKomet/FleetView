@@ -9,11 +9,12 @@ import { parseIsoDate, startOfDay, toIsoDate } from '../../../core/maintenance/a
 import { MaintenanceStore } from '../../../core/maintenance/maintenance.store';
 import { WorkshopVisitsStore } from '../../../core/maintenance/workshop-visits.store';
 import { MasterDataStore } from '../../../core/master-data/master-data.store';
-import { daysOf, monthRange, shiftMonth } from '../../../core/usage/usage-rules';
+import { daysOf, monthKey, monthRange, planDay, shiftMonth } from '../../../core/usage/usage-rules';
 import { UsageStore } from '../../../core/usage/usage.store';
 import { VehiclesStore } from '../../../core/vehicles/vehicles.store';
 import { AssetTimelineComponent } from '../../../shared/ui/asset-timeline/asset-timeline';
 import { FreeSlot, TimelineBar, TimelineMarker, TimelineRow } from '../../../shared/ui/asset-timeline/timeline';
+import { DayTimelineComponent } from '../../../shared/ui/day-timeline/day-timeline';
 import { IconComponent } from '../../../shared/ui/icon/icon';
 import { AppointmentDetailsComponent } from '../ui/appointment-details';
 import { BookingDetailsComponent } from '../ui/booking-details';
@@ -27,12 +28,13 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
 /**
  * Belegungsplan: ein Monat, alle Fahrzeuge. Query-Parameter:
  * `monat=2026-12`, `auswahl=buchung-12` (Detailpanel; mehrere durch Komma),
- * `buchen=neu|<id>` (Buchungsformular), `fahrzeug=<id>&tag=2026-12-10` (Vorbelegung).
+ * `buchen=neu|<id>` (Buchungsformular), `fahrzeug=<id>&tag=2026-12-10` (Vorbelegung),
+ * `datum=2026-12-07` (Tag der Tagesansicht).
  */
 @Component({
   selector: 'app-usage-plan-page',
   imports: [
-    DatePipe, TranslatePipe, AssetTimelineComponent, IconComponent, PlanLegendComponent, SelectionListComponent,
+    DatePipe, TranslatePipe, AssetTimelineComponent, DayTimelineComponent, IconComponent, PlanLegendComponent, SelectionListComponent,
     BookingDetailsComponent, WorkshopStayDetailsComponent, AppointmentDetailsComponent, BookingEditorComponent,
   ],
   template: `
@@ -81,12 +83,13 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
       }
     </section>
 
+    <div class="mt-6 grid items-start gap-6 xl:grid-cols-2">
     @if (selection().length > 1) {
-      <section class="mt-6 max-w-2xl rounded-xl border border-line bg-surface" [attr.aria-label]="'usage.details.several' | translate">
+      <section class="rounded-xl border border-line bg-surface" [attr.aria-label]="'usage.details.several' | translate">
         <app-selection-list [options]="selection()" (selected)="select($event)" />
       </section>
     } @else if (selection()[0]; as item) {
-      <section class="mt-6 max-w-2xl rounded-xl border border-line bg-surface" aria-live="polite">
+      <section class="rounded-xl border border-line bg-surface" aria-live="polite">
         @switch (item.kind) {
           @case ('booking') {
             <app-booking-details [booking]="item.booking" [canManage]="auth.isFleetManager() || item.booking.is_mine"
@@ -102,6 +105,33 @@ const optionalId = (value: unknown) => (value == null || value === '' || isNaN(N
         }
       </section>
     }
+
+    @if (vehicles.loaded()) {
+      <section class="rounded-xl border border-line bg-surface" aria-labelledby="day-view-title">
+        <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
+          <div>
+            <h2 id="day-view-title" class="text-lg font-semibold text-ink" aria-live="polite">
+              {{ 'usage.dayView.title' | translate: { day: (day() | date: 'EEEE, dd.MM.') } }}
+            </h2>
+            <p class="text-ink-muted">{{ 'usage.dayView.subtitle' | translate }}</p>
+          </div>
+          <div class="flex shrink-0 gap-2">
+            <button type="button" class="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-canvas"
+              [attr.aria-label]="'usage.dayView.previous' | translate" (click)="goToDay(-1)">
+              <app-icon name="chevron-left" />
+            </button>
+            <button type="button" class="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-canvas"
+              [attr.aria-label]="'usage.dayView.next' | translate" (click)="goToDay(1)">
+              <app-icon name="chevron-right" />
+            </button>
+          </div>
+        </div>
+        <div class="px-6 pb-2">
+          <app-day-timeline [day]="day()" [rows]="rows()" [bars]="bars()" [selectedIds]="selectedIds()" (barClick)="select($event.id)" />
+        </div>
+      </section>
+    }
+    </div>
 
     @if (formMode(); as mode) {
       <app-booking-editor
@@ -121,6 +151,7 @@ export default class UsagePlanPage {
   readonly buchen = input<string | undefined>();
   readonly fahrzeug = input(null, { transform: optionalId });
   readonly tag = input<string | undefined>();
+  readonly datum = input<string | undefined>();
 
   protected readonly auth = inject(AuthStore);
   protected readonly usage = inject(UsageStore);
@@ -135,6 +166,8 @@ export default class UsagePlanPage {
   protected readonly today = startOfDay(new Date());
   protected readonly range = computed(() => monthRange(this.monat(), this.today));
   protected readonly days = computed(() => daysOf(this.range()));
+  /** Tag der Tagesansicht */
+  protected readonly day = computed(() => planDay(this.datum(), this.range(), this.today));
 
   /** alle Fahrzeuge außer ausgemusterten; gesperrte sind sichtbar, aber nicht buchbar */
   protected readonly rows = computed<TimelineRow[]>(() =>
@@ -209,11 +242,21 @@ export default class UsagePlanPage {
   }
 
   protected goToMonth(delta: number): void {
-    this.navigate({ monat: shiftMonth(this.range(), delta), auswahl: null }, true);
+    this.navigate({ monat: shiftMonth(this.range(), delta), auswahl: null, datum: null }, true);
   }
 
+  /** Tag vor/zurück; über den Monatsrand hinaus wechselt auch der Monat */
+  protected goToDay(delta: number): void {
+    const d = this.day();
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
+    this.navigate({ datum: toIsoDate(next), monat: monthKey(next), auswahl: null }, true);
+  }
+
+  /** Auswahl im Monat; die Tagesansicht springt auf den Tag, an dem der (späteste) Balken beginnt */
   protected selectBars(bars: readonly TimelineBar[]): void {
-    this.navigate({ auswahl: bars.map((b) => b.id).join(',') }, true);
+    const latestStart = new Date(Math.max(...bars.map((b) => b.start.getTime())));
+    const day = latestStart < this.range().from ? this.range().from : startOfDay(latestStart);
+    this.navigate({ auswahl: bars.map((b) => b.id).join(','), datum: toIsoDate(day) }, true);
   }
 
   protected selectMarker(marker: TimelineMarker): void {

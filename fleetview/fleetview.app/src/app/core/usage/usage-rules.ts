@@ -38,6 +38,20 @@ export function daysOf(range: MonthRange): Date[] {
   return days;
 }
 
+/**
+ * Tag der Tagesansicht: das Datum aus der URL, wenn es im sichtbaren Monat liegt,
+ * sonst heute (falls im Monat) oder der Monatserste.
+ */
+export function planDay(iso: string | null | undefined, range: MonthRange, today: Date): Date {
+  const inRange = (d: Date) => d >= range.from && d <= range.to;
+  if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const day = new Date(y, m - 1, d);
+    if (inRange(day)) return day;
+  }
+  return inRange(today) ? today : range.from;
+}
+
 export function overlaps(a: Period, b: Period): boolean {
   return a.start < b.end && b.start < a.end;
 }

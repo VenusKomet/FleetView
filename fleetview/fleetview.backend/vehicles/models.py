@@ -2,7 +2,7 @@ from datetime import date
 
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q
 
 from accounts.models import Department
 
@@ -89,6 +89,11 @@ class VehicleStatus(models.TextChoices):
     DECOMMISSIONED = "decommissioned", "Außer Dienst"
 
 
+class CurrentHolderKind(models.TextChoices):
+    DRIVER = "driver", "Fahrer"
+    WORKSHOP = "workshop", "Werkstatt"
+
+
 class VehicleQuerySet(models.QuerySet):
     def with_status(self):
         """Alles, was der abgeleitete Status braucht, als Annotation (keine Abfrage pro Fahrzeug)."""
@@ -97,6 +102,14 @@ class VehicleQuerySet(models.QuerySet):
                 "workshop_visits", filter=Q(workshop_visits__end_date__isnull=True), distinct=True
             ),
             active_booking_count=Count("bookings", filter=Q(bookings__status="active"), distinct=True),
+            # Wer das Fahrzeug gerade hat. Es gibt höchstens eine laufende Buchung und einen offenen
+            # Besuch je Fahrzeug (Constraints), daher reicht Max über die gefilterten Zeilen.
+            active_driver_id=Max("bookings__driver_id", filter=Q(bookings__status="active")),
+            active_driver_first_name=Max("bookings__driver__first_name", filter=Q(bookings__status="active")),
+            active_driver_last_name=Max("bookings__driver__last_name", filter=Q(bookings__status="active")),
+            open_visit_workshop=Max(
+                "workshop_visits__workshop__name", filter=Q(workshop_visits__end_date__isnull=True)
+            ),
         )
 
 

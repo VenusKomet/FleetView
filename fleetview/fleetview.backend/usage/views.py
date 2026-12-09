@@ -44,6 +44,10 @@ def _day_start(value: str, name: str) -> datetime:
             OpenApiParameter("to", date, description="Buchungen, die an diesem Tag oder früher beginnen"),
             OpenApiParameter("mine", bool, description="Nur eigene Buchungen (als Fahrer)"),
             OpenApiParameter("vehicle", int, description="Nur Buchungen dieses Fahrzeugs"),
+            OpenApiParameter(
+                "status", str, enum=[s for s, _ in BookingStatus.choices if s != BookingStatus.CANCELLED],
+                description="Nur Buchungen mit diesem Status, z. B. active für alle laufenden Fahrten",
+            ),
         ]
     )
 )
@@ -68,6 +72,8 @@ class BookingViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(driver=self.request.user)
         if params.get("vehicle"):
             queryset = queryset.filter(vehicle_id=params["vehicle"])
+        if params.get("status"):
+            queryset = queryset.filter(status=params["status"])
         return queryset
 
     def _respond(self, booking: Booking) -> Response:

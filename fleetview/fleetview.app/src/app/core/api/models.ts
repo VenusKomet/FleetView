@@ -13,6 +13,8 @@ export type { BookingVehicle } from './models/booking-vehicle';
 export type { CompletedAppointment } from './models/completed-appointment';
 export type { CompleteVisitRequest } from './models/complete-visit-request';
 export type { CompleteVisitResult } from './models/complete-visit-result';
+export type { CurrentHolder } from './models/current-holder';
+export type { CurrentHolderKind } from './models/current-holder-kind';
 export type { EmployeeRef } from './models/employee-ref';
 export type { LoginRequest } from './models/login-request';
 export type { Manufacturer } from './models/manufacturer';

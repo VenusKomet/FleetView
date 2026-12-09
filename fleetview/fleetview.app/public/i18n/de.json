@@ -78,6 +78,15 @@
       "barLabel": "{{label}}, {{from}} bis {{to}}",
       "cluster": "{{count}}×",
       "clusterLabel": "{{count}} Einträge am {{day}}"
+    },
+    "dayTimeline": {
+      "empty": "An diesem Tag ist nichts gebucht.",
+      "hour": "{{hour}}:00",
+      "bar": "{{label}} · {{time}}",
+      "range": "{{from}}–{{to}}",
+      "from": "ab {{from}}",
+      "until": "bis {{to}}",
+      "allDay": "ganztägig"
     }
   },
   "auth": {
@@ -132,7 +141,57 @@
     }
   },
   "dashboard": {
-    "title": "Übersicht"
+    "title": "Übersicht",
+    "subtitle": "Stand: {{date}} · {{count}} Fahrzeuge im Bestand",
+    "kpi": {
+      "total": "Fahrzeuge im Bestand",
+      "totalHint": "{{active}} aktiv · {{off}} außer Dienst",
+      "available": "Verfügbar",
+      "availableHint": "sofort ausgebbar",
+      "inUse": "In Nutzung",
+      "returns": "{{count}} Rückgaben heute",
+      "returnsOne": "1 Rückgabe heute",
+      "returnsNone": "keine Rückgabe heute",
+      "inShop": "In Werkstatt",
+      "inShopHint": "{{plate}} seit {{date}}",
+      "inShopNone": "keins in der Werkstatt",
+      "due": "Termine fällig",
+      "dueHint": "davon {{count}} überfällig",
+      "dueNone": "nichts überfällig"
+    },
+    "fleet": {
+      "title": "Flottenstatus",
+      "legend": "{{label}} {{count}}"
+    },
+    "due": {
+      "title": "Fällige Termine · nächste 30 Tage",
+      "all": "Alle Termine",
+      "empty": "In den nächsten 30 Tagen ist nichts fällig.",
+      "item": "{{plate}} · {{service}}",
+      "atDate": "{{model}} · fällig {{date}}",
+      "atKm": "{{model}} · fällig bei {{km}} km"
+    },
+    "usage": {
+      "title": "Aktuell in Nutzung",
+      "plan": "Belegungsplan",
+      "empty": "Gerade ist kein Fahrzeug unterwegs.",
+      "item": "{{driver}} · {{plate}}",
+      "untilToday": "bis heute {{time}}",
+      "until": "bis {{date}}",
+      "overdue": "Rückgabe überfällig"
+    },
+    "visits": {
+      "title": "Letzte Werkstattbesuche",
+      "openVisit": "Laufender Besuch {{plate}}",
+      "empty": "Noch keine Werkstattbesuche.",
+      "period": "Zeitraum",
+      "vehicle": "Fahrzeug",
+      "workshop": "Werkstatt",
+      "services": "Leistungen",
+      "cost": "Kosten",
+      "since": "seit {{date}}",
+      "costOpen": "offen"
+    }
   },
   "usage": {
     "plan": {
@@ -242,12 +301,18 @@
       "privacy": "Im Belegungsplan siehst du, wann ein Fahrzeug belegt ist, aber nicht von wem. Namen und Zwecke anderer Buchungen sieht nur die Fuhrparkleitung.",
       "editFor": "Buchung {{plate}} ändern",
       "cancelFor": "Buchung {{plate}} stornieren"
+    },
+    "dayView": {
+      "title": "Tagesansicht · {{day}}",
+      "subtitle": "Mehrere Buchungen an einem Tag, stundengenau",
+      "previous": "Vorheriger Tag",
+      "next": "Nächster Tag"
     }
   },
   "vehicles": {
     "list": {
       "title": "Fahrzeuge",
-      "subtitle": "Alle Fahrzeuge des Fuhrparks",
+      "subtitle": "Stammdaten, Status und nächster Termin aller Fahrzeuge",
       "create": "Fahrzeug anlegen",
       "empty": "Noch keine Fahrzeuge vorhanden.",
       "count": "{{shown}} von {{total}} Fahrzeugen",
@@ -258,8 +323,15 @@
         "type": "Typ",
         "status": "Status",
         "mileage": "km-Stand",
-        "nextAppointment": "Nächster Termin"
-      }
+        "nextAppointment": "Nächster Termin",
+        "holder": "Aktuell bei"
+      },
+      "holder": {
+        "occupied": "belegt",
+        "decommissioned": "ausgemustert {{date}}"
+      },
+      "noMatch": "Kein Fahrzeug passt zu den Filtern.",
+      "resetFilter": "Filter zurücksetzen"
     },
     "fields": {
       "licensePlate": "Kennzeichen",
@@ -373,6 +445,17 @@
       "completed": "Besuch abgeschlossen.",
       "completedOne": "Besuch abgeschlossen, Folgetermin angelegt.",
       "completedMany": "Besuch abgeschlossen, Folgetermine angelegt."
+    },
+    "filter": {
+      "search": "Suche",
+      "searchPlaceholder": "Kennzeichen, FIN, Modell oder Mitarbeiter",
+      "searchPlaceholderNoPeople": "Kennzeichen, FIN oder Modell",
+      "type": "Fahrzeugtyp",
+      "allTypes": "Alle Typen",
+      "dueOnly": "Termin fällig (≤ 30 Tage)",
+      "statusGroup": "Nach Status filtern",
+      "all": "Alle",
+      "chip": "{{label}} · {{count}}"
     }
   },
   "maintenance": {

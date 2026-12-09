@@ -26,6 +26,8 @@ interface UsageState {
   /** Buchungen eines Fahrzeugs (Reiter „Nutzung“ im Fahrzeugdetail) */
   vehicleId: number | null;
   vehicleBookings: Booking[];
+  /** alle laufenden Fahrten (Übersicht) */
+  active: Booking[];
   /** Fahrer zur Auswahl (nur Fuhrparkleitung) */
   employees: EmployeeRef[];
   errorKey: string | null;
@@ -41,6 +43,7 @@ const initialState: UsageState = {
   mineLoading: false,
   vehicleId: null,
   vehicleBookings: [],
+  active: [],
   employees: [],
   errorKey: null,
   saving: false,
@@ -104,6 +107,7 @@ export const UsageStore = signalStore(
           monthBookings: merge(s.monthBookings, booking, inMonth),
           mine: merge(s.mine, booking, (b) => b.is_mine),
           vehicleBookings: merge(s.vehicleBookings, booking, (b) => b.vehicle.id === s.vehicleId),
+          active: merge(s.active, booking, (b) => b.status === 'active'),
         }));
         // Status und km-Stand der Fahrzeuge ändern sich beim Abholen und Zurückgeben
         void store._vehicles.load(true);
@@ -142,6 +146,19 @@ export const UsageStore = signalStore(
         await load(store._api.bookingsList({ vehicle: vehicleId }), (vehicleBookings) =>
           store.vehicleId() === vehicleId ? { vehicleBookings: [...vehicleBookings].sort((a, b) => byStart(b, a)) } : {},
         );
+      },
+
+      /** Laufende Fahrten, die zuerst endende oben – auch überfällige Rückgaben. */
+      async loadActive(): Promise<void> {
+        await load(store._api.bookingsList({ status: 'active' }), (active) => ({
+          active: [...active].sort((a, b) => a.end_at.localeCompare(b.end_at)),
+        }));
+      },
+
+      /** laufende Fahrten, die bis Ende des Tages zurückkommen sollen (inkl. überfälliger) */
+      returnsDueBy(today: Date): number {
+        const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        return store.active().filter((b) => new Date(b.end_at) < tomorrow).length;
       },
 
       async loadEmployees(): Promise<void> {
