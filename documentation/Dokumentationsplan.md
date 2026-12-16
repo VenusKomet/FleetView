@@ -61,7 +61,7 @@ Nach jedem Schritt in der Statusliste unten das Kästchen abhaken.
 - **Im Text steht das Warum:** Entscheidungen begründen, Alternativen nennen. Keine Code- oder Dateiaufzählungen.
 - **Höchstens 15 Seiten Text** (ohne Deckblatt, Verzeichnisse, Anhang). Anhang höchstens 30 Seiten.
 - **Fachsprache, keine Umgangssprache.** Unbekannte Begriffe ins Abkürzungsverzeichnis oder Glossar. Wichtige Begriffe *kursiv*.
-- **Jeder Anhang wird im Text erwähnt**, mit einer kurzen Zusammenfassung davor: „… (siehe Anhang A10, Listing 2).“
+- **Jeder Anhang wird im Text erwähnt**, mit einer kurzen Zusammenfassung davor: „… (siehe Anhang A16, Listing 2).“
 - **Abbildungen, Tabellen und Listings** sind über Text und Anhang durchgehend nummeriert und haben eine Beschriftung.
 - **Format (für Word):** Arial 11, Seitenränder oben/links/rechts 2,5 cm und unten 2,0 cm, Zeilenabstand 1,5, Blocksatz mit Silbentrennung, Kopf- und Fußzeile mit Titel und Seitenzahl, Formatvorlagen für Überschriften. Abgabe als PDF, höchstens 5 MB.
 - **Bezug zum Antrag:** Jede Anforderung und jede Teilaufgabe aus dem Antrag muss im Text wiederzufinden sein.
@@ -131,23 +131,31 @@ Abbildungs-, Tabellen-, Listing- und Abkürzungsverzeichnis
 
 Quellenverzeichnis
 Anhang
-A1  Lastenheft (Auszug) / Pflichtenheft (Auszug)        ← 1.4
-A2  Projektstrukturplan und Gantt-Diagramm              ← 2.2
-A3  Wirtschaftlichkeitsrechnung (Detail)                ← 3.2.2
-A4  Use-Case-Diagramm                                   ← 3.2.1
-A5  Nutzwertanalyse der Technologien                    ← 3.3.1
-A6  ER-Diagramm und Klassendiagramm                     ← 3.3.3
-A7  Aktivitätsdiagramm Werkstattbesuch abschließen,
-    Zustandsdiagramm Termin                             ← 3.3.6
-A8  Sequenzdiagramme Anmeldung und Buchung anlegen      ← 3.4.1, 3.4.5
-A9  Oberflächenentwürfe und Screenshots                 ← 3.3.4, 3.4.x
-A10 Auszüge aus dem Quellcode                           ← 3.4.2–3.4.6, 3.3.5
-A11 Testfälle und Testprotokoll                         ← 3.5
-A12 Abnahmeprotokoll                                    ← 4.1
-A13 Einrichtungs- und Benutzerhinweise                  ← 3.6
+A1  Lastenheft (Auszug)                                 ← 1.4
+A2  Pflichtenheft (Auszug)                              ← 1.4
+A3  Projektstrukturplan                                 ← 2.2
+A4  Gantt-Diagramm                                      ← 2.2
+A5  Wirtschaftlichkeitsrechnung (Detail)                ← 3.2.2
+A6  Use-Case-Diagramm                                   ← 3.2.1
+A7  Nutzwertanalyse der Technologien                    ← 3.3.1
+A8  ER-Diagramm                                         ← 3.3.3
+A9  Klassendiagramm                                     ← 3.3.3
+A10 Aktivitätsdiagramm Werkstattbesuch abschließen      ← 3.3.6
+A11 Zustandsdiagramm Termin                             ← 3.3.6
+A12 Sequenzdiagramm Anmeldung                           ← 3.4.1
+A13 Sequenzdiagramm Buchung anlegen                     ← 3.4.5
+A14 Oberflächenentwürfe                                 ← 3.3.4
+A15 Screenshots der Anwendung                           ← 3.4.x
+A16 Auszüge aus dem Quellcode                           ← 3.4.2–3.4.6, 3.3.5
+A17 Testfälle und Testprotokoll                         ← 3.5
+A18 Abnahmeprotokoll                                    ← 4.1
+A19 Einrichtungshinweise                                ← 3.6
+A20 Benutzerhinweise                                    ← 3.6
 ```
 
-Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A4) in 3.2.1 in den Text wandern.
+Jeder Anhang enthält genau ein Dokument und hat eine eigene Überschrift.
+
+Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.2.1 in den Text wandern.
 
 ---
 
@@ -156,19 +164,19 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A4) in 3.
 ### Statusliste
 
 - [x] Schritt 1 – Word-Gerüst an die neue Gliederung anpassen
-- [ ] Schritt 2 – Kapitel 1 Ausgangssituation + A1
-- [ ] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A2
+- [ ] Schritt 2 – Kapitel 1 Ausgangssituation + A1, A2
+- [ ] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
 - [ ] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
-- [ ] Schritt 5 – 3.2 Analyse + A3, A4
-- [ ] Schritt 6 – 3.3.1 Technologieauswahl + A5
-- [ ] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A6
-- [ ] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A7, A9
-- [ ] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A8)
-- [ ] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A10 (Teil 1)
-- [ ] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A8, A10 (Teil 2)
-- [ ] Schritt 12 – 3.5 Manuelle Prüfung + A11
-- [ ] Schritt 13 – 3.6 Bereitstellung und Übergabe + A13
-- [ ] Schritt 14 – 3.7 und Kapitel 4 + A12
+- [ ] Schritt 5 – 3.2 Analyse + A5, A6
+- [ ] Schritt 6 – 3.3.1 Technologieauswahl + A7
+- [ ] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
+- [ ] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
+- [ ] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)
+- [ ] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
+- [ ] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
+- [ ] Schritt 12 – 3.5 Manuelle Prüfung + A17
+- [ ] Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20
+- [ ] Schritt 14 – 3.7 und Kapitel 4 + A18
 - [ ] Schritt 15 – Endkontrolle
 
 ---
@@ -184,7 +192,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A4) in 3.
 2. **Überschriften umbenennen:** 3.5 → „Manuelle Prüfung und Fehlerbehebung“, 3.6 → „Bereitstellung, Übergabe und Benutzerhinweise“, 3.7 → „Abweichungen, Anpassungen und Entscheidungen“ (Tippfehler „Abweichung“), 4.2 → „Soll-Ist-Vergleich (zeitlich und inhaltlich), Qualitätskontrolle“.
 3. **Leere Überschrift 1** vor „Ausgangssituation“ entfernen.
 4. **Seitenränder nicht ändern:** oben 2,5 cm, unten 2,0 cm, links und rechts 2,5 cm entsprechen genau der Vorgabe im „Hinweis – Formatierung …“.
-5. **Neu anlegen:** Beschriftungskategorie „Listing“ mit Listingverzeichnis, Abkürzungsverzeichnis, Quellenverzeichnis (nach Kapitel 4) und Anhang mit den Überschriften A1–A13 aus Teil B. Der Anhang muss im Inhaltsverzeichnis erscheinen.
+5. **Neu anlegen:** Beschriftungskategorie „Listing“ mit Listingverzeichnis, Abkürzungsverzeichnis, Quellenverzeichnis (nach Kapitel 4) und Anhang mit den Überschriften A1–A20 aus Teil B. Der Anhang muss im Inhaltsverzeichnis erscheinen.
 6. Prüfen, ob die Überschriften-Formatvorlagen ebenfalls Arial verwenden; sonst angleichen.
 7. Inhaltsverzeichnis und Verzeichnisse aktualisieren.
 
@@ -194,9 +202,9 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 ---
 
-### Schritt 2 – Kapitel 1 Ausgangssituation + A1
+### Schritt 2 – Kapitel 1 Ausgangssituation + A1, A2
 
-**Ziel:** Kapitel 1.1–1.5 als Text (~2,5 S.) und Lastenheft/Pflichtenheft als Auszug.
+**Ziel:** Kapitel 1.1–1.5 als Text (~2,5 S.), Lastenheft (A1) und Pflichtenheft (A2) jeweils als Auszug.
 
 **Quellen:** Projektantrag (1.1, 1.2, 2.1–2.3), `LS12.3.0_Projektrahmenbedingungen.pdf`, `architektur.md`.
 
@@ -204,26 +212,26 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 - 1.1 Unternehmen, Abteilung, Auftraggeber, eigene Rolle
 - 1.2 Excel-Dateien und Papier, Probleme bei Poolfahrzeugen, fehlende gemeinsame Datenbasis → warum das Projekt nötig ist
 - 1.3 Ziele aus Antrag 2.1, **Nicht-Ziele** aus Antrag 2.3 (keine externen Systeme, kein Excel-Import, Beispieldaten), Teilaufgaben aus Antrag 3.3
-- 1.4 Die sechs Anforderungen aus Antrag 2.2, Verweis auf A1
+- 1.4 Die sechs Anforderungen aus Antrag 2.2, Verweis auf A1 und A2
 - 1.5 Prozessschnittstellen = Personen und Abteilungen (Logistik als Auftraggeber, IT-Abteilung, Mitarbeiter als Nutzer, Werkstätten), **keine** technischen Schnittstellen
 
-**Ergebnis:** `entwurf/01-ausgangssituation.md`, `entwurf/A1-lastenheft-pflichtenheft.md`
+**Ergebnis:** `entwurf/01-ausgangssituation.md`, `entwurf/A1-lastenheft.md`, `entwurf/A2-pflichtenheft.md`
 
 ---
 
-### Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A2
+### Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
 
-**Ziel:** Kapitel 2.1–2.4 (~1,5 S.) mit Phasentabelle und Kostentabelle im Text; detaillierter Zeitplan als Gantt-Diagramm im Anhang.
+**Ziel:** Kapitel 2.1–2.4 (~1,5 S.) mit Phasentabelle und Kostentabelle im Text; Projektstrukturplan (A3) und detaillierter Zeitplan als Gantt-Diagramm (A4) im Anhang.
 
 **Quellen:** Zeitplan aus Teil A, `1.4 – Umfang und Zeitplanung festlegen.md` (Teamaussagen darin entfernen!).
 
 **Inhalt:**
 - 2.1 Personal nach den Schreibregeln (Einzelperson), mit Stunden
-- 2.2 Zeitraum, Wochenpensum, Tabelle der 5 Phasen, Verweis auf A2
+- 2.2 Zeitraum, Wochenpensum, Tabelle der 5 Phasen, Verweis auf A3 und A4
 - 2.3 Hardware und Software, auch Vorhandenes (Notebook, IDE, Docker, Git-Hosting)
 - 2.4 Kostentabelle: Personalkosten (Stundensätze Auszubildender und Mitarbeiter als Annahme kennzeichnen), Arbeitsplatzpauschale, Software (Open Source = 0 €), Summe. Kosten sind auch dann nötig, wenn nur Personalkosten anfallen.
 
-**Ergebnis:** `entwurf/02-ressourcen.md`, Gantt-Diagramm `diagrams/A2-gantt.puml` (+ PNG), `entwurf/A2-projektstrukturplan.md`
+**Ergebnis:** `entwurf/02-ressourcen.md`, `entwurf/A3-projektstrukturplan.md`, Gantt-Diagramm `diagrams/A4-gantt.puml` (+ PNG)
 
 ---
 
@@ -239,23 +247,23 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 ---
 
-### Schritt 5 – 3.2 Analyse + A3, A4
+### Schritt 5 – 3.2 Analyse + A5, A6
 
 **Ziel:** 3.2.1 Anwendungsfälle und 3.2.2 Wirtschaftlichkeitsanalyse (~1,5 S.).
 
 **Quellen:** Antrag 2.2 und 3.1, Rollen in `architektur.md`.
 
 **Inhalt:**
-- 3.2.1 Akteure und wichtigste Anwendungsfälle in Textform, Verweis auf das Use-Case-Diagramm in A4
-- 3.2.2 Make-or-Buy (fertige Fuhrpark-Software gegen Eigenentwicklung), Entwicklungskosten aus 2.4, Betriebskosten, Zeitersparnis der Logistik pro Monat, Amortisationszeit. Alle Annahmen offen nennen. Detailrechnung in A3.
+- 3.2.1 Akteure und wichtigste Anwendungsfälle in Textform, Verweis auf das Use-Case-Diagramm in A6
+- 3.2.2 Make-or-Buy (fertige Fuhrpark-Software gegen Eigenentwicklung), Entwicklungskosten aus 2.4, Betriebskosten, Zeitersparnis der Logistik pro Monat, Amortisationszeit. Alle Annahmen offen nennen. Detailrechnung in A5.
 
 **Diagramm:** Use-Case-Diagramm. Akteure Mitarbeiter, Fuhrparkleitung (erbt von Mitarbeiter), Admin. Fälle: Fahrzeug buchen, abholen, zurückgeben, Fahrzeuge suchen und filtern, Fahrzeug pflegen, Termin planen, Werkstattbesuch erfassen und abschließen, Stammdaten pflegen, Konten und Pools pflegen.
 
-**Ergebnis:** `entwurf/03-2-analyse.md`, `entwurf/A3-wirtschaftlichkeit.md`, `diagrams/A4-use-case.puml` (+ PNG)
+**Ergebnis:** `entwurf/03-2-analyse.md`, `entwurf/A5-wirtschaftlichkeit.md`, `diagrams/A6-use-case.puml` (+ PNG)
 
 ---
 
-### Schritt 6 – 3.3.1 Technologieauswahl + A5
+### Schritt 6 – 3.3.1 Technologieauswahl + A7
 
 **Ziel:** Auswahl begründen; im Text nur Kriterien und Ergebnis, Nutzwertanalyse im Anhang.
 
@@ -266,15 +274,15 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 - Die Wahl des Frontends (Angular) fehlt ganz.
 - Es gibt Teambezüge („Bekanntheit im Team“, „alle beteiligten Entwickler“), die nach den Schreibregeln entfernt werden müssen.
 - Für PostgreSQL ist das stärkere Argument die Unterstützung von Zeiträumen (`ExclusionConstraint` gegen Doppelbuchungen), nicht PostGIS.
-- Die Aufzählungen sollen kürzer werden und als Fließtext mit Verweis auf die Nutzwertanalyse in A5 stehen. Entwicklungsumgebung und Werkzeuge gehören eher in 2.3 Sachmittelplanung.
+- Die Aufzählungen sollen kürzer werden und als Fließtext mit Verweis auf die Nutzwertanalyse in A7 stehen. Entwicklungsumgebung und Werkzeuge gehören eher in 2.3 Sachmittelplanung.
 
 **Inhalt:** Vergleich Frontend (z. B. Angular / React / serverseitige Templates), Backend (Django / ASP.NET / Spring), Datenbank (PostgreSQL / MySQL / SQLite). Kriterien z. B. Know-how in der IT-Abteilung, Wartbarkeit, Lizenzkosten, Eignung für Zeiträume (PostgreSQL-Range-Typen für Doppelbuchungen).
 
-**Ergebnis:** `entwurf/03-3-1-technologie.md`, `entwurf/A5-nutzwertanalyse.md`
+**Ergebnis:** `entwurf/03-3-1-technologie.md`, `entwurf/A7-nutzwertanalyse.md`
 
 ---
 
-### Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A6
+### Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
 
 **Ziel:** Architektur und Datenmodell beschreiben.
 
@@ -282,32 +290,32 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Inhalt:**
 - 3.3.2 Schichten (Angular-SPA, nginx, Django REST, PostgreSQL), Container mit Docker Compose, gleiche Origin über nginx, OpenAPI-generierte Typen. **Verteilungsdiagramm im Text.**
-- 3.3.3 Kernentitäten und Beziehungen, Entscheidung „Fahrzeugstatus wird berechnet statt gespeichert“, Rollen als eigene Tabelle statt Admin-Flag. Verweis auf A6.
+- 3.3.3 Kernentitäten und Beziehungen, Entscheidung „Fahrzeugstatus wird berechnet statt gespeichert“, Rollen als eigene Tabelle statt Admin-Flag. Verweis auf A8 und A9.
 
-**Diagramme:** Verteilungsdiagramm (Text), ER-Diagramm (A6), Klassendiagramm der Fachklassen mit `Vehicle.status`, `Booking`, `Appointment`, `WorkshopVisit`, `VisitItem`, `ServiceType`, `Employee`, `Role` (A6).
+**Diagramme:** Verteilungsdiagramm (Text), ER-Diagramm (A8), Klassendiagramm der Fachklassen mit `Vehicle.status`, `Booking`, `Appointment`, `WorkshopVisit`, `VisitItem`, `ServiceType`, `Employee`, `Role` (A9).
 
-**Ergebnis:** `entwurf/03-3-2-architektur-datenmodell.md`, `diagrams/verteilung.puml`, `diagrams/A6-er.puml`, `diagrams/A6-klassen.puml` (+ PNG)
+**Ergebnis:** `entwurf/03-3-2-architektur-datenmodell.md`, `diagrams/verteilung.puml`, `diagrams/A8-er.puml`, `diagrams/A9-klassen.puml` (+ PNG)
 
 ---
 
-### Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A7, A9
+### Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
 
 **Ziel:** Entwurf von Oberfläche, Rechten und Abläufen.
 
 **Quellen:** `fleetview/docs/design/*.png`, `architektur.md` (Rollen, Komponenten), `usage/rules.py`, `maintenance/services.py`.
 
 **Inhalt:**
-- 3.3.4 Seiten und Navigation, Gestaltungsentscheidungen (Belegungsplan, Statusfarben, Barrierefreiheit). Verweis auf A9.
+- 3.3.4 Seiten und Navigation, Gestaltungsentscheidungen (Belegungsplan, Statusfarben, Barrierefreiheit). Verweis auf A14 (Entwürfe) und A15 (Screenshots).
 - 3.3.5 **Rollentabelle im Text**; Prüfung im Backend, Frontend blendet nur aus; Datensparsamkeit (Mitarbeiter sehen bei fremden Buchungen nur „belegt“).
-- 3.3.6 **Zustandsdiagramm Buchung im Text** (reserviert → läuft → abgeschlossen; reserviert → storniert, mit Bedingungen). Ablauf Werkstattbesuch abschließen mit Folgetermin, Verweis auf A7.
+- 3.3.6 **Zustandsdiagramm Buchung im Text** (reserviert → läuft → abgeschlossen; reserviert → storniert, mit Bedingungen). Ablauf Werkstattbesuch abschließen mit Folgetermin, Verweis auf A10 und A11.
 
-**Diagramme:** Zustandsdiagramm Buchung (Text), Aktivitätsdiagramm „Werkstattbesuch abschließen“ (A7), Zustandsdiagramm Termin offen → geplant → erledigt (A7).
+**Diagramme:** Zustandsdiagramm Buchung (Text), Aktivitätsdiagramm „Werkstattbesuch abschließen“ (A10), Zustandsdiagramm Termin offen → geplant → erledigt (A11).
 
-**Ergebnis:** `entwurf/03-3-4-oberflaeche-rollen-ablaeufe.md`, `diagrams/zustand-buchung.puml`, `diagrams/A7-aktivitaet-werkstatt.puml`, `diagrams/A7-zustand-termin.puml` (+ PNG), `entwurf/A9-oberflaechen.md` (Liste der Screenshots mit Beschriftung)
+**Ergebnis:** `entwurf/03-3-4-oberflaeche-rollen-ablaeufe.md`, `diagrams/zustand-buchung.puml`, `diagrams/A10-aktivitaet-werkstatt.puml`, `diagrams/A11-zustand-termin.puml` (+ PNG), `entwurf/A14-oberflaechenentwuerfe.md` (Liste der Entwürfe aus `fleetview/docs/design/` mit Beschriftung), `entwurf/A15-screenshots.md` (Liste der Screenshots der fertigen Anwendung mit Beschriftung)
 
 ---
 
-### Schritt 9 – 3.4.1 Grundgerüst + A8 (Anmeldung)
+### Schritt 9 – 3.4.1 Grundgerüst + A12 (Anmeldung)
 
 **Ziel:** Einrichtung von Projekt, Containern, Datenbank, Anmeldung und Frontend-Grundgerüst kurz beschreiben (~0,5 S.).
 
@@ -315,13 +323,13 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Inhalt:** Container und Umgebungsvariablen, Migrationen und Beispieldaten, JWT mit Access-Token im Speicher und Refresh-Token als HttpOnly-Cookie (Sicherheitsentscheidung), Shell mit rollenabhängiger Navigation.
 
-**Diagramm:** Sequenzdiagramm Anmeldung und Token-Erneuerung (A8).
+**Diagramm:** Sequenzdiagramm Anmeldung und Token-Erneuerung (A12).
 
-**Ergebnis:** `entwurf/03-4-1-grundgeruest.md`, `diagrams/A8-sequenz-anmeldung.puml` (+ PNG)
+**Ergebnis:** `entwurf/03-4-1-grundgeruest.md`, `diagrams/A12-sequenz-anmeldung.puml` (+ PNG)
 
 ---
 
-### Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A10 (Teil 1)
+### Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
 
 **Ziel:** Je Unterkapitel etwa eine halbe Seite nach dem Muster unten.
 
@@ -332,33 +340,33 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 4. Besonderheit oder Entscheidung (das bringt die Punkte)
 5. Verweis auf Listing, Screenshot oder Testfall im Anhang
 
-**Inhalt und Codeauszüge für A10:**
+**Inhalt und Codeauszüge für A16:**
 - 3.4.2 Fahrzeugverwaltung: Stammdaten, Validierung von Kennzeichen und FIN, **berechneter Status** mit kleiner Entscheidungstabelle (außer Dienst > in Werkstatt > in Nutzung > gesperrt > verfügbar). Listing: `Vehicle.status` und `with_status()` aus `vehicles/models.py`.
 - 3.4.3 Termine: fällig nach Datum, km-Stand oder beidem (was zuerst eintritt), Gruppen überfällig / 30 Tage / später. Listing: `groupByDays()` / `groupByKm()` aus `core/maintenance/appointment-due.ts`.
 - 3.4.4 Werkstatthistorie: Besuch mit Positionen und Kosten, Abschließen erledigt Termine und legt Folgetermine aus dem Intervall an, Monatsende-Sonderfall. Listing: `complete_visit()`, `follow_up_for()`, `add_months()` aus `maintenance/services.py`.
 
 **Regeln für Listings:** nur selbst geschriebene Fachlogik, 10–25 Zeilen, Unwichtiges mit `…` kürzen, Beschriftung „Listing N: Beschreibung, `pfad/datei.py`“. Nicht verwenden: `core/api/` (generiert), Migrationen, `settings.py`, Seed-Befehle, HTML/CSS, reine CRUD-Serializer.
 
-**Ergebnis:** `entwurf/03-4-2-bis-4-fahrzeuge-termine-werkstatt.md`, `entwurf/A10-quellcode.md` (Teil 1)
+**Ergebnis:** `entwurf/03-4-2-bis-4-fahrzeuge-termine-werkstatt.md`, `entwurf/A16-quellcode.md` (Teil 1)
 
 ---
 
-### Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A8, A10 (Teil 2)
+### Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
 
 **Ziel:** Wie Schritt 10.
 
-**Inhalt und Codeauszüge für A10:**
+**Inhalt und Codeauszüge für A16:**
 - 3.4.5 Fahrzeugnutzung: Buchen, Abholen, Zurückgeben; Prüfkette in `check_bookable()` (Zeitraum, Sperrung, Pool-Freigabe, Werkstatt, Überschneidung); zusätzlich `ExclusionConstraint` in PostgreSQL gegen gleichzeitige Doppelbuchungen; Transaktionen mit `select_for_update` beim Abholen und Zurückgeben; Belegungsplan. Listings: `usage/rules.py`, `usage/models.py` (Constraint, optional im Text), `usage/services.py`.
 - 3.4.6 Übersicht mit Suche und Filtern: Filter auf dem Client (14 Fahrzeuge), Filter in der URL (teilbar, „Zurück“ funktioniert), Dashboard aus vorhandenen Stores. Listing: `core/vehicles/vehicle-filter.ts`.
 - Rechte: `IsFleetManagerOrReadOnly` aus `accounts/permissions.py` als Listing zu 3.3.5.
 
-**Diagramm:** Sequenzdiagramm „Buchung anlegen“ (Page → UsageStore → API-Service → nginx → BookingViewSet → `check_bookable` → PostgreSQL → 201 oder 400 → Fehlermeldung am Formularfeld), A8.
+**Diagramm:** Sequenzdiagramm „Buchung anlegen“ (Page → UsageStore → API-Service → nginx → BookingViewSet → `check_bookable` → PostgreSQL → 201 oder 400 → Fehlermeldung am Formularfeld), A13.
 
-**Ergebnis:** `entwurf/03-4-5-bis-6-nutzung-uebersicht.md`, `entwurf/A10-quellcode.md` (Teil 2), `diagrams/A8-sequenz-buchung.puml` (+ PNG)
+**Ergebnis:** `entwurf/03-4-5-bis-6-nutzung-uebersicht.md`, `entwurf/A16-quellcode.md` (Teil 2), `diagrams/A13-sequenz-buchung.puml` (+ PNG)
 
 ---
 
-### Schritt 12 – 3.5 Manuelle Prüfung + A11
+### Schritt 12 – 3.5 Manuelle Prüfung + A17
 
 **Ziel:** Prüfvorgehen beschreiben (~0,75 S.), Testfälle und Testprotokoll im Anhang.
 
@@ -366,25 +374,27 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Inhalt:** Vorgehen (Beispieldaten, beide Rollen, typische Abläufe und Fehleingaben), Anzahl der Testfälle, gefundene Fehler und deren Behebung, erneute Prüfung. Keine automatisierten Tests behaupten, wenn es keine gibt.
 
-**A11:** Tabelle mit Nr., Bereich, Vorbedingung, Eingabe, erwartetes Ergebnis, tatsächliches Ergebnis, bestanden, Maßnahme. Gruppiert nach Antrag 4.1–4.3.
+**A17:** Tabelle mit Nr., Bereich, Vorbedingung, Eingabe, erwartetes Ergebnis, tatsächliches Ergebnis, bestanden, Maßnahme. Gruppiert nach Antrag 4.1–4.3.
 
-**Ergebnis:** `entwurf/03-5-pruefung.md`, `entwurf/A11-testprotokoll.md`
+**Ergebnis:** `entwurf/03-5-pruefung.md`, `entwurf/A17-testprotokoll.md`
 
 ---
 
-### Schritt 13 – 3.6 Bereitstellung und Übergabe + A13
+### Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20
 
 **Ziel:** Bereitstellung in der Projektumgebung und Übergabe beschreiben (~0,5 S.), Kundendokumentation erstellen.
 
 **Quellen:** `fleetview/README.md`, `docker-compose.yml`, `.env.example`, `entrypoint.sh`.
 
-**A13:** Einrichtungshinweise (Voraussetzungen, `.env`, `docker compose up`, erster Admin) und Benutzerhinweise je Rolle (Buchen, Abholen, Zurückgeben; Fahrzeug anlegen; Termin planen; Werkstattbesuch abschließen) mit Screenshots.
+**A19:** Einrichtungshinweise (Voraussetzungen, `.env`, `docker compose up`, erster Admin).
 
-**Ergebnis:** `entwurf/03-6-bereitstellung.md`, `entwurf/A13-benutzerhinweise.md`
+**A20:** Benutzerhinweise je Rolle (Buchen, Abholen, Zurückgeben; Fahrzeug anlegen; Termin planen; Werkstattbesuch abschließen) mit Screenshots.
+
+**Ergebnis:** `entwurf/03-6-bereitstellung.md`, `entwurf/A19-einrichtungshinweise.md`, `entwurf/A20-benutzerhinweise.md`
 
 ---
 
-### Schritt 14 – 3.7 und Kapitel 4 + A12
+### Schritt 14 – 3.7 und Kapitel 4 + A18
 
 **Ziel:** Abweichungen, Abnahme, Soll-Ist-Vergleich und Fazit (~2 S.).
 
@@ -392,11 +402,11 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Inhalt:**
 - 3.7 Abweichungen gegenüber Antrag und Entwurf (z. B. Rollen- und Rechtekonzept, Selbstbuchung durch Mitarbeiter, Pools/Abteilungen, Belegungsplan), jeweils mit Begründung
-- 4.1 Ablauf der Abnahme, Ergebnis, Verweis auf A12
+- 4.1 Ablauf der Abnahme, Ergebnis, Verweis auf A18
 - 4.2 **Soll-Ist-Tabelle zeitlich** (Phasen aus Teil A gegen Ist) und **inhaltlich** (sechs Anforderungen aus Antrag 2.2: erfüllt ja/nein/teilweise), Qualitätskontrolle
 - 4.3 Fazit, Lessons Learned, Ausblick (z. B. Ausbau auf andere Abteilungen, automatisierte Tests, Excel-Import)
 
-**Ergebnis:** `entwurf/03-7-und-04-ergebnisse.md`, `entwurf/A12-abnahmeprotokoll.md`
+**Ergebnis:** `entwurf/03-7-und-04-ergebnisse.md`, `entwurf/A18-abnahmeprotokoll.md`
 
 ---
 
