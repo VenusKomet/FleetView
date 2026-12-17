@@ -145,7 +145,7 @@ A3  Projektstrukturplan                                 ← 2.2
 A4  Gantt-Diagramm                                      ← 2.2
 A5  Wirtschaftlichkeitsrechnung (Detail)                ← 3.2.2
 A6  Use-Case-Diagramm                                   ← 3.2.1
-A7  Nutzwertanalyse der Technologien                    ← 3.3.1
+A7  Nutzwertanalyse Frontend                            ← 3.3.1
 A8  ER-Diagramm                                         ← 3.3.3
 A9  Klassendiagramm                                     ← 3.3.3
 A10 Aktivitätsdiagramm Werkstattbesuch abschließen      ← 3.3.6
@@ -176,7 +176,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
 - [x] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
 - [x] Schritt 5 – 3.2 Analyse + A5, A6
-- [ ] Schritt 6 – 3.3.1 Technologieauswahl + A7
+- [x] Schritt 6 – 3.3.1 Technologieauswahl + A7
 - [ ] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
 - [ ] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
 - [ ] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)

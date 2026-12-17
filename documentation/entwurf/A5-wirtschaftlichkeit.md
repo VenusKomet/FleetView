@@ -96,4 +96,4 @@ Für den Vergleich wird angenommen, dass die Mietlösung dieselbe Zeitersparnis 
 | nach 3 Jahren | 5.455 € | 6.585 € | −1.130 € |
 | nach 5 Jahren | 7.015 € | 10.605 € | −3.590 € |
 
-Eine positive Differenz bedeutet, dass die Eigenentwicklung bis dahin teurer ist. Nach fünf Jahren spart sie rund 3.600 €. Wegen dieses Kostenvorteils und der fachlichen Gründe aus Tabelle A5.5 wurde die Eigenentwicklung gewählt.
+Eine positive Differenz bedeutet, dass die Eigenentwicklung bis dahin teurer ist. Nach fünf Jahren spart sie rund 3.600 €. Wegen dieses Kostenvorteils und der fachlichen Gründe aus der vorangehenden Tabelle wurde die Eigenentwicklung gewählt.
