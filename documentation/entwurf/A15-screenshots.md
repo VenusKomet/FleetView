@@ -38,12 +38,14 @@ Die Screenshots zeigen die fertige Anwendung im Stand der Abnahme mit den Beispi
 
 <!-- Dieser Abschnitt wird NICHT nach Word übertragen. -->
 
+> **Stand 17.12.2026:** Die Punkte mit [x] hat Claude auf ausdrückliche Bitte für Schritt 8 direkt in `Projektdokumentation.docx` eingetragen (Sicherung vorher: `Projektdokumentation_vor-schritt8-word.docx`). Breiten wie in der Anleitung, Seitenwechsel über „Seitenumbruch oberhalb“ bei Bild 3 und 5. A15 steht auf Seite xxiv–xxvi (Abbildung 17–22). Komprimieren war nicht nötig (PDF 2,1 MB).
+
 - [x] **Screenshots aufnehmen:** erledigt, die sechs Bilder liegen in `documentation/screenshots/`.
-- [ ] **Text:** Unter die Überschrift „A15 Screenshots der Anwendung“ nur den ersten Absatz einfügen, Formatvorlage „Standard“, **8 pt** wie in A14.
-- [ ] **Bilder einfügen** wie in A14 (**Einfügen › Bilder › Dieses Gerät**, Seitenverhältnis gesperrt, zentriert, dünner grauer Rahmen ¼ pt), je zwei Bilder pro Seite, danach **Layout › Umbrüche › Seite**:
+- [x] **Text:** Unter die Überschrift „A15 Screenshots der Anwendung“ nur den ersten Absatz einfügen, Formatvorlage „Standard“, **8 pt** wie in A14.
+- [x] **Bilder einfügen** wie in A14 (**Einfügen › Bilder › Dieses Gerät**, Seitenverhältnis gesperrt, zentriert, dünner grauer Rahmen ¼ pt), je zwei Bilder pro Seite, danach **Layout › Umbrüche › Seite**:
   - Seite 1: Bild 1 (Anmeldung) mit **Breite 6 cm** (Höhe rund 5,9 cm), Bild 2 (Belegungsplan) mit **Breite 16 cm** (Höhe 9 cm). Der Belegungsplan ist breiter aufgenommen, damit der ganze Monat zu sehen ist; schmaler würde die Schrift zu klein.
   - Seite 2: Bild 3 und 4 mit **Breite 12,5 cm** (Höhe je rund 7,8 cm).
   - Seite 3: Bild 5 (7,8 cm hoch) und Bild 6 (8,7 cm hoch) mit **Breite 12,5 cm**.
-- [ ] **Beschriftungen:** Unter jedem Bild **Verweise › Beschriftung einfügen**, „Abbildung“, „Unter dem ausgewählten Element“, Text aus Spalte „Beschriftung“.
-- [ ] **Komprimieren** wie in A14 (**Bilder komprimieren**, 220 ppi, für alle Bilder).
+- [x] **Beschriftungen:** Unter jedem Bild **Verweise › Beschriftung einfügen**, „Abbildung“, „Unter dem ausgewählten Element“, Text aus Spalte „Beschriftung“.
+- [x] (nicht nötig, PDF 2,1 MB) **Komprimieren** wie in A14 (**Bilder komprimieren**, 220 ppi, für alle Bilder).
 - [ ] **Querverweise:** Kapitel 3.4.2–3.4.6 (Schritte 10 und 11) verweisen auf einzelne Abbildungen dieses Anhangs. Die Nummern stehen erst nach dem Einfügen fest; in der Endkontrolle (Schritt 15) prüfen.

@@ -1,0 +1,88 @@
+@startuml A12-sequenz-anmeldung
+' Anhang A12 – Sequenzdiagramm Anmeldung und Token-Erneuerung (Hochformat, Breite 16 cm)
+' Grundlage: fleetview.app/src/app/core/auth/login.page.ts, auth.store.ts (login, refreshAccessToken,
+' restoreSession, sessionExpired), auth.interceptor.ts, app.config.ts (provideAppInitializer),
+' fleetview.backend/accounts/views.py (LoginView, RefreshView, MeView), config/settings.py (SIMPLE_JWT, REFRESH_COOKIE)
+' nginx ist nicht dargestellt: Er leitet /api nur unverändert an das Backend weiter (siehe Abbildung 1).
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+hide footbox
+skinparam sequence {
+  ParticipantBorderColor #1F3864
+  ParticipantBackgroundColor #D9E2F3
+  ActorBorderColor #1F3864
+  ActorBackgroundColor #D9E2F3
+  LifeLineBorderColor #808080
+  GroupBorderColor #1F3864
+  GroupBackgroundColor #F2F2F2
+  DividerBorderColor #1F3864
+  DividerBackgroundColor #F2F2F2
+}
+skinparam database {
+  BorderColor #404040
+  BackgroundColor #F2F2F2
+}
+skinparam note {
+  BorderColor #404040
+  BackgroundColor #FFFFFF
+}
+
+actor "Mitarbeiter" as U
+participant "Login-Seite" as LP
+participant "AuthStore" as AS
+participant "authInterceptor" as AI
+participant "Backend\n(Django REST)" as BE
+database "PostgreSQL" as DB
+
+== Anmeldung ==
+U -> LP : E-Mail und Passwort
+LP -> AS : login()
+AS -> BE : POST /api/auth/token/\n{email, password}
+BE -> DB : Konto und Passwort-Hash prüfen,\nRefresh-Token registrieren
+alt Anmeldedaten richtig
+  BE --> AS : 200 {access}\nSet-Cookie: Refresh-Token\n(HttpOnly, SameSite=Strict)
+  AS -> AS : Access-Token im\nArbeitsspeicher ablegen
+  AS -> AI : GET /api/auth/me/
+  AI -> BE : mit Authorization: Bearer
+  BE --> AS : 200 Name, Abteilung, Rollen
+  AS --> LP : angemeldet
+  LP --> U : Startseite oder returnUrl,\nMenü nach Rolle
+else Anmeldedaten falsch
+  BE --> AS : 401
+  AS --> LP : Fehlermeldung
+  LP --> U : „E-Mail oder Passwort falsch“
+end
+
+== Anfrage nach Ablauf des Access-Tokens (15 Min.) ==
+AI -> BE : GET /api/... mit Bearer
+BE --> AI : 401
+AI -> AS : refreshAccessToken()
+note right of AS
+  Weitere Anfragen mit 401
+  warten auf dieselbe Erneuerung.
+end note
+AS -> BE : POST /api/auth/token/refresh/\n(Browser sendet das Cookie mit)
+alt Refresh-Token gültig (höchstens 8 Std.)
+  BE -> DB : alten Refresh-Token sperren,\nneuen registrieren
+  BE --> AS : 200 {access}\nSet-Cookie: neuer Refresh-Token
+  AS --> AI : neuer Access-Token
+  AI -> BE : Anfrage einmal wiederholen
+  BE --> AI : 200 Daten
+else Refresh-Token abgelaufen oder gesperrt
+  BE --> AS : 401, Cookie wird gelöscht
+  AI -> AS : sessionExpired()
+  AS --> U : Login-Seite mit returnUrl
+end
+
+== Neuladen der Seite ==
+note over U, BE
+  Der Access-Token geht beim Neuladen verloren. Vor dem Start des Routings ruft
+  restoreSession() denselben Refresh auf und lädt danach /api/auth/me/.
+  Ohne gültiges Cookie erscheint die Login-Seite.
+end note
+@enduml
