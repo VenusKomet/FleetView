@@ -183,7 +183,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
 - [x] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)
 - [x] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
-- [ ] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
+- [x] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
 - [ ] Schritt 12 – 3.5 Manuelle Prüfung + A17
 - [ ] Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20
 - [ ] Schritt 14 – 3.7 und Kapitel 4 + A18
@@ -423,6 +423,8 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 ### Schritt 15 – Endkontrolle
 
 **Ziel:** Abgabefertige Dokumentation.
+
+**Kürzung (Entscheidung vom 17.12.2026):** Erst werden alle Kapitel vollständig geschrieben, gekürzt wird gesammelt hier am Ende. Stand nach Schritt 10: 3.4.4 endet auf Textseite 18, Kapitel 1 bis 3.3 haben zusammen rund 4.500 Wörter. Mit 3.4.5 bis 4.3 (rund 5 Seiten) ergeben sich etwa 23 Seiten. Es müssen also rund 8 Seiten wegfallen, verteilt über alle Kapitel; Kandidaten sind Wiederholungen zwischen Kapiteln, Details, die schon im Anhang stehen, und Tabellen, die auch in den Anhang passen (z. B. Tabelle 4).
 
 **Checkliste:**
 - [ ] Text höchstens 15 Seiten, Anhang höchstens 30 Seiten

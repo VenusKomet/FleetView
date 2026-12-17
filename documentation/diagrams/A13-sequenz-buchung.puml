@@ -1,0 +1,82 @@
+@startuml A13-sequenz-buchung
+' Anhang A13 – Sequenzdiagramm Buchung anlegen (Hochformat, Stil wie A12)
+' Grundlage: fleetview.app/src/app/features/usage/pages/booking-editor.ts (conflict, save, showError),
+' core/usage/usage.store.ts (conflictFor, save, run), core/usage/usage-rules.ts (findConflict, nextFreePeriod),
+' shared/forms/server-errors.ts (applyServerErrors),
+' fleetview.backend/usage/views.py (BookingViewSet), usage/serializers.py (validate, _save),
+' usage/rules.py (check_bookable), usage/models.py (ExclusionConstraint no_overlapping_bookings)
+' nginx und der generierte API-Service sind nicht dargestellt: Sie leiten die Anfrage nur weiter (siehe Abbildung 1).
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+hide footbox
+skinparam sequence {
+  ParticipantBorderColor #1F3864
+  ParticipantBackgroundColor #D9E2F3
+  ActorBorderColor #1F3864
+  ActorBackgroundColor #D9E2F3
+  LifeLineBorderColor #808080
+  GroupBorderColor #1F3864
+  GroupBackgroundColor #F2F2F2
+  DividerBorderColor #1F3864
+  DividerBackgroundColor #F2F2F2
+}
+skinparam note {
+  BorderColor #404040
+  BackgroundColor #FFFFFF
+}
+skinparam database {
+  BorderColor #404040
+  BackgroundColor #F2F2F2
+}
+
+actor "Mitarbeiter" as U
+participant "Buchungs-\nformular" as F
+participant "UsageStore" as S
+participant "BookingViewSet,\nBookingSerializer" as BE
+participant "check_bookable()" as R
+database "PostgreSQL" as DB
+
+== Vorprüfung im Frontend ==
+U -> F : Fahrzeug, Zeitraum, Zweck
+F -> S : conflictFor()
+S --> F : Konflikt oder keiner
+opt Überschneidung
+  F --> U : Hinweis „Schon gebucht …“\nmit nächstem freien Zeitfenster
+end
+
+== Speichern ==
+U -> F : „Buchen“
+F -> F : Pflichtfelder,\nEnde nach Start
+F -> S : save()
+S -> BE : POST /api/bookings/\nmit Bearer-Token
+BE -> BE : Rechte prüfen; Fahrer =\nangemeldeter Mitarbeiter
+BE -> R : Fahrzeug, Fahrer, Start, Ende
+R -> DB : Werkstattbesuche und\nBuchungen im Zeitraum
+DB --> R : gefundene Einträge
+alt eine Regel verletzt
+  R --> BE : ValidationError
+  BE --> S : 400 mit Meldung
+else alle Regeln erfüllt
+  BE -> DB : INSERT in einer Transaktion
+  alt gleichzeitige Buchung schon gespeichert
+    DB --> BE : Verstoß gegen\nExclusionConstraint
+    BE --> S : 400 „schon gebucht“
+  else sonst
+    DB --> BE : gespeichert
+    BE --> S : 201 Buchung (reserviert)
+    S -> S : Listen aktualisieren,\nFahrzeuge neu laden
+    S --> F : ok
+    F --> U : „Fahrzeug gebucht.“
+  end
+end
+opt Antwort 400
+  S --> F : Fehler
+  F --> U : Meldung am Feld bzw.\nüber dem Formular
+end
+
+@enduml
