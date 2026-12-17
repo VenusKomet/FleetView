@@ -182,7 +182,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
 - [x] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
 - [x] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)
-- [ ] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
+- [x] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
 - [ ] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
 - [ ] Schritt 12 – 3.5 Manuelle Prüfung + A17
 - [ ] Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20

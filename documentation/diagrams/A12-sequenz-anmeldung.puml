@@ -1,9 +1,10 @@
 @startuml A12-sequenz-anmeldung
-' Anhang A12 – Sequenzdiagramm Anmeldung und Token-Erneuerung (Hochformat, Breite 16 cm)
+' Anhang A12 – Sequenzdiagramm Anmeldung und Token-Erneuerung (Hochformat; in Word 18 cm hoch, damit A12 auf eine Seite passt)
 ' Grundlage: fleetview.app/src/app/core/auth/login.page.ts, auth.store.ts (login, refreshAccessToken,
 ' restoreSession, sessionExpired), auth.interceptor.ts, app.config.ts (provideAppInitializer),
 ' fleetview.backend/accounts/views.py (LoginView, RefreshView, MeView), config/settings.py (SIMPLE_JWT, REFRESH_COOKIE)
 ' nginx ist nicht dargestellt: Er leitet /api nur unverändert an das Backend weiter (siehe Abbildung 1).
+' Neuladen der Seite (restoreSession) ist nicht dargestellt, sondern im Begleittext von A12 beschrieben.
 skinparam defaultFontName Arial
 skinparam defaultFontSize 11
 skinparam shadowing false
@@ -42,16 +43,16 @@ database "PostgreSQL" as DB
 == Anmeldung ==
 U -> LP : E-Mail und Passwort
 LP -> AS : login()
-AS -> BE : POST /api/auth/token/\n{email, password}
-BE -> DB : Konto und Passwort-Hash prüfen,\nRefresh-Token registrieren
+AS -> BE : POST /api/auth/token/\n(E-Mail, Passwort)
+BE -> DB : Passwort-Hash prüfen,\nToken registrieren
 alt Anmeldedaten richtig
-  BE --> AS : 200 {access}\nSet-Cookie: Refresh-Token\n(HttpOnly, SameSite=Strict)
-  AS -> AS : Access-Token im\nArbeitsspeicher ablegen
+  BE --> AS : 200 {access} + Refresh-Cookie\n(HttpOnly, SameSite=Strict)
+  AS -> AS : Access-Token nur\nim Arbeitsspeicher
   AS -> AI : GET /api/auth/me/
   AI -> BE : mit Authorization: Bearer
   BE --> AS : 200 Name, Abteilung, Rollen
   AS --> LP : angemeldet
-  LP --> U : Startseite oder returnUrl,\nMenü nach Rolle
+  LP --> U : Startseite bzw. returnUrl
 else Anmeldedaten falsch
   BE --> AS : 401
   AS --> LP : Fehlermeldung
@@ -62,14 +63,10 @@ end
 AI -> BE : GET /api/... mit Bearer
 BE --> AI : 401
 AI -> AS : refreshAccessToken()
-note right of AS
-  Weitere Anfragen mit 401
-  warten auf dieselbe Erneuerung.
-end note
-AS -> BE : POST /api/auth/token/refresh/\n(Browser sendet das Cookie mit)
+AS -> BE : POST /api/auth/token/refresh/\nmit Cookie
 alt Refresh-Token gültig (höchstens 8 Std.)
-  BE -> DB : alten Refresh-Token sperren,\nneuen registrieren
-  BE --> AS : 200 {access}\nSet-Cookie: neuer Refresh-Token
+  BE -> DB : alten Token sperren,\nneuen registrieren
+  BE --> AS : 200 {access} + neues Refresh-Cookie
   AS --> AI : neuer Access-Token
   AI -> BE : Anfrage einmal wiederholen
   BE --> AI : 200 Daten
@@ -79,10 +76,4 @@ else Refresh-Token abgelaufen oder gesperrt
   AS --> U : Login-Seite mit returnUrl
 end
 
-== Neuladen der Seite ==
-note over U, BE
-  Der Access-Token geht beim Neuladen verloren. Vor dem Start des Routings ruft
-  restoreSession() denselben Refresh auf und lädt danach /api/auth/me/.
-  Ohne gültiges Cookie erscheint die Login-Seite.
-end note
 @enduml
