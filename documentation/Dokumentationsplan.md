@@ -425,7 +425,7 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Ziel:** Abgabefertige Dokumentation.
 
-**Kürzung (Entscheidung vom 17.12.2026):** Erst werden alle Kapitel vollständig geschrieben, gekürzt wird gesammelt hier am Ende. Stand nach Schritt 10: 3.4.4 endet auf Textseite 18, Kapitel 1 bis 3.3 haben zusammen rund 4.500 Wörter. Mit 3.4.5 bis 4.3 (rund 5 Seiten) ergeben sich etwa 23 Seiten. Es müssen also rund 8 Seiten wegfallen, verteilt über alle Kapitel; Kandidaten sind Wiederholungen zwischen Kapiteln, Details, die schon im Anhang stehen, und Tabellen, die auch in den Anhang passen (z. B. Tabelle 4).
+**Kürzung (Entscheidung vom 17.12.2026):** Erst werden alle Kapitel vollständig geschrieben, gekürzt wird gesammelt hier am Ende. Stand nach Schritt 10: 3.4.4 endet auf Textseite 18, Kapitel 1 bis 3.3 haben zusammen rund 4.500 Wörter. Mit 3.4.5 bis 4.3 (rund 5 Seiten) ergeben sich etwa 23 Seiten. Es müssen also rund 8 Seiten wegfallen, verteilt über alle Kapitel; Kandidaten sind Wiederholungen zwischen Kapiteln, Details, die schon im Anhang stehen, und Tabellen, die auch in den Anhang passen (z. B. Tabelle 4). Nach Schritt 12 ist auch der **Anhang mit 42 Seiten zu lang** (Grenze 30, A17 allein 8 Querformatseiten), obwohl A18 bis A20 noch fehlen; Kandidaten dort sind gekürzte Testfalltabellen in A17 (nur Nr., Bereich, Eingabe, Ergebnis, bestanden), kleinere Diagramme und weniger Screenshots.
 
 **Checkliste:**
 - [ ] Text höchstens 15 Seiten, Anhang höchstens 30 Seiten
