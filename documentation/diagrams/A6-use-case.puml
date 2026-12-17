@@ -1,0 +1,59 @@
+@startuml A6-use-case
+' Anhang A6 – Use-Case-Diagramm, Stand Pflichtenheft 1.1 (siehe Kapitel 3.2.1)
+' Rechte laut accounts/permissions.py: admin pflegt nur Konten, Abteilungen und Pools.
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam actor {
+  BorderColor #1F3864
+  BackgroundColor #D9E2F3
+}
+skinparam usecase {
+  BorderColor #404040
+  BackgroundColor #F2F2F2
+}
+skinparam rectangle {
+  BorderColor #1F3864
+  FontStyle bold
+}
+
+actor "Mitarbeiter" as MA
+actor "Fuhrparkleitung" as FL
+actor "Administration" as AD
+
+FL -|> MA
+
+rectangle "FleetView" {
+  usecase "Fahrzeuge suchen\nund filtern" as UC1
+  usecase "Fahrzeug buchen" as UC2
+  usecase "Verfügbarkeit prüfen" as UC3
+  usecase "Fahrzeug abholen" as UC4
+  usecase "Fahrzeug zurückgeben" as UC5
+
+  usecase "Fahrzeug pflegen" as UC6
+  usecase "Termin planen" as UC7
+  usecase "Werkstattbesuch\nerfassen" as UC8
+  usecase "Werkstattbesuch\nabschließen" as UC9
+  usecase "Folgetermin anlegen" as UC10
+  usecase "Stammdaten pflegen" as UC11
+
+  usecase "Konten, Abteilungen\nund Pools pflegen" as UC12
+}
+
+MA -- UC1
+MA -- UC2
+MA -- UC4
+MA -- UC5
+UC2 ..> UC3 : <<include>>
+
+FL -- UC6
+FL -- UC7
+FL -- UC8
+FL -- UC9
+FL -- UC11
+UC9 <.. UC10 : <<extend>>\n[Leistungsart\nmit Intervall]
+
+AD -- UC12
+@enduml

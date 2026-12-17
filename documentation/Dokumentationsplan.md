@@ -175,7 +175,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 2 – Kapitel 1 Ausgangssituation + A1, A2
 - [x] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
 - [x] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
-- [ ] Schritt 5 – 3.2 Analyse + A5, A6
+- [x] Schritt 5 – 3.2 Analyse + A5, A6
 - [ ] Schritt 6 – 3.3.1 Technologieauswahl + A7
 - [ ] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
 - [ ] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
