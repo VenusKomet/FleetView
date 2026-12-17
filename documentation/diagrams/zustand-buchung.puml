@@ -1,0 +1,34 @@
+@startuml zustand-buchung
+' Kapitel 3.3.6 – Zustandsdiagramm Buchung (im Text, flach und quer, Breite 16 cm)
+' Grundlage: fleetview.backend/usage/models.py (BookingStatus), usage/rules.py (check_bookable, check_pickup,
+' check_return), usage/services.py (pick_up, return_booking), usage/views.py (cancel), usage/serializers.py (validate)
+' Die Bedingungen sind hier nur kurz genannt; vollständig stehen sie im Text von Kapitel 3.3.6.
+left to right direction
+hide empty description
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam nodesep 20
+skinparam ranksep 30
+skinparam state {
+  BorderColor #1F3864
+  BackgroundColor #D9E2F3
+  StartColor #404040
+  EndColor #404040
+}
+
+state "reserviert" as reserved
+state "läuft" as active
+state "abgeschlossen" as completed
+state "storniert" as cancelled #F2F2F2
+
+[*] --> reserved : buchen\n[Zeitraum frei]
+reserved --> reserved : ändern\n[Zeitraum frei]
+reserved --> active : abholen\n[ab Starttag,\nkm-Stand]
+reserved --> cancelled : stornieren
+active --> completed : zurückgeben\n[km-Stand]
+completed --> [*]
+cancelled --> [*]
+@enduml

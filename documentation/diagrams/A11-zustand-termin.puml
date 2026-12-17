@@ -1,0 +1,39 @@
+@startuml A11-zustand-termin
+' Anhang A11 – Zustandsdiagramm Termin (Wartung, Reparatur, Prüfung)
+' Grundlage: fleetview.backend/maintenance/models.py (AppointmentStatus), maintenance/serializers.py
+' (AppointmentSerializer.validate_status/validate, CompleteVisitSerializer), maintenance/services.py
+' (complete_visit, follow_up_for), maintenance/views.py (AppointmentViewSet.destroy)
+top to bottom direction
+hide empty description
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam state {
+  BorderColor #1F3864
+  BackgroundColor #D9E2F3
+  StartColor #404040
+  EndColor #404040
+}
+
+state "offen" as open
+state "geplant" as scheduled
+state "erledigt" as done
+
+[*] --> open : Termin planen\n[Datum oder km-Stand angegeben]
+[*] --> open : Folgetermin\n(beim Abschließen eines\nWerkstattbesuchs)
+open --> scheduled : Werkstatttermin\nvereinbart
+scheduled --> open : Vereinbarung\naufgehoben
+open --> done : Werkstattbesuch abschließen\n[Termin angehakt]\n/ Folgetermin anlegen
+scheduled --> done : Werkstattbesuch abschließen\n[Termin angehakt]\n/ Folgetermin anlegen
+open --> [*] : löschen
+scheduled --> [*] : löschen
+
+note right of done
+  bleibt in der Historie:
+  nicht änderbar, nicht löschbar
+end note
+@enduml

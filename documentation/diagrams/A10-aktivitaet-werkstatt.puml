@@ -1,0 +1,62 @@
+@startuml A10-aktivitaet-werkstatt
+' Anhang A10 – Aktivitätsdiagramm „Werkstattbesuch abschließen“
+' Grundlage: fleetview.backend/maintenance/serializers.py (CompleteVisitSerializer.validate),
+' maintenance/services.py (complete_visit, follow_up_for, add_months), maintenance/views.py (complete),
+' Frontend: features/vehicles/ui/workshop-visit-panel
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam activity {
+  BorderColor #1F3864
+  BackgroundColor #F2F2F2
+  DiamondBorderColor #1F3864
+  DiamondBackgroundColor #D9E2F3
+  StartColor #404040
+  EndColor #404040
+}
+skinparam partition {
+  BorderColor #1F3864
+  BackgroundColor #FFFFFF
+}
+
+|Fuhrparkleitung|
+start
+:Werkstatt-Panel des offenen
+Besuchs öffnen, Positionen
+und Enddatum eintragen;
+:erledigte Termine anhaken
+(Panel zeigt den Folgetermin an);
+:„Besuch abschließen“;
+
+|Backend|
+if (Besuch offen, Enddatum ≥ Start,\nmind. eine Position, nur offene\nTermine dieses Fahrzeugs?) then (nein)
+  |Fuhrparkleitung|
+  :Meldung am Formularfeld,
+  Eingaben korrigieren;
+  stop
+else (ja)
+endif
+
+|Backend|
+partition "eine Transaktion" {
+  :Enddatum speichern
+  (Fahrzeug nicht mehr „in Werkstatt“);
+  while (weiterer angehakter Termin?) is (ja)
+    :Termin „erledigt“,
+    mit Besuch verknüpfen;
+    if (Intervall bei der\nLeistungsart?) then (ja)
+      :Folgetermin „offen“:
+      Enddatum + Monate,
+      km-Stand + km-Intervall;
+    else (nein)
+    endif
+  endwhile (nein)
+}
+
+|Fuhrparkleitung|
+:Historie und Terminliste
+zeigen den neuen Stand;
+stop
+@enduml
