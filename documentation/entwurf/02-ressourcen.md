@@ -9,7 +9,8 @@
      - Verteilung der 16 Wochenstunden auf vier Projekttage zu je vier Stunden (Montag bis Donnerstag).
        Daraus ergeben sich die Zeiträume in Tabelle 1 und im Gantt-Diagramm (A4).
      - Beteiligung der Logistik (6 Std.) und des IT-Kollegen (4 Std.).
-     - Stundensätze 10 €/35 €/15 € und die Ausbildungsvergütung von 1.300 € brutto.
+     - Controlling-Stundensätze 30 € (Auszubildender), 45 € (Logistik), 55 € (IT) einschließlich Lohnnebenkosten;
+       Arbeitsplatz und Hardware werden intern abgeschrieben und nicht als Projektkosten angesetzt.
      - Docker Desktop: vorhandene Lizenz der IT-Abteilung (SensorTec liegt vermutlich über der Umsatzgrenze
        der kostenlosen Nutzung, siehe 2.3).
      - Projektumgebung: Linux-Server der IT-Abteilung mit Docker. Falls die Bereitstellung nur auf dem
@@ -48,20 +49,22 @@ Bis auf Windows, Word und Docker Desktop ist die eingesetzte Software, einschlie
 
 ## 2.4 Kostenplanung
 
-Die Kosten ergeben sich aus den Personalstunden aller Beteiligten und einer Pauschale für den Arbeitsplatz. Da die tatsächlichen Gehälter nicht vorliegen, beruhen die Stundensätze auf Annahmen: Für den Auszubildenden ergeben 1.300 € monatliche Bruttovergütung zuzüglich rund 21 % Arbeitgeberanteil zur Sozialversicherung, umgelegt auf 160 Monatsstunden, gerundet 10 €/Std. Für Mitarbeiter der Logistik und der IT gilt ein interner Verrechnungssatz von 35 €/Std. einschließlich Lohnnebenkosten. Die *Arbeitsplatzpauschale* von 15 €/Std. deckt Raum, Strom, anteilige Abschreibung der Hardware und die vorhandenen Lizenzen ab.
+Kosten entstehen durch die Arbeitszeit aller Beteiligten. Die tatsächlichen Gehälter gibt die Personalabteilung aus Datenschutzgründen nicht heraus. Verwendet werden daher die internen *Stundensätze des Controllings*, mit denen die Abteilungen ihre Leistungen untereinander verrechnen. Sie enthalten neben Gehalt bzw. Ausbildungsvergütung die Lohnnebenkosten des Arbeitgebers und berücksichtigen, dass nur ein Teil der bezahlten Zeit produktiv zur Verfügung steht (Urlaub, Krankheit, beim Auszubildenden zusätzlich Berufsschule und Betreuung durch den Ausbilder). Daraus ergeben sich 30 €/Std. für den Auszubildenden, 45 €/Std. für Mitarbeiter der Logistik und 55 €/Std. für Mitarbeiter der IT-Abteilung.
+
+Arbeitsplatz, Hardware und die vorhandenen Lizenzen sind bereits angeschafft und werden über die IT-Kostenstelle abgeschrieben; durch das Projekt entstehen dafür keine zusätzlichen Kosten. Die übrige Software ist Open Source.
 
 *Tabelle 2: Geplante Projektkosten*
 
 | Kostenart | Menge | Satz | Kosten |
 |---|---:|---:|---:|
-| Personal: Auszubildender | 80 Std. | 10 €/Std. | 800 € |
-| Personal: Logistik (Gespräche, Abnahme) | 6 Std. | 35 €/Std. | 210 € |
-| Personal: IT-Kollege (Pull Requests) | 4 Std. | 35 €/Std. | 140 € |
-| Arbeitsplatz und Hardware (Pauschale) | 90 Std. | 15 €/Std. | 1.350 € |
+| Personal: Auszubildender | 80 Std. | 30 €/Std. | 2.400 € |
+| Personal: Logistik (Gespräche, Abnahme) | 6 Std. | 45 €/Std. | 270 € |
+| Personal: IT-Kollege (Pull Requests) | 4 Std. | 55 €/Std. | 220 € |
+| Hardware (vorhanden, intern abgeschrieben) | – | – | 0 € |
 | Software (Open Source oder vorhandene Lizenz) | – | – | 0 € |
-| **Summe** | | | **2.500 €** |
+| **Summe** | | | **2.890 €** |
 
-Die Entwicklung kostet damit voraussichtlich 2.500 €. Diesen Betrag stellt die Wirtschaftlichkeitsanalyse in Kapitel 3.2.2 den Betriebskosten und der erwarteten Zeitersparnis der Logistik gegenüber.
+Die Entwicklung kostet damit voraussichtlich 2.890 €. Diesen Betrag stellt die Wirtschaftlichkeitsanalyse in Kapitel 3.2.2 den Betriebskosten und der erwarteten Zeitersparnis der Logistik gegenüber.
 
 ---
 
@@ -69,15 +72,16 @@ Die Entwicklung kostet damit voraussichtlich 2.500 €. Diesen Betrag stellt die
 
 <!-- Dieser Abschnitt wird NICHT nach Word übertragen. -->
 
-- [ ] **Annahmen prüfen** (siehe Kommentar oben in dieser Datei): vier Projekttage zu je vier Stunden (Mo–Do), Stunden von Logistik und IT-Kollege, die drei Stundensätze, Docker-Desktop-Lizenz, Linux-Server als Projektumgebung. Wenn du etwas änderst, müssen Tabelle 1, Tabelle 2 und das Gantt-Diagramm (A4) dazu passen.
+- [ ] **Annahmen prüfen** (siehe Kommentar oben in dieser Datei): vier Projekttage zu je vier Stunden (Mo–Do), Stunden von Logistik und IT-Kollege, die drei Controlling-Stundensätze, Docker-Desktop-Lizenz, Linux-Server als Projektumgebung. Wenn du etwas änderst, müssen Tabelle 1, Tabelle 2 und das Gantt-Diagramm (A4) dazu passen.
 - [ ] **Text einfügen:** 2.1 bis 2.4 unter die vorhandenen Überschriften kopieren und mit **Start › Formatvorlagen › „Standard“** formatieren. Aufzählungen mit **Start › Absatz › Aufzählungszeichen**. Fett gesetzte Einleitungen der Aufzählungspunkte fett lassen, *kursive* Fachbegriffe kursiv setzen (Strg + I).
 - [ ] **Tabelle 1 und 2 einfügen:** Die Markdown-Tabellen als Word-Tabellen anlegen (**Einfügen › Tabelle**, 4 Spalten). Zahlenspalten rechtsbündig (**Start › Absatz › Rechtsbündig**), Kopfzeile und Summenzeile fett. Die kursive Zeile „Tabelle 1: …“ bzw. „Tabelle 2: …“ **nicht** abtippen, sondern die Tabelle markieren und über **Verweise › Beschriftung einfügen**, Bezeichnung „Tabelle“, Position **„Über dem ausgewählten Element“** nur den Text nach dem Doppelpunkt eintragen: „Projektphasen mit geplantem Zeitaufwand“ bzw. „Geplante Projektkosten“. Die Beschriftungen von A1 und A2 rücken dadurch automatisch auf Tabelle 3 ff.
+- [ ] **Falls 2.4 schon in Word steht (alte Fassung mit 2.500 €):** Den Text von 2.4 komplett durch die neue Fassung ersetzen (zwei Absätze statt Absatz mit Pauschale). In Tabelle 2 die Zeile „Arbeitsplatz und Hardware (Pauschale)“ durch „Hardware (vorhanden, intern abgeschrieben) | – | – | 0 €“ ersetzen, die Sätze auf 30 / 45 / 55 €/Std. und die Kosten auf 2.400 / 270 / 220 € ändern, Summe **2.890 €**. Die Beschriftung „Tabelle 2“ bleibt unverändert.
 - [ ] **Tabelle 1 schmal halten:** **Tabellenlayout › AutoAnpassen › Automatisch an Inhalt anpassen**, dann **Automatisch an Fenster anpassen**. Ziel: jede Phase in einer Zeile.
 - [ ] **Datum im Lastenheft (A1) ändern:** In der Tabelle unter „A1 Lastenheft (Auszug)“ die Zeile „Version / Stand“ von **1.0 vom 11.11.2026** auf **1.0 vom 10.11.2026** setzen. Grund: Nach dem Zeitplan endet die Analysephase am 10.11.
 - [ ] **Datum im Pflichtenheft (A2) ändern:** In der Tabelle „Änderungsstand des Pflichtenhefts“ bei Version 1.0 **18.11.2026** durch **16.11.2026** ersetzen. Grund: Nach dem Zeitplan endet die Entwurfsphase am 16.11. Version 1.1 vom 26.11.2026 bleibt; sie fällt in das Arbeitspaket „Fahrzeugzuordnung“, zu dem die Änderungen gehören.
-- [ ] **Anhang A3:** Inhalt von `A3-projektstrukturplan.md` unter die Überschrift „A3 Projektstrukturplan“ einfügen. Das Bild `diagrams/png/A3-projektstrukturplan.png` über **Einfügen › Bilder › Dieses Gerät** einsetzen, Breite auf Satzspiegel (16 cm) begrenzen (**Bildformat › Größe**, Seitenverhältnis gesperrt). Darunter **Verweise › Beschriftung einfügen**, Bezeichnung „Abbildung“, Position **„Unter dem ausgewählten Element“**, Text „Projektstrukturplan“. Die Tabelle darunter mit Bezeichnung „Tabelle“ **über** der Tabelle beschriften, Text „Arbeitspakete mit geplantem Aufwand und Ergebnis“. Damit die 30 Zeilen auf eine Seite passen: Tabelle markieren, **Start › Absatz › Zeilenabstand 1,0**, Abstand vor/nach 0 pt, Schrift 10 pt; die fünf Phasenzeilen fett und hellgrau schattieren (**Tabellenentwurf › Schattierung**).
-- [ ] **PNG-Dateien:** `diagrams/png/A3-projektstrukturplan.png` und `diagrams/png/A4-gantt.png` müssen aus den `.puml`-Dateien erst noch erzeugt werden (auf diesem Rechner gibt es noch keinen PlantUML-Renderer). Vor dem Einfügen das Gantt-Diagramm kurz gegen Tabelle 1 prüfen.
-- [ ] **Anhang A4:** Das Bild `diagrams/png/A4-gantt.png` unter die Überschrift „A4 Gantt-Diagramm“ einfügen. Weil es breit ist, die Seite ins Querformat setzen: Cursor vor die Überschrift A4, **Layout › Umbrüche › Abschnittsumbruch Nächste Seite**, ebenso vor die Überschrift A5, dann im neuen Abschnitt **Layout › Ausrichtung › Querformat**. Vorher in der Kopf- und Fußzeile des neuen Abschnitts prüfen, dass „Mit vorheriger verknüpfen“ **aktiv** bleibt, damit Titel und Seitenzählung weiterlaufen. Bildbeschriftung wie bei A3: „Abbildung“, unter dem Bild, Text „Gantt-Diagramm des Projektablaufs“. Den einleitenden Absatz aus `A4-gantt.md` über das Bild setzen.
+- [ ] **Querformat für A3 und A4:** Beide Grafiken sind breit und stehen deshalb gemeinsam in einem Abschnitt im Querformat. Cursor direkt vor die Überschrift „A3 Projektstrukturplan“ › **Layout › Umbrüche › Abschnittsumbruch: Nächste Seite**. Dasselbe direkt vor der Überschrift „A5 Wirtschaftlichkeitsrechnung (Detail)“. Dann den Cursor irgendwo in A3 setzen › **Layout › Ausrichtung › Querformat**. Danach in Kopf- und Fußzeile der Querformatseiten prüfen, dass „Mit vorheriger verknüpfen“ **aktiv** ist und die Seitenzählung des Anhangs (i, ii, …) weiterläuft (**Kopf- und Fußzeile › Seitenzahl › Seitenzahlen formatieren › Fortsetzen vom vorherigen Abschnitt**). Falls durch den neuen Abschnittsumbruch vor A3 eine leere Seite entsteht, einen vorhandenen manuellen Seitenumbruch vor A3 löschen.
+- [ ] **Anhang A3:** Inhalt von `A3-projektstrukturplan.md` unter die Überschrift „A3 Projektstrukturplan“ einfügen. Das Bild `diagrams/png/A3-projektstrukturplan.png` über **Einfügen › Bilder › Dieses Gerät** einsetzen und auf **24 cm Breite** setzen (**Bildformat › Größe**, Seitenverhältnis gesperrt). Darunter **Verweise › Beschriftung einfügen**, Bezeichnung „Abbildung“, Position **„Unter dem ausgewählten Element“**, Text „Projektstrukturplan“. Die Tabelle danach mit Bezeichnung „Tabelle“ **über** der Tabelle beschriften, Text „Arbeitspakete mit geplantem Aufwand und Ergebnis“. Tabelle kompakt setzen: markieren, **Start › Absatz › Zeilenabstand 1,0**, Abstand vor/nach 0 pt, Schrift 10 pt; die fünf Phasenzeilen fett und hellgrau schattieren (**Tabellenentwurf › Schattierung**), **Tabellenlayout › Überschriften wiederholen** einschalten.
+- [ ] **Anhang A4:** Den Absatz aus `A4-gantt.md` unter die Überschrift „A4 Gantt-Diagramm“ setzen, darunter das Bild `diagrams/png/A4-gantt.png`, Breite **17 cm** (Höhe dann etwa 12,5 cm, sodass Überschrift, Absatz, Bild und Beschriftung auf eine Querformatseite passen). Beschriftung wie bei A3: „Abbildung“, unter dem Bild, Text „Gantt-Diagramm des Projektablaufs“.
 - [ ] **Verzeichnisse aktualisieren:** **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“.
 - [ ] **Querverweise:** Der Text verweist auf Kapitel 1.3, 3.1, 3.2.2, 3.3.1 und 4.2 sowie auf die Anhänge A3 und A4. 3.1, 3.2.2, 3.3.1 und 4.2 entstehen in späteren Schritten; in der Endkontrolle (Schritt 15) prüfen.
 - [ ] **Hinweis für Schritt 12:** In `A17-testprotokoll.md` steht als Prüfdatum der **16.12.2026**, also nach Projektende. Laut Zeitplan liegt die manuelle Prüfung am 02.12. und 03.12.2026; das Datum dort beim Überarbeiten in Schritt 12 anpassen.

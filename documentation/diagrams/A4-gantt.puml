@@ -2,6 +2,8 @@
 ' Anhang A4 – Gantt-Diagramm (Soll-Planung laut Projektantrag Abschnitt 4)
 ' Annahme: 16 Std./Woche = vier Projekttage (Mo–Do) zu je 4 Std. → 20 Projekttage, 09.11.–10.12.2026
 ' Ein Balken über einen Tag = bis zu 4 Std.; Arbeitspakete unter 4 Std. teilen sich einen Tag.
+' Beschriftungen stehen in der Spalte „Aufgabe“; die Balkenbeschriftungen sind transparent. PlantUML reserviert
+' dafür trotzdem Platz: Nach dem Rendern den leeren rechten Rand des PNG abschneiden.
 <style>
 ganttDiagram {
   FontName Arial
@@ -9,10 +11,12 @@ ganttDiagram {
   task {
     BackgroundColor #8EAADB
     LineColor #2F5597
+    FontColor transparent
   }
   milestone {
     BackgroundColor #C00000
     LineColor #C00000
+    FontColor transparent
   }
   timeline {
     BackgroundColor #FFFFFF
@@ -26,6 +30,10 @@ ganttDiagram {
 
 language de
 printscale daily
+show column task
+hide column start
+hide column end
+hide column duration
 Project starts 2026-11-09
 saturday are closed
 sunday are closed

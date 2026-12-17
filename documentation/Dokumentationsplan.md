@@ -8,6 +8,14 @@ Lies documentation/Dokumentationsplan.md und mach Schritt <N>.
 
 Jeder Schritt liefert einen **Textentwurf als Markdown** in `documentation/entwurf/` (zum Übertragen nach Word) und, wo vorgesehen, **Diagramme** in `documentation/diagrams/` (Quelle `.puml`, Bild als PNG in `documentation/diagrams/png/`).
 
+**Diagramme rendern:** Auf dem Rechner gibt es kein Java; PlantUML läuft über das Docker-Image `plantuml/plantuml` (Docker Desktop vorher starten). Aus Git Bash im Ordner `documentation/diagrams`:
+
+```
+MSYS_NO_PATHCONV=1 docker run --rm -v "C:/Users/nilsk/Desktop/Projects/FleetView/documentation/diagrams:/data" -w /data plantuml/plantuml -tpng -Sdpi=200 -charset UTF-8 -o png <datei>.puml
+```
+
+Das Ergebnis immer ansehen und auf Lesbarkeit bei der Breite in Word (16 cm Hochformat, 24 cm Querformat) prüfen. Stilvorlage für neue Diagramme: Arial 11, Farben wie in `A3-projektstrukturplan.puml`.
+
 **Maßgebliche Word-Datei ist `documentation/Projektdokumentation.docx`** (ohne Versionsnummer). Sie enthält bereits Deckblatt, automatisches Inhaltsverzeichnis, Abbildungs- und Tabellenverzeichnis sowie alle Überschriften der alten Gliederung mit Formatvorlagen (Überschrift 1–3), aber noch keinen Fließtext.
 
 > **Regel für alle Schritte: In keine Word-Datei wird geschrieben.** Die Word-Dateien dürfen nur gelesen werden, z. B. um den aktuellen Stand zu prüfen. Alle Texte, Tabellen und Listings entstehen als Markdown-Dateien in `documentation/entwurf/`, und der Autor überträgt sie selbst in Word. Sind Änderungen an Formatierung, Überschriften, Verzeichnissen oder anderem in Word nötig, werden sie dem Autor als konkrete Anleitung genannt (was, wo, welcher Wert) und nicht selbst ausgeführt.
@@ -165,7 +173,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 
 - [x] Schritt 1 – Word-Gerüst an die neue Gliederung anpassen
 - [x] Schritt 2 – Kapitel 1 Ausgangssituation + A1, A2
-- [x] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4 (PNGs zu A3/A4 noch rendern)
+- [x] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
 - [ ] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
 - [ ] Schritt 5 – 3.2 Analyse + A5, A6
 - [ ] Schritt 6 – 3.3.1 Technologieauswahl + A7
@@ -229,7 +237,7 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 - 2.1 Personal nach den Schreibregeln (Einzelperson), mit Stunden
 - 2.2 Zeitraum, Wochenpensum, Tabelle der 5 Phasen, Verweis auf A3 und A4
 - 2.3 Hardware und Software, auch Vorhandenes (Notebook, IDE, Docker, Git-Hosting)
-- 2.4 Kostentabelle: Personalkosten (Stundensätze Auszubildender und Mitarbeiter als Annahme kennzeichnen), Arbeitsplatzpauschale, Software (Open Source = 0 €), Summe. Kosten sind auch dann nötig, wenn nur Personalkosten anfallen.
+- 2.4 Kostentabelle: Personalkosten mit den internen Stundensätzen des Controllings (echte Gehälter gibt die Personalabteilung aus Datenschutzgründen nicht heraus): Auszubildender 30 €/Std., Logistik 45 €/Std., IT 55 €/Std. Keine Arbeitsplatzpauschale, da Arbeitsplatz und Hardware intern abgeschrieben werden; Hardware und Software je 0 €. Summe 2.890 €.
 
 **Ergebnis:** `entwurf/02-ressourcen.md`, `entwurf/A3-projektstrukturplan.md`, Gantt-Diagramm `diagrams/A4-gantt.puml` (+ PNG)
 
@@ -255,7 +263,7 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 
 **Inhalt:**
 - 3.2.1 Akteure und wichtigste Anwendungsfälle in Textform, Verweis auf das Use-Case-Diagramm in A6
-- 3.2.2 Make-or-Buy (fertige Fuhrpark-Software gegen Eigenentwicklung), Entwicklungskosten aus 2.4, Betriebskosten, Zeitersparnis der Logistik pro Monat, Amortisationszeit. Alle Annahmen offen nennen. Detailrechnung in A5.
+- 3.2.2 Make-or-Buy (fertige Fuhrpark-Software gegen Eigenentwicklung), Entwicklungskosten aus 2.4 (2.890 €), Betriebskosten, Zeitersparnis der Logistik pro Monat (bewertet mit dem Controlling-Stundensatz der Logistik, 45 €/Std.), Amortisationszeit. Alle Annahmen offen nennen. Detailrechnung in A5.
 
 **Diagramm:** Use-Case-Diagramm. Akteure Mitarbeiter, Fuhrparkleitung (erbt von Mitarbeiter), Admin. Fälle: Fahrzeug buchen, abholen, zurückgeben, Fahrzeuge suchen und filtern, Fahrzeug pflegen, Termin planen, Werkstattbesuch erfassen und abschließen, Stammdaten pflegen, Konten und Pools pflegen.
 
