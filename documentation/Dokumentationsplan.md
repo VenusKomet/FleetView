@@ -184,7 +184,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)
 - [x] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
 - [x] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
-- [ ] Schritt 12 – 3.5 Manuelle Prüfung + A17
+- [x] Schritt 12 – 3.5 Manuelle Prüfung + A17
 - [ ] Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20
 - [ ] Schritt 14 – 3.7 und Kapitel 4 + A18
 - [ ] Schritt 15 – Endkontrolle
@@ -415,6 +415,7 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 - 4.1 Ablauf der Abnahme, Ergebnis, Verweis auf A18
 - 4.2 **Soll-Ist-Tabelle zeitlich** (Phasen aus Teil A gegen Ist) und **inhaltlich** (sechs Anforderungen aus Antrag 2.2: erfüllt ja/nein/teilweise), Qualitätskontrolle
 - 4.3 Fazit, Lessons Learned, Ausblick (z. B. Ausbau auf andere Abteilungen, automatisierte Tests, Excel-Import)
+- **Offene Punkte aus Schritt 12:** F1, F2 und H1 aus A17 wurden nicht behoben (Entscheidung vom 17.12.2026). 3.5 verweist dafür auf 3.7 und 4.3: in 3.7 bzw. 4.2 als inhaltliche Abweichung bei Arbeitspaket 4.4 („Fehler beheben, erneut prüfen“) nennen, in 4.1/A18 als offene Punkte der Abnahme, in 4.3 im Ausblick. Keine Nachprüfung behaupten.
 
 **Ergebnis:** `entwurf/03-7-und-04-ergebnisse.md`, `entwurf/A18-abnahmeprotokoll.md`
 

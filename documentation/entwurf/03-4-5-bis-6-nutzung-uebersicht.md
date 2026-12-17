@@ -67,14 +67,16 @@ Die Filter stehen als Parameter in der Adresse der Seite, etwa `?typ=1&status=av
 
 > Schritt 10 ist in der Word-Datei eingetragen (Listing 1–4 stehen in A16), die Listing-Nummern 5–9 passen also. Gestaltung wie in Schritt 10: Bezeichner und Code-Angaben im Text in normaler Schrift wie `/api` in 3.3.2.
 
-- [ ] **Text einfügen:** Die Absätze unter die vorhandenen Überschriften „Fahrzeugnutzung“ (3.4.5) und „Fahrzeugübersicht mit Suche und Filtern“ (3.4.6) kopieren, Formatvorlage **„Standard“**. *Kursive* Begriffe kursiv setzen (Strg + I). `?typ=1&status=available` in normaler Schrift wie die übrigen Code-Angaben. Die Anforderungsnummern (/LF41/ usw.) so setzen wie in Kapitel 1.4.
-- [ ] **Kein Listing im Text:** Das in Teil A des Plans als optional genannte Listing `ExclusionConstraint` steht wegen des Seitenumfangs im Anhang (Listing 6). Keine Beschriftung in 3.4.5 anlegen.
-- [ ] **Abkürzungsverzeichnis:** Keine neuen Abkürzungen.
-- [ ] **Kapitel 3.3.5 ergänzen:** Im Satz „… und lehnt unerlaubte Anfragen ab (siehe Anhang A16).“ den Verweis zu **„(siehe Anhang A16, Listing 9)“** erweitern, „Listing 9“ als Querverweis.
-- [ ] **Listings, Anhang A13 und A16:** siehe Anleitungen in `entwurf/A16-quellcode.md` (Teil 2) und unten unter „Text für Anhang A13“. Die Verweise „Listing 5“ bis „Listing 8“ im Text erst nach dem Anlegen der Beschriftungen in A16 als **Querverweise** setzen (Verweistyp „Listing“, „Nur Kategorie und Nummer“). „Listing 7“ steht ohne „Anhang A16“ davor, weil der Satz davor schon auf A16 verweist.
+> **Stand 17.12.2026:** Die Punkte mit [x] hat Claude auf ausdrückliche Bitte für Schritt 11 direkt in `Projektdokumentation.docx` eingetragen (Sicherung vorher: `Projektdokumentation_vor-schritt11-word.docx`). Abweichend bzw. ergänzend zur Anleitung: Im Kennzeichen „OS-ST 101“ in 3.4.6 steht wie in 3.4.2 ein geschützter Bindestrich. Alle Listing-Verweise (auch „Listing 9“ in 3.3.5) und „Abbildung 1“ in A13 sind Querverweis-Felder mit `\* CHARFORMAT`. 3.4.5 beginnt auf Seite 18, 3.4.6 endet auf Seite 19. A13 steht auf Seite xxi, das Bild ist 13,8 × 18 cm groß, die Beschriftung ist Abbildung 11 (Entwürfe und Screenshots jetzt Abbildung 12–24). Das Dokument hat 61 Seiten, das PDF ist 2,5 MB groß. Offen bleibt nur die Prüfung der Querverweise in Schritt 15.
+
+- [x] **Text einfügen:** Die Absätze unter die vorhandenen Überschriften „Fahrzeugnutzung“ (3.4.5) und „Fahrzeugübersicht mit Suche und Filtern“ (3.4.6) kopieren, Formatvorlage **„Standard“**. *Kursive* Begriffe kursiv setzen (Strg + I). `?typ=1&status=available` in normaler Schrift wie die übrigen Code-Angaben. Die Anforderungsnummern (/LF41/ usw.) so setzen wie in Kapitel 1.4.
+- [x] **Kein Listing im Text:** Das in Teil A des Plans als optional genannte Listing `ExclusionConstraint` steht wegen des Seitenumfangs im Anhang (Listing 6). Keine Beschriftung in 3.4.5 anlegen.
+- [x] **Abkürzungsverzeichnis:** Keine neuen Abkürzungen.
+- [x] **Kapitel 3.3.5 ergänzen:** Im Satz „… und lehnt unerlaubte Anfragen ab (siehe Anhang A16).“ den Verweis zu **„(siehe Anhang A16, Listing 9)“** erweitern, „Listing 9“ als Querverweis.
+- [x] **Listings, Anhang A13 und A16:** siehe Anleitungen in `entwurf/A16-quellcode.md` (Teil 2) und unten unter „Text für Anhang A13“. Die Verweise „Listing 5“ bis „Listing 8“ im Text erst nach dem Anlegen der Beschriftungen in A16 als **Querverweise** setzen (Verweistyp „Listing“, „Nur Kategorie und Nummer“). „Listing 7“ steht ohne „Anhang A16“ davor, weil der Satz davor schon auf A16 verweist.
 - [ ] **Querverweise:** Der Text verweist auf Kapitel 3.4.3 und die Anhänge A13, A15, A16 und A17. In der Endkontrolle (Schritt 15) prüfen.
-- [ ] **Umfang prüfen:** 3.4.5 und 3.4.6 zusammen sind etwa ¾ Seite. Nach Schritt 10 beginnt 3.4.5 laut Inhaltsverzeichnis auf Seite 18; mit diesem Schritt endet 3.4.6 etwa auf Seite 18–19, und 3.5 bis 4.3 kommen noch dazu (rund 3,25 Seiten). Die Grenze von 15 Seiten Text ist damit um etwa 7 Seiten überschritten. Nach dem Einfügen die Seitenzahl am Ende von 3.4.6 notieren; das Kürzen gehört in die Endkontrolle (Schritt 15), damit alle Kapitel gemeinsam betrachtet werden.
-- [ ] **Verzeichnisse aktualisieren:** **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“.
+- [x] (3.4.5 beginnt auf Seite 18, 3.4.6 endet auf Seite 19) **Umfang prüfen:** 3.4.5 und 3.4.6 zusammen sind etwa ¾ Seite. Nach Schritt 10 beginnt 3.4.5 laut Inhaltsverzeichnis auf Seite 18; mit diesem Schritt endet 3.4.6 etwa auf Seite 18–19, und 3.5 bis 4.3 kommen noch dazu (rund 3,25 Seiten). Die Grenze von 15 Seiten Text ist damit um etwa 7 Seiten überschritten. Nach dem Einfügen die Seitenzahl am Ende von 3.4.6 notieren; das Kürzen gehört in die Endkontrolle (Schritt 15), damit alle Kapitel gemeinsam betrachtet werden.
+- [x] **Verzeichnisse aktualisieren:** **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“.
 
 ---
 
@@ -84,8 +86,8 @@ Das Diagramm zeigt, wie ein Mitarbeiter im Belegungsplan eine Buchung anlegt (si
 
 ### Anleitung für A13
 
-- [ ] Unter die Überschrift „A13 Sequenzdiagramm Buchung anlegen“ den Absatz oben in **8 pt** wie in A12.
-- [ ] Darunter **Einfügen › Bilder › Dieses Gerät** › `diagrams/png/A13-sequenz-buchung.png`, **Höhe 18 cm** (Seitenverhältnis gesperrt, Breite ergibt sich mit rund 13,8 cm), zentriert, wie A12.
-- [ ] Beschriftung **unter** dem Bild: **Verweise › Beschriftung einfügen**, „Abbildung“, Text „Sequenzdiagramm Buchung anlegen“. Sie wird Abbildung 11; die Entwürfe und Screenshots (bisher Abbildung 11–23) rücken um eins weiter.
-- [ ] „Abbildung 1“ im Absatz als **Querverweis** mit `\* CHARFORMAT` wie in A12, damit das Feld 8 pt bleibt.
-- [ ] A13 beginnt auf einer neuen Seite (Absatzformat der Überschrift „Seitenumbruch oberhalb“ wie bei den übrigen Anhängen).
+- [x] Unter die Überschrift „A13 Sequenzdiagramm Buchung anlegen“ den Absatz oben in **8 pt** wie in A12.
+- [x] Darunter **Einfügen › Bilder › Dieses Gerät** › `diagrams/png/A13-sequenz-buchung.png`, **Höhe 18 cm** (Seitenverhältnis gesperrt, Breite ergibt sich mit rund 13,8 cm), zentriert, wie A12.
+- [x] Beschriftung **unter** dem Bild: **Verweise › Beschriftung einfügen**, „Abbildung“, Text „Sequenzdiagramm Buchung anlegen“. Sie wird Abbildung 11; die Entwürfe und Screenshots (bisher Abbildung 11–23) rücken um eins weiter.
+- [x] „Abbildung 1“ im Absatz als **Querverweis** mit `\* CHARFORMAT` wie in A12, damit das Feld 8 pt bleibt.
+- [x] A13 beginnt auf einer neuen Seite (Absatzformat der Überschrift „Seitenumbruch oberhalb“ wie bei den übrigen Anhängen).
