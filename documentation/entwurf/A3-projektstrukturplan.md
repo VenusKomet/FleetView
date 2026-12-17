@@ -24,7 +24,7 @@ Die folgende Tabelle ordnet jedem Arbeitspaket den geplanten Aufwand und sein Er
 | 1.4 | Projektumfang festlegen, Zeitplan erstellen | 1 | Projektstrukturplan, Gantt-Diagramm (A3, A4) |
 | **2** | **Anforderungsspezifikation und Entwurf** | **12** | |
 | 2.1 | Technologien vergleichen und auswählen | 2 | Nutzwertanalyse (A7) |
-| 2.2 | Datenmodell für Fahrzeuge, Werkstatt und Nutzung entwerfen | 4 | ER- und Klassendiagramm (A8, A9) |
+| 2.2 | Datenmodell für Fahrzeuge, Werkstatt und Nutzung entwerfen | 4 | Relationales Datenmodell und Klassendiagramm (A8, A9) |
 | 2.3 | Ansichten und Eingabemasken entwerfen | 4 | Oberflächenentwürfe (A14) |
 | 2.4 | Abläufe für Zuordnung und Werkstattplanung festlegen | 2 | Ablaufdiagramme (A10, A11), Pflichtenheft 1.0 (A2) |
 | **3** | **Entwicklung der Anwendung** | **36** | |

@@ -14,6 +14,8 @@ Jeder Schritt liefert einen **Textentwurf als Markdown** in `documentation/entwu
 MSYS_NO_PATHCONV=1 docker run --rm -v "C:/Users/nilsk/Desktop/Projects/FleetView/documentation/diagrams:/data" -w /data plantuml/plantuml -tpng -Sdpi=200 -charset UTF-8 -o png <datei>.puml
 ```
 
+**Ausnahme A8 (relationales Datenmodell):** Quelle ist reines Graphviz (`A8-relationen.dot`). Der Container kann damit kein PNG erzeugen (PNG-Plugin fehlt), deshalb zuerst SVG und daraus mit dem lokalen Edge ein PNG; die Befehle stehen oben in der `.dot`-Datei. In Word wird das SVG eingefügt (Vektorgrafik), das PNG ist nur Ausweichlösung.
+
 Das Ergebnis immer ansehen und auf Lesbarkeit bei der Breite in Word (16 cm Hochformat, 24 cm Querformat) prüfen. Stilvorlage für neue Diagramme: Arial 11, Farben wie in `A3-projektstrukturplan.puml`.
 
 **Maßgebliche Word-Datei ist `documentation/Projektdokumentation.docx`** (ohne Versionsnummer). Sie enthält bereits Deckblatt, automatisches Inhaltsverzeichnis, Abbildungs- und Tabellenverzeichnis sowie alle Überschriften der alten Gliederung mit Formatvorlagen (Überschrift 1–3), aber noch keinen Fließtext.
@@ -146,7 +148,7 @@ A4  Gantt-Diagramm                                      ← 2.2
 A5  Wirtschaftlichkeitsrechnung (Detail)                ← 3.2.2
 A6  Use-Case-Diagramm                                   ← 3.2.1
 A7  Nutzwertanalyse Frontend                            ← 3.3.1
-A8  ER-Diagramm                                         ← 3.3.3
+A8  Relationales Datenmodell                              ← 3.3.3
 A9  Klassendiagramm                                     ← 3.3.3
 A10 Aktivitätsdiagramm Werkstattbesuch abschließen      ← 3.3.6
 A11 Zustandsdiagramm Termin                             ← 3.3.6
@@ -177,7 +179,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
 - [x] Schritt 5 – 3.2 Analyse + A5, A6
 - [x] Schritt 6 – 3.3.1 Technologieauswahl + A7
-- [ ] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
+- [x] Schritt 7 – 3.3.2–3.3.3 Architektur und Datenmodell + A8, A9
 - [ ] Schritt 8 – 3.3.4–3.3.6 Oberfläche, Rollen, Abläufe + A10, A11, A14, A15
 - [ ] Schritt 9 – 3.4.1 Grundgerüst + Sequenzdiagramm Anmeldung (A12)
 - [ ] Schritt 10 – 3.4.2–3.4.4 Fahrzeuge, Termine, Werkstatt + A16 (Teil 1)
@@ -300,9 +302,9 @@ Vorher die Datei lesen und prüfen, ob der Stand noch so ist wie hier beschriebe
 - 3.3.2 Schichten (Angular-SPA, nginx, Django REST, PostgreSQL), Container mit Docker Compose, gleiche Origin über nginx, OpenAPI-generierte Typen. **Verteilungsdiagramm im Text.**
 - 3.3.3 Kernentitäten und Beziehungen, Entscheidung „Fahrzeugstatus wird berechnet statt gespeichert“, Rollen als eigene Tabelle statt Admin-Flag. Verweis auf A8 und A9.
 
-**Diagramme:** Verteilungsdiagramm (Text), ER-Diagramm (A8), Klassendiagramm der Fachklassen mit `Vehicle.status`, `Booking`, `Appointment`, `WorkshopVisit`, `VisitItem`, `ServiceType`, `Employee`, `Role` (A9).
+**Diagramme:** Verteilungsdiagramm (Text), relationales Datenmodell mit Graphviz (A8), Klassendiagramm der Fachklassen mit `Vehicle.status`, `Booking`, `Appointment`, `WorkshopVisit`, `VisitItem`, `ServiceType`, `Employee`, `Role` (A9).
 
-**Ergebnis:** `entwurf/03-3-2-architektur-datenmodell.md`, `diagrams/verteilung.puml`, `diagrams/A8-er.puml`, `diagrams/A9-klassen.puml` (+ PNG)
+**Ergebnis:** `entwurf/03-3-2-architektur-datenmodell.md`, `diagrams/verteilung.puml`, `diagrams/A8-relationen.dot` (+ SVG), `diagrams/A9-klassen.puml` (+ PNG)
 
 ---
 

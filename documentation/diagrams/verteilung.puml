@@ -1,0 +1,39 @@
+@startuml verteilung
+' Kapitel 3.3.2 – Verteilungsdiagramm (im Text, flach und quer, Breite 16 cm)
+' Grundlage: fleetview/docker-compose.yml, fleetview.app/nginx.conf, fleetview.backend/Dockerfile + entrypoint.sh
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam nodesep 10
+skinparam ranksep 30
+skinparam padding 2
+skinparam node {
+  BorderColor #1F3864
+  BackgroundColor #D9E2F3
+}
+skinparam rectangle {
+  BorderColor #404040
+  BackgroundColor #F2F2F2
+}
+skinparam database {
+  BorderColor #404040
+  BackgroundColor #F2F2F2
+}
+
+node "Arbeitsplatz-PC" as pc {
+  rectangle "Browser mit\nAngular-SPA" as spa
+}
+
+node "Linux-Server mit Docker Compose" as srv {
+  rectangle "<b>frontend</b>\nnginx mit\nAngular-Build" as fe
+  rectangle "<b>backend</b>\ngunicorn mit\nDjango REST" as be
+  database "<b>db</b>\nPostgreSQL 17\nVolume db-data" as db
+}
+
+spa --> fe : HTTP\n:8080
+fe --> be : /api\n:5000
+be --> db : SQL\n:5432
+@enduml

@@ -1,0 +1,210 @@
+// Anhang A8 – Relationales Datenmodell (Stand der fertigen Anwendung)
+// Grundlage: fleetview.backend/{accounts,vehicles,usage,maintenance}/models.py
+// Jede Tabelle mit Spalten und Schlüsseln (PK, FK, UK); Pfeile führen vom Fremdschlüssel zum Primärschlüssel.
+// Kursiv = darf leer sein (NULL). Zwischentabellen der m:n-Beziehungen mit zusammengesetztem Primärschlüssel.
+// Kopffarbe = Bereich: blau Fahrzeuge/Stammdaten, grün Mitarbeiter/Rechte, violett Nutzung, braun Wartung/Werkstatt.
+// Datentypen stehen in Tabelle A8.1 (entwurf/03-3-2-architektur-datenmodell.md), nicht im Diagramm.
+// Rendern: 1) SVG (Git Bash, Ordner documentation/diagrams; PNG direkt geht nicht, das Plugin fehlt im Container):
+//   MSYS_NO_PATHCONV=1 docker run --rm -v "C:/Users/nilsk/Desktop/Projects/FleetView/documentation/diagrams:/data" -w /data --entrypoint dot plantuml/plantuml -Tsvg -o svg/A8-relationen.svg A8-relationen.dot
+// 2) PNG aus dem SVG mit Edge (PowerShell; B x H = SVG-Größe in pt * 96/72, hier 878 x 1024):
+//   & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --hide-scrollbars --force-device-scale-factor=2
+//     --window-size=878,1024 --screenshot=png\A8-relationen.png <HTML-Seite, die svg/A8-relationen.svg ohne Rand anzeigt>
+digraph relationen {
+  graph [rankdir=LR, fontname="Arial", fontsize=11, nodesep=0.15, ranksep=0.45, splines=spline, pad=0.1]
+  node  [shape=plain, fontname="Arial", fontsize=10]
+  edge  [color="#404040", arrowsize=0.6, penwidth=0.9]
+
+  // ---------- Fahrzeuge und Stammdaten ----------
+  subgraph grp_fahrzeuge {
+
+    Manufacturer [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#1F3864"><font color="white"><b>Manufacturer</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+</table>>]
+
+    VehicleModel [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#1F3864"><font color="white"><b>VehicleModel</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>FK</td><td port="manufacturer_id" align="left">manufacturer_id</td></tr>
+  <tr><td></td><td align="left">name</td></tr>
+</table>>]
+
+    VehicleType [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#1F3864"><font color="white"><b>VehicleType</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+</table>>]
+
+    VehiclePool [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#1F3864"><font color="white"><b>VehiclePool</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+  <tr><td></td><td align="left">is_company_wide</td></tr>
+</table>>]
+
+    Vehicle [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#1F3864"><font color="white"><b>Vehicle</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">license_plate</td></tr>
+  <tr><td>UK</td><td align="left">vin</td></tr>
+  <tr><td>FK</td><td port="model_id" align="left">model_id</td></tr>
+  <tr><td>FK</td><td port="vehicle_type_id" align="left">vehicle_type_id</td></tr>
+  <tr><td>FK</td><td port="pool_id" align="left">pool_id</td></tr>
+  <tr><td></td><td align="left">year_of_manufacture</td></tr>
+  <tr><td></td><td align="left">mileage</td></tr>
+  <tr><td></td><td align="left"><i>decommissioned_at</i></td></tr>
+  <tr><td></td><td align="left"><i>blocked_reason</i></td></tr>
+</table>>]
+  }
+
+  // ---------- Mitarbeiter und Rechte ----------
+  subgraph grp_mitarbeiter {
+
+    Department [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#375623"><font color="white"><b>Department</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+</table>>]
+
+    VehiclePool_Department [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#375623"><font color="white"><b>VehiclePool_Department</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3">PK, FK</td><td bgcolor="#D9E2F3" port="vehiclepool_id" align="left">vehiclepool_id</td></tr>
+  <tr><td bgcolor="#D9E2F3">PK, FK</td><td bgcolor="#D9E2F3" port="department_id" align="left">department_id</td></tr>
+</table>>]
+
+    Employee [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#375623"><font color="white"><b>Employee</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">email</td></tr>
+  <tr><td>UK</td><td align="left">employee_number</td></tr>
+  <tr><td></td><td align="left">first_name</td></tr>
+  <tr><td></td><td align="left">last_name</td></tr>
+  <tr><td></td><td align="left">password</td></tr>
+  <tr><td></td><td align="left">is_active</td></tr>
+  <tr><td>FK</td><td port="department_id" align="left"><i>department_id</i></td></tr>
+</table>>]
+
+    Role [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#375623"><font color="white"><b>Role</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+</table>>]
+
+    Employee_Role [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#375623"><font color="white"><b>Employee_Role</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3">PK, FK</td><td bgcolor="#D9E2F3" port="employee_id" align="left">employee_id</td></tr>
+  <tr><td bgcolor="#D9E2F3">PK, FK</td><td bgcolor="#D9E2F3" port="role_id" align="left">role_id</td></tr>
+</table>>]
+  }
+
+  // ---------- Nutzung ----------
+  subgraph grp_nutzung {
+
+    Booking [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#7030A0"><font color="white"><b>Booking</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>FK</td><td port="vehicle_id" align="left">vehicle_id</td></tr>
+  <tr><td>FK</td><td port="driver_id" align="left">driver_id</td></tr>
+  <tr><td>FK</td><td port="created_by_id" align="left">created_by_id</td></tr>
+  <tr><td></td><td align="left">start_at</td></tr>
+  <tr><td></td><td align="left">end_at</td></tr>
+  <tr><td></td><td align="left">purpose</td></tr>
+  <tr><td></td><td align="left"><i>mileage_start</i></td></tr>
+  <tr><td></td><td align="left"><i>mileage_end</i></td></tr>
+  <tr><td></td><td align="left">status</td></tr>
+  <tr><td></td><td align="left">created_at</td></tr>
+</table>>]
+  }
+
+  // ---------- Wartung und Werkstatt ----------
+  subgraph grp_wartung {
+
+    ServiceType [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#843C0C"><font color="white"><b>ServiceType</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+  <tr><td></td><td align="left"><i>interval_months</i></td></tr>
+  <tr><td></td><td align="left"><i>interval_km</i></td></tr>
+</table>>]
+
+    Workshop [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#843C0C"><font color="white"><b>Workshop</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>UK</td><td align="left">name</td></tr>
+  <tr><td></td><td align="left">street</td></tr>
+  <tr><td></td><td align="left">house_number</td></tr>
+  <tr><td></td><td align="left">postal_code</td></tr>
+  <tr><td></td><td align="left">city</td></tr>
+  <tr><td></td><td align="left">phone</td></tr>
+</table>>]
+
+    WorkshopVisit [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#843C0C"><font color="white"><b>WorkshopVisit</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>FK</td><td port="vehicle_id" align="left">vehicle_id</td></tr>
+  <tr><td>FK</td><td port="workshop_id" align="left">workshop_id</td></tr>
+  <tr><td></td><td align="left">start_date</td></tr>
+  <tr><td></td><td align="left"><i>end_date</i></td></tr>
+  <tr><td></td><td align="left">mileage</td></tr>
+  <tr><td></td><td align="left">notes</td></tr>
+</table>>]
+
+    VisitItem [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#843C0C"><font color="white"><b>VisitItem</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>FK</td><td port="visit_id" align="left">visit_id</td></tr>
+  <tr><td>FK</td><td port="service_type_id" align="left">service_type_id</td></tr>
+  <tr><td></td><td align="left">description</td></tr>
+  <tr><td></td><td align="left">cost</td></tr>
+</table>>]
+
+    Appointment [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#1F3864">
+  <tr><td colspan="2" bgcolor="#843C0C"><font color="white"><b>Appointment</b></font></td></tr>
+  <tr><td bgcolor="#D9E2F3" port="id">PK</td><td bgcolor="#D9E2F3" align="left">id</td></tr>
+  <tr><td>FK</td><td port="vehicle_id" align="left">vehicle_id</td></tr>
+  <tr><td>FK</td><td port="service_type_id" align="left">service_type_id</td></tr>
+  <tr><td></td><td align="left"><i>due_date</i></td></tr>
+  <tr><td></td><td align="left"><i>due_mileage</i></td></tr>
+  <tr><td></td><td align="left">status</td></tr>
+  <tr><td>FK</td><td port="completed_by_id" align="left"><i>completed_by_id</i></td></tr>
+</table>>]
+  }
+
+  // ---------- Fremdschlüssel → Primärschlüssel ----------
+  VehicleModel:manufacturer_id:e -> Manufacturer:id:w
+  Vehicle:model_id:e -> VehicleModel:id:w
+  Vehicle:vehicle_type_id:e -> VehicleType:id:w
+  Vehicle:pool_id:e -> VehiclePool:id:w
+  VehiclePool_Department:vehiclepool_id:e -> VehiclePool:id:w
+  VehiclePool_Department:department_id:e -> Department:id:w
+  Employee:department_id:e -> Department:id:w
+  Employee_Role:employee_id:e -> Employee:id:w
+  Employee_Role:role_id:e -> Role:id:w
+  Booking:vehicle_id:e -> Vehicle:id:w
+  Booking:driver_id:e -> Employee:id:w
+  Booking:created_by_id:e -> Employee:id:w
+  WorkshopVisit:vehicle_id:e -> Vehicle:id:w
+  WorkshopVisit:workshop_id:e -> Workshop:id:w
+  VisitItem:visit_id:e -> WorkshopVisit:id:w
+  VisitItem:service_type_id:e -> ServiceType:id:w
+  Appointment:vehicle_id:e -> Vehicle:id:w
+  Appointment:service_type_id:e -> ServiceType:id:w
+  Appointment:completed_by_id:e -> WorkshopVisit:id:w
+}

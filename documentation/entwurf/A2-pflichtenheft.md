@@ -91,7 +91,7 @@ Die Begründung der Technologieauswahl steht in Kapitel 3.3.1, die Architektur i
 | /D50/ | Buchung | Fahrzeug, Fahrer, gebucht von, Start, Ende, Zweck, km bei Abholung und Rückgabe, Status (reserviert, läuft, abgeschlossen, storniert) | 1.0, „gebucht von“ **1.1** |
 | /D60/ | Mitarbeiter und Rechte | Personalnummer, Name, E-Mail-Adresse, Passwort (nur als Hash), Abteilung, Rollen; Fahrzeug-Pools mit freigegebenen Abteilungen | 1.0, Abteilung und Pools **1.1** |
 
-Das vollständige Datenmodell zeigen das ER-Diagramm (Anhang A8) und das Klassendiagramm (Anhang A9).
+Alle Tabellen mit ihren Schlüsseln zeigt das relationale Datenmodell (Anhang A8), die Fachklassen das Klassendiagramm (Anhang A9).
 
 ## 6 Qualitätsanforderungen
 

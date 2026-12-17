@@ -1,0 +1,146 @@
+@startuml A9-klassen
+' Anhang A9 – Klassendiagramm der Fachklassen (Backend), Stand der fertigen Anwendung
+' Grundlage: fleetview.backend/*/models.py, usage/rules.py, usage/services.py, maintenance/services.py
+' Stammdatenklassen ohne eigene Logik (Hersteller, Modell, Typ, Werkstatt, Pool, Abteilung) sind weggelassen;
+' sie stehen im ER-Diagramm (A8). "/" = abgeleitetes Attribut (wird berechnet, nicht gespeichert).
+' Die Module rules und services enthalten Funktionen statt Klassen und sind deshalb als <<Modul>> dargestellt.
+hide circle
+hide empty members
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #404040
+skinparam ArrowFontSize 10
+skinparam nodesep 30
+skinparam ranksep 40
+skinparam class {
+  BorderColor #1F3864
+  BackgroundColor #F2F2F2
+  HeaderBackgroundColor #D9E2F3
+}
+
+class Employee {
+  email : str
+  employee_number : str
+  first_name : str
+  last_name : str
+  --
+  /role_names : list[str]
+  has_role(*names) : bool
+}
+class Role {
+  name : RoleName
+}
+enum RoleName {
+  employee
+  fleet_manager
+  admin
+}
+
+class Vehicle {
+  license_plate : str
+  vin : str
+  year_of_manufacture : int
+  mileage : int
+  decommissioned_at : date [0..1]
+  blocked_reason : str [0..1]
+  --
+  /has_open_visit : bool
+  /has_active_booking : bool
+  /status : VehicleStatus
+}
+class VehicleQuerySet <<Manager>> {
+  with_status()
+}
+enum VehicleStatus {
+  available
+  in_use
+  in_shop
+  blocked
+  decommissioned
+}
+
+class Booking {
+  start_at : datetime
+  end_at : datetime
+  purpose : str
+  mileage_start : int [0..1]
+  mileage_end : int [0..1]
+  status : BookingStatus
+  created_at : datetime
+}
+enum BookingStatus {
+  reserved
+  active
+  completed
+  cancelled
+}
+class "usage.rules" as Rules <<Modul>> {
+  may_book(driver, vehicle) : bool
+  check_bookable(vehicle, driver, start_at, end_at)
+  check_pickup(booking, mileage)
+  check_return(booking, mileage)
+}
+class "usage.services" as UsageServices <<Modul>> {
+  pick_up(booking, mileage)
+  return_booking(booking, mileage)
+}
+
+class ServiceType {
+  name : str
+  interval_months : int [0..1]
+  interval_km : int [0..1]
+}
+class Appointment {
+  due_date : date [0..1]
+  due_mileage : int [0..1]
+  status : AppointmentStatus
+}
+enum AppointmentStatus {
+  open
+  scheduled
+  done
+}
+class WorkshopVisit {
+  start_date : date
+  end_date : date [0..1]
+  mileage : int
+  notes : str
+  --
+  /is_open : bool
+}
+class VisitItem {
+  description : str
+  cost : Decimal
+}
+class "maintenance.services" as MaintServices <<Modul>> {
+  complete_visit(visit, end_date, appointments)
+  follow_up_for(appointment, visit_end, visit_mileage)
+  add_months(day, months) : date
+}
+
+Rules ..> Booking : prüft
+UsageServices ..> Booking : ändert Status
+
+Employee "0..*" -- "0..*" Role : roles
+Role .right.> RoleName
+
+Booking "0..*" --> "1" Employee : driver
+Booking "0..*" --> "1" Employee : created_by
+Booking "0..*" --> "1" Vehicle : vehicle
+Booking .right.> BookingStatus
+
+Vehicle .right.> VehicleStatus
+VehicleQuerySet .down.> Vehicle : berechnet Status\nfür Listen
+
+MaintServices ..> WorkshopVisit : schließt ab
+MaintServices ..> Appointment : erledigt, legt\nFolgetermin an
+
+WorkshopVisit "0..*" --> "1" Vehicle : vehicle
+WorkshopVisit *-- "0..*" VisitItem : items
+VisitItem "0..*" --> "1" ServiceType : service_type
+Appointment "0..*" --> "1" Vehicle : vehicle
+Appointment "0..*" --> "1" ServiceType : service_type
+Appointment "0..*" --> "0..1" WorkshopVisit : completed_by
+Appointment .right.> AppointmentStatus
+@enduml
