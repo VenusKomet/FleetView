@@ -3,7 +3,7 @@
 <!-- Verweis im Text: Kapitel 1.4. Ziel: ~2 Seiten im Anhang.
      Das Lastenheft beschreibt WAS der Auftraggeber will (Sicht der Logistik), nicht WIE es umgesetzt wird.
      Grundlage: Projektantrag 1.2, 2.1–2.3 und die Auftragsbeschreibung „Digitale Fuhrparkverwaltung“ in LS12.3.0.
-     Datum der Abstimmung (11.11.2026) ist angenommen: liegt in Phase 1 (erste Projektwoche). Bei Bedarf anpassen. -->
+     Datum der Abstimmung (10.11.2026) ist angenommen: letzter Tag von Phase 1 laut Gantt-Diagramm (A4). Bei Bedarf anpassen. -->
 
 Das Lastenheft fasst die Anforderungen der Logistikabteilung an die neue Fuhrparkverwaltung zusammen. Es wurde nach dem Gespräch zur Aufnahme des Ist-Zustands mit der Logistik abgestimmt und bildet die Grundlage für das Pflichtenheft (Anhang A2) und die Abnahme.
 
@@ -14,7 +14,7 @@ Das Lastenheft fasst die Anforderungen der Logistikabteilung an die neue Fuhrpar
 | Projekt | Entwicklung einer Webanwendung zur zentralen Fahrzeugverwaltung und Planung von Wartungen und Reparaturen |
 | Auftraggeber | Logistikabteilung der SensorTec Automation GmbH |
 | Auftragnehmer | IT-Abteilung der SensorTec Automation GmbH |
-| Version / Stand | 1.0 vom 11.11.2026 |
+| Version / Stand | 1.0 vom 10.11.2026 |
 
 ## 1 Ausgangssituation und Zielsetzung
 

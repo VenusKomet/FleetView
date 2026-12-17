@@ -165,7 +165,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 
 - [x] Schritt 1 – Word-Gerüst an die neue Gliederung anpassen
 - [x] Schritt 2 – Kapitel 1 Ausgangssituation + A1, A2
-- [ ] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4
+- [x] Schritt 3 – Kapitel 2 Ressourcen und Ablaufplanung + A3, A4 (PNGs zu A3/A4 noch rendern)
 - [ ] Schritt 4 – 3.1 Vorgehensmodell und Qualitätssicherung
 - [ ] Schritt 5 – 3.2 Analyse + A5, A6
 - [ ] Schritt 6 – 3.3.1 Technologieauswahl + A7

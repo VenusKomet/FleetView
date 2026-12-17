@@ -5,7 +5,7 @@
      Version 1.0 = Stand nach der Entwurfsphase, Version 1.1 = Änderungen während der Implementierung.
      Welche Punkte zu 1.1 gehören, folgt aus Plan Schritt 14 (Abweichungen: Rollen- und Rechtekonzept,
      Selbstbuchung durch Mitarbeiter, Pools/Abteilungen, Belegungsplan). BITTE PRÜFEN, ob das zum tatsächlichen
-     Verlauf passt. Beide Datumsangaben sind angenommen (1.0 = Ende Phase 2 in der zweiten Projektwoche,
+     Verlauf passt. Beide Datumsangaben sind angenommen (1.0 = Ende Phase 2 am 16.11. laut Gantt-Diagramm A4,
      1.1 = während Phase 3). Diese Punkte müssen mit Kapitel 3.7 übereinstimmen. -->
 
 Das Pflichtenheft legt fest, wie die IT-Abteilung die Anforderungen des Lastenhefts (Anhang A1) umsetzt. Version 1.0 entstand am Ende der Entwurfsphase. Entscheidungen aus der Implementierung wurden mit der Logistik abgestimmt und in Version 1.1 nachgetragen. Sie sind in den Tabellen in der Spalte „Stand“ mit **1.1** gekennzeichnet und in Kapitel 3.7 begründet.
@@ -14,7 +14,7 @@ Das Pflichtenheft legt fest, wie die IT-Abteilung die Anforderungen des Lastenhe
 
 | Version | Stand | Änderung |
 |---|---|---|
-| 1.0 | 18.11.2026 | Erste Fassung nach der Entwurfsphase |
+| 1.0 | 16.11.2026 | Erste Fassung nach der Entwurfsphase |
 | 1.1 | 26.11.2026 | Mitarbeiter buchen Fahrzeuge selbst; drei Rollen statt Zugang nur für die Logistik; Abteilungen und Fahrzeug-Pools; Belegungsplan als Kalenderansicht |
 
 ## 1 Zielbestimmung
