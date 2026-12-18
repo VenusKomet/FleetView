@@ -17,7 +17,9 @@
      - nginx lauscht nur auf HTTP. Das Refresh-Cookie ist standardmäßig „Secure“ (REFRESH_COOKIE_SECURE=True).
        Browser speichern Secure-Cookies über HTTP nur bei localhost. Auf dem Server ohne HTTPS bliebe die Anmeldung
        daher nach dem Neuladen der Seite nicht erhalten. Klären: HTTPS vor nginx (z. B. Zertifikat der IT) oder
-       REFRESH_COOKIE_SECURE=false in der .env für die Projektumgebung. -->
+       REFRESH_COOKIE_SECURE=false in der .env für die Projektumgebung.
+       GEKLÄRT (18.12.2026): Auf dem Server ist HTTPS vorhanden, nur lokal nicht. Abbildung 1 zeigt deshalb „HTTPS“
+       statt „HTTP :8080“ (Quelle, PNG und Word angepasst). -->
 
 ## 3.3.2 Architektur und Bereitstellung
 

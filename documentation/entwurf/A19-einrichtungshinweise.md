@@ -23,11 +23,11 @@ Diese Hinweise richten sich an die IT-Abteilung und beschreiben, wie die Anwendu
 - Server oder Rechner mit Docker Engine und dem Compose-Plugin (Befehl `docker compose`) sowie Git.
 - Zugriff auf das Git-Repository und beim ersten Bauen Internetzugang, um Basis-Images und Pakete zu laden.
 - Freie Ports 8080 (Anwendung) und 5000 (Backend direkt, nur für die Entwicklung nötig; im Produktivbetrieb per Firewall sperren oder die Portfreigabe des Dienstes `backend` in `docker-compose.yml` entfernen).
-- Für den Produktivbetrieb ein Zertifikat der IT-Abteilung und ein vorgeschalteter Webserver mit HTTPS, der an Port 8080 weiterleitet.
+- HTTPS auf dem Server: Der Container `frontend` nimmt auf Port 8080 nur HTTP an. Die Verschlüsselung übernimmt ein vorgeschalteter Webserver, der an diesen Port weiterleitet.
 
 ### 2 Umgebungsdatei anlegen
 
-Die Vorlage `.env.example` wird nach `.env` kopiert und angepasst. Die Datei `.env` enthält Passwörter und gehört nicht ins Repository.
+Die Vorlage `.env.example` wird nach `.env` kopiert und angepasst. `.env` enthält Passwörter und gehört nicht ins Repository.
 
 ```
 cp .env.example .env
@@ -42,8 +42,8 @@ cp .env.example .env
 | `DJANGO_SECRET_KEY` | Schlüssel, mit dem Django unter anderem die Tokens signiert | langer Zufallswert, z. B. aus `openssl rand -base64 48` |
 | `DJANGO_DEBUG` | Fehlerseiten mit technischen Details | `false` |
 | `DJANGO_ALLOWED_HOSTS` | Servernamen, unter denen das Backend antwortet | Servername ergänzen, `backend` muss enthalten bleiben |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | Adresse der Anwendung, nötig für die Anmeldung am Django-Admin | Adresse, unter der die Anwendung im Browser aufgerufen wird |
-| `REFRESH_COOKIE_SECURE` | Anmelde-Cookie nur über HTTPS senden | `true`; nur ohne HTTPS (Projektumgebung) `false`, sonst ist man nach dem Neuladen abgemeldet |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Adresse der Anwendung, nötig für die Anmeldung am Django-Admin | HTTPS-Adresse, unter der die Anwendung im Browser aufgerufen wird |
+| `REFRESH_COOKIE_SECURE` | Anmelde-Cookie nur über HTTPS senden | `true`; lokal unter `localhost` auch ohne HTTPS möglich |
 | `DJANGO_SEED_DEMO` | Beispieldaten beim Start anlegen | `false`; `true` nur für Vorführungen |
 | `DEMO_PASSWORD` | gemeinsames Passwort der Beispielkonten | nur nötig, wenn `DJANGO_SEED_DEMO=true`; fehlt es dann, startet das Backend nicht |
 
@@ -59,9 +59,9 @@ Der Befehl baut die Images und startet die drei Container `db` (PostgreSQL), `ba
 
 | Adresse | Inhalt |
 |---|---|
-| `http://<server>:8080/` | Anwendung |
-| `http://<server>:8080/admin/` | Django-Admin für die Einrichtung |
-| `http://<server>:8080/api/docs/` | Dokumentation der REST-Schnittstelle |
+| `https://<server>/` | Anwendung (lokal: `http://localhost:8080/`) |
+| `https://<server>/admin/` | Django-Admin für die Einrichtung |
+| `https://<server>/api/docs/` | Dokumentation der REST-Schnittstelle |
 
 ### 4 Erstes Admin-Konto anlegen
 
@@ -129,4 +129,4 @@ Nicht geprüft: Speichern der Rolle über das Formular im Django-Admin (im Test 
 <!-- Dieser Abschnitt wird NICHT nach Word übertragen. Die Anleitung für A19 und A20 steht gesammelt in
      entwurf/03-6-bereitstellung.md unter „Für dich in Word zu tun“. -->
 
-- [ ] Siehe `entwurf/03-6-bereitstellung.md`, Punkte „Anhänge A19 und A20“ und „Verzeichnisse aktualisieren“.
+- [x] Siehe `entwurf/03-6-bereitstellung.md`, Punkte „Anhänge A19 und A20“ und „Verzeichnisse aktualisieren“.

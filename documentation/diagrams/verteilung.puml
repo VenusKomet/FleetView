@@ -33,7 +33,7 @@ node "Linux-Server mit Docker Compose" as srv {
   database "<b>db</b>\nPostgreSQL 17\nVolume db-data" as db
 }
 
-spa --> fe : HTTP\n:8080
+spa --> fe : HTTPS
 fe --> be : /api\n:5000
 be --> db : SQL\n:5432
 @enduml
