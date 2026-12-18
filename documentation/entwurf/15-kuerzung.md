@@ -13,7 +13,42 @@ Der Hauptteil hat rund **7.400 Wörter Fließtext** und dazu 6 Tabellen und 2 Ab
 
 ---
 
-## 1. Hauptteil
+## Umsetzung (18.12.2026, in Word durchgeführt)
+
+Auf ausdrückliche Bitte direkt in `Projektdokumentation.docx` umgesetzt. Sicherung vorher: `Projektdokumentation_vor-schritt15-word.docx`.
+
+| Teil | Vorher | Nachher | Grenze |
+|---|---|---|---|
+| Hauptteil (1 bis 4.3) | S. 8–31 = 24 Seiten, ~7.400 W. | **S. 8–22 = 15 Seiten**, 4.265 W. | 15 ✔ |
+| Anhang (A1–A20) | S. 33–78 = 46 Seiten | **S. 24–53 = 30 Seiten** | 30 ✔ |
+| Gesamt | 78 Seiten | 53 Seiten | |
+
+Querverweise: 0 Fehler („Fehler! Verweisquelle …“). Inhalts-, Abbildungs-, Tabellen- und Listingverzeichnis neu erstellt. PDF-Export ~2 MB.
+
+**Hauptteil:** Alle Absätze knapper formuliert. Wiederholungen W1–W13 gestrichen. Listen zu Nicht-Zielen, Teilaufgaben und Anforderungen in Fließtext zusammengefasst. Tabelle 4 (Prüfreihenfolge) als Satz in 3.4.2. Verweise auf die gestrichenen Listings 2, 3, 7, 8 entfernt. Die Tippfehler aus Abschnitt 3 unten sind beim Umformulieren weggefallen.
+
+**Anhang:**
+- **A2:** Tabellen Rollen, Produktumgebung und Gespeicherte Daten gestrichen; die Produktumgebung steht jetzt als kurzer Absatz mit den Versionen.
+- **A3:** Tabelle der Arbeitspakete gestrichen.
+- **A5:** Qualitativer Vergleich und kumulierte Kosten gestrichen, das Ergebnis steht in einem Satz. In der Zeitaufwand-Tabelle fehlt die Spalte „Grund“.
+- **A8:** Die leere Überschrift vor A9 ist jetzt „Standard“; der Abschnittsumbruch bleibt erhalten.
+- **A14:** 7 → 2 Entwürfe (Übersicht, Wartung & Termine).
+- **A15:** Anmeldeseite (Abb. 19) gestrichen, die übrigen Screenshots verkleinert. A20 verweist nicht mehr auf Abb. 19.
+- **A16:** 9 → 5 Listings.
+- **A17:**
+  - Gestrichen: Testumgebung (Tabelle 27), Ergebnis je Bereich (Tabelle 32) und Abdeckung (Tabelle 33).
+  - Spalten Vorbedingung, tatsächliches Ergebnis und Maßnahme entfernt.
+  - Zwischenüberschriften 4.1–4.3 entfernt; sie wiederholten die Tabellenbeschriftungen.
+  - Die Zusammenfassung steht jetzt in der Legende.
+  - Die Fehlertabelle bleibt (Kapitel 3.5 verweist darauf).
+- **A20:** Gestrafft, beginnt direkt nach A19.
+- **Formatierung:** Die Tabellen in A1–A8 haben jetzt einfachen statt 1,5-fachen Zeilenabstand, wie alle anderen Tabellen.
+
+**Achtung:** Die Entwürfe `entwurf/*.md` der früheren Schritte geben jetzt nicht mehr den Stand in Word wieder. Maßgeblich ist die Word-Datei.
+
+---
+
+## 1. Hauptteil (Vorschläge, umgesetzt)
 
 ### 1.1 Wiederholungen (größter Hebel, rund 900–1.000 Wörter)
 
@@ -105,9 +140,10 @@ Wörter Fließtext heute → Ziel. Die Spalte „Was weg kann“ ergänzt die Wi
 
 ## Für dich in Word zu tun
 
-1. [ ] Wiederholungen W1–W13 im Hauptteil streichen bzw. durch Verweise ersetzen.
-2. [ ] Tabelle 4 aus 3.4.2 nach A16 zu Listing 1 verschieben (Beschriftung und Querverweis anpassen).
-3. [ ] Kapitel nach der Zieltabelle in Abschnitt 1.2 straffen, danach Seitenzahl prüfen (Ziel: 1 Ausgangssituation beginnt S. 8, 4.3 endet spätestens S. 22).
-4. [ ] Anhänge nach Abschnitt 2 kürzen; Querverweise auf gestrichene Tabellen, Abbildungen und Listings entfernen.
-5. [ ] Leere Überschrift auf S. 48 entfernen, Tippfehler aus Abschnitt 3 korrigieren.
-6. [ ] Alle Verzeichnisse aktualisieren (Strg+A, F9) und Seitenzahlen erneut prüfen.
+1. [x] Wiederholungen W1–W13 im Hauptteil streichen bzw. durch Verweise ersetzen.
+2. [x] Tabelle 4 aus 3.4.2 entfernt (Reihenfolge als Satz in 3.4.2, A16 verweist auf 3.4.2).
+3. [x] Kapitel gestrafft: 1 Ausgangssituation beginnt S. 8, 4.3 endet S. 22.
+4. [x] Anhänge gekürzt (S. 24–53), Querverweise angepasst.
+5. [x] Leere Überschrift entfernt, Tippfehler beim Umformulieren weggefallen.
+6. [x] Verzeichnisse aktualisiert.
+7. [ ] **Neu:** Gekürzten Text einmal selbst lesen (Formulierungen, Fachbegriffe), dann Endkontrolle (Schritt 15) fortsetzen.
