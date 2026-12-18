@@ -186,7 +186,7 @@ Sollte am Ende eine halbe Seite frei sein, kann das Use-Case-Diagramm (A6) in 3.
 - [x] Schritt 11 – 3.4.5–3.4.6 Nutzung, Übersicht + A13, A16 (Teil 2)
 - [x] Schritt 12 – 3.5 Manuelle Prüfung + A17
 - [x] Schritt 13 – 3.6 Bereitstellung und Übergabe + A19, A20
-- [ ] Schritt 14 – 3.7 und Kapitel 4 + A18
+- [x] Schritt 14 – 3.7 und Kapitel 4 + A18
 - [ ] Schritt 15 – Endkontrolle
 
 ---
