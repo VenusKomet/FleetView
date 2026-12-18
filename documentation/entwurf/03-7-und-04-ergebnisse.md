@@ -42,7 +42,7 @@ Die Abnahme fand am 07.12.2026 mit der Leitung der Logistik statt. Maßstab war 
 
 *Tabelle 5: Zeitlicher Soll-Ist-Vergleich*
 
-| Nr. | Phase | Soll (Std.) | Ist (Std.) | Abweichung |
+| Nr. | Phase | Soll (Std.) | Ist (Std.) | Differenz |
 |---|---|---:|---:|---:|
 | 1 | Analyse und Projektplanung | 8 | 9 | +1 |
 | 2 | Anforderungsspezifikation und Entwurf | 12 | 13 | +1 |
@@ -87,6 +87,8 @@ Als Nächstes sind F1, F2 und H1 zu beheben und die zugehörigen Testfälle zu w
 
 <!-- Dieser Abschnitt wird NICHT nach Word übertragen. -->
 
+> **Stand 18.12.2026:** Die Punkte mit [x] unter „Übertragen“ hat Claude auf ausdrückliche Bitte für Schritt 14 direkt in `Projektdokumentation.docx` eingetragen (Sicherung vorher: `Projektdokumentation_vor-schritt14-word.docx`). 3.7 steht auf Seite 21–22, Kapitel 4 auf Seite 22–24, A18 auf Seite xlii. Neu sind Tabelle 5 und 6 im Text und Tabelle 34 bis 36 in A18; die übrigen Anhangtabellen sind entsprechend weitergerückt. Das Dokument hat 78 Seiten, das PDF ist 2,6 MB groß. **Der Text ist damit 24 Seiten lang (Grenze 15), der Anhang 46 Seiten (Grenze 30);** gekürzt wird in Schritt 15.
+
 **Vor dem Übertragen klären**
 
 - [x] **Lücken füllen:** Datum, Teilnehmer und Gründe sind nach deinen Angaben vom 18.12.2026 eingetragen.
@@ -98,10 +100,10 @@ Als Nächstes sind F1, F2 und H1 zu beheben und die zugehörigen Testfälle zu w
 
 **Übertragen**
 
-- [ ] **Satz in 3.5 ersetzen** (steht schon in Word): Im letzten Absatz „Behoben wurden sie im Projekt nicht, denn keiner führt zu falschen Daten oder lässt eine Doppelbuchung zu.“ ersetzen durch „In Absprache mit der Logistik werden sie erst nach Projektende behoben, denn keiner führt zu falschen Daten oder lässt eine Doppelbuchung zu.“ In `entwurf/03-5-pruefung.md` ist das schon geändert.
-- [ ] **Text einfügen:** 3.7 und 4.1 bis 4.3 unter die vorhandenen Überschriften kopieren, Formatvorlage **„Standard“**. Die Aufzählungen in 3.7 und 4.3 mit **Start › Absatz › Aufzählungszeichen**. Die fetten Absatzanfänge in 4.2 fett lassen, aber **nicht** als Überschrift formatieren. *Kursive* Begriffe kursiv setzen (Strg + I).
-- [ ] **Tabelle 5 und 6:** Als Word-Tabellen anlegen, gestaltet wie Tabelle 1 und 2 (10 pt, Kopf- und Summenzeile fett). In Tabelle 5 die Stundenspalten rechtsbündig. Beschriftung über **Verweise › Beschriftung einfügen**, „Tabelle“, **„Über dem ausgewählten Element“**, nur den Text nach dem Doppelpunkt. Die Anhangtabellen rücken dadurch um zwei Nummern weiter.
-- [ ] **Querverweise setzen:** „Tabelle 5“ und „Tabelle 6“ im Text als Querverweis (Verweistyp „Tabelle“, „Nur Kategorie und Nummer“). Der Text verweist auf Kapitel 1.2, 2.4, 3.2.2, 3.3.5 und 3.5 sowie Anhang A1, A2, A17 und A18; in der Endkontrolle (Schritt 15) prüfen.
-- [ ] **Anhang A18:** Inhalt von `entwurf/A18-abnahmeprotokoll.md` unter die Überschrift „A18 Abnahmeprotokoll“ einfügen (Hinweise dort).
-- [ ] **Abkürzungsverzeichnis:** Keine neuen Abkürzungen.
-- [ ] **Verzeichnisse aktualisieren:** **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“. Danach die Seite notieren, auf der 4.3 endet; gekürzt wird in Schritt 15.
+- [x] **Satz in 3.5 ersetzen** (steht schon in Word): Im letzten Absatz „Behoben wurden sie im Projekt nicht, denn keiner führt zu falschen Daten oder lässt eine Doppelbuchung zu.“ ersetzen durch „In Absprache mit der Logistik werden sie erst nach Projektende behoben, denn keiner führt zu falschen Daten oder lässt eine Doppelbuchung zu.“ In `entwurf/03-5-pruefung.md` ist das schon geändert.
+- [x] **Text einfügen:** 3.7 und 4.1 bis 4.3 unter die vorhandenen Überschriften kopieren, Formatvorlage **„Standard“**. Die Aufzählungen in 3.7 und 4.3 mit **Start › Absatz › Aufzählungszeichen**. Die fetten Absatzanfänge in 4.2 fett lassen, aber **nicht** als Überschrift formatieren. *Kursive* Begriffe kursiv setzen (Strg + I).
+- [x] **Tabelle 5 und 6:** Als Word-Tabellen anlegen, gestaltet wie Tabelle 1 und 2 (10 pt, Kopf- und Summenzeile fett). In Tabelle 5 die Stundenspalten rechtsbündig. Beschriftung über **Verweise › Beschriftung einfügen**, „Tabelle“, **„Über dem ausgewählten Element“**, nur den Text nach dem Doppelpunkt. Die Anhangtabellen rücken dadurch um zwei Nummern weiter.
+- [ ] (Felder zu Tabelle 5 und 6 sind gesetzt, Kapitel- und Anhangverweise in Schritt 15 prüfen) **Querverweise setzen:** „Tabelle 5“ und „Tabelle 6“ im Text als Querverweis (Verweistyp „Tabelle“, „Nur Kategorie und Nummer“). Der Text verweist auf Kapitel 1.2, 2.4, 3.2.2, 3.3.5 und 3.5 sowie Anhang A1, A2, A17 und A18; in der Endkontrolle (Schritt 15) prüfen.
+- [x] **Anhang A18:** Inhalt von `entwurf/A18-abnahmeprotokoll.md` unter die Überschrift „A18 Abnahmeprotokoll“ einfügen (Hinweise dort).
+- [x] **Abkürzungsverzeichnis:** Keine neuen Abkürzungen.
+- [x] **Verzeichnisse aktualisieren:** **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“. Danach die Seite notieren, auf der 4.3 endet; gekürzt wird in Schritt 15.
