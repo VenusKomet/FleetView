@@ -4,6 +4,8 @@ Grundlage: `Projektdokumentation.docx`, Stand 19.12.2026, 18:38 Uhr.
 
 Diese 53 Verweise im Haupttext sind bisher normaler Text und deshalb in der PDF nicht klickbar: 30 auf den Anhang, 22 auf Kapitel und einer auf eine Tabelle. Die Verzeichnisse und die übrigen Verweise auf Tabellen, Abbildungen und Listings sind bereits verlinkt und fehlen hier. Der Wortlaut ändert sich nicht.
 
+Dazu kommen 16 Links vom Abkürzungsverzeichnis zur ersten Nennung im Text.
+
 **Stelle finden:** Text aus der Spalte „Textstelle“ (ohne „…“) mit Strg+F suchen. Jede Textstelle kommt nur einmal vor. Die Tabellen folgen der Reihenfolge im Dokument.
 
 ## Verweise auf den Anhang (30)
@@ -87,6 +89,38 @@ Die Kapitelnummern vergibt Word automatisch. Deshalb passt hier ein Querverweis:
 | Nr. | Steht in | Textstelle | Link-Ziel |
 |---|---|---|---|
 | 53 | 2.2 Terminplanung und Ablaufplan | … folgen fünf Phasen aufeinander (siehe Tabelle 1) | **Tabelle 1: Projektphasen mit geplantem Zeitaufwand** |
+
+## Abkürzungsverzeichnis (16)
+
+Jedes Kürzel im Verzeichnis führt zur Stelle, an der es im Text zum ersten Mal vorkommt. Zuerst alle Textmarken setzen, dann die Links.
+
+1. An der Textstelle nur das Kürzel markieren, bei SPA das Wort „Single-Page-Application“. Einfügen → Textmarke, Namen aus der Spalte „Textmarke“ eintippen, Hinzufügen.
+2. Im Abkürzungsverzeichnis das Kürzel markieren, Strg+K, „Aktuelles Dokument“, unter „Textmarken“ den Namen wählen, OK.
+3. Den Link markieren und Strg+Leertaste drücken, damit Blau und Unterstreichung verschwinden.
+
+| Nr. | Kürzel | Erste Nennung in | Textstelle | Textmarke |
+|---|---|---|---|---|
+| 54 | CORS | 3.3.2 Architektur und Bereitstellung | … Freigaben für fremde Adressen (CORS) | Abk_CORS |
+| 55 | CSRF | 3.4.1 Grundgerüst (Container, Datenbank, Anmeldung, Frontend) | … Anfragen fremder Seiten (CSRF) | Abk_CSRF |
+| 56 | DSGVO | 3.2.2 Wirtschaftlichkeitsanalyse | … Auftragsverarbeitung nach DSGVO | Abk_DSGVO |
+| 57 | FIN | 3.4.2 Fahrzeugverwaltung | … vereinheitlicht Kennzeichen und FIN | Abk_FIN |
+| 58 | FK | A8 Relationales Datenmodell | … von einem Fremdschlüssel (FK) | Abk_FK |
+| 59 | HTTP | 3.3.1 Technologieauswahl | … es Routing, Formulare und HTTP | Abk_HTTP |
+| 60 | HTTPS | 3.6 Bereitstellung, Übergabe und Benutzerhinweise | … neuen Versionen erhalten; HTTPS | Abk_HTTPS |
+| 61 | HU | 1.2 Ist-Zustand und Projektbegründung | … Inspektion oder Hauptuntersuchung (HU) | Abk_HU |
+| 62 | IT | 1.1 Projektumfeld | … als interner Auftrag in der IT | Abk_IT |
+| 63 | JWT | 3.4.1 Grundgerüst (Container, Datenbank, Anmeldung, Frontend) | … Passwort über JSON Web Tokens (JWT) | Abk_JWT |
+| 64 | PK | A8 Relationales Datenmodell | … (FK) zum Primärschlüssel (PK) | Abk_PK |
+| 65 | REST | 3.3.1 Technologieauswahl | … Daten wichtig ist. Das Django REST | Abk_REST |
+| 66 | SaaS | A5 Wirtschaftlichkeitsrechnung | … Fuhrparksoftware im Mietmodell (SaaS) | Abk_SaaS |
+| 67 | SPA | 3.3.2 Architektur und Bereitstellung | … Die Oberfläche läuft als Single-Page-Application | Abk_SPA |
+| 68 | SQL | 3.3.1 Technologieauswahl | … Schutz gegen Angriffe wie SQL | Abk_SQL |
+| 69 | UK | A8 Relationales Datenmodell | … Tabelle, auf die er verweist; UK | Abk_UK |
+
+- **SPA** steht nur im Bild von Abbildung 1. Der Link führt deshalb zur ausgeschriebenen Form im selben Kapitel.
+- **HTTPS** steht ebenfalls schon in Abbildung 1. Ein Link in ein Bild ist nicht möglich, deshalb zählt die erste Nennung im Text.
+- **TCP** kommt im Dokument nicht mehr vor. Die Zeile aus dem Abkürzungsverzeichnis löschen.
+- Wird eine Textstelle später gelöscht oder neu geschrieben, geht die Textmarke verloren und muss neu gesetzt werden.
 
 ## Zum Schluss
 
