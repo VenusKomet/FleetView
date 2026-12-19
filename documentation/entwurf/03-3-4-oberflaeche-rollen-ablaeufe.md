@@ -85,7 +85,7 @@ Solange ein Werkstattbesuch kein Enddatum hat, gilt das Fahrzeug als „in Werks
 
 ## Text für Anhang A10 (unter die Überschrift „A10 Aktivitätsdiagramm Werkstattbesuch abschließen“)
 
-Das Diagramm zeigt, wie die Fuhrparkleitung einen Werkstattbesuch abschließt (siehe Kapitel 3.3.6). Das Backend prüft zuerst alle Eingaben und ändert erst danach Daten. Die Änderungen im unteren Teil laufen in einer Transaktion: Schlägt ein Schritt fehl, bleibt der Besuch offen, und kein Termin wird erledigt. Hat eine Leistungsart ein Monats- und ein Kilometerintervall, erhält der Folgetermin beides; fällig ist er, sobald das Erste eintritt. Fällt das Enddatum auf einen Monatsende-Tag, wird der Folgetermin auf den letzten Tag des Zielmonats gekürzt (z. B. 31.01. plus ein Monat ergibt 28.02.).
+Das Diagramm zeigt, wie die Fuhrparkleitung einen Werkstattbesuch abschließt (siehe Kapitel 3.3.6). Das Backend prüft zuerst alle Eingaben und ändert erst danach Daten. Die Änderungen im unteren Teil laufen in einer Transaktion: Schlägt ein Schritt fehl, bleibt der Besuch offen, und kein Termin wird erledigt. Hat eine Leistungsart ein Monats- und ein Kilometerintervall, erhält der Folgetermin beides; fällig ist er, sobald das Erste eintritt. Gibt es den Tag im Zielmonat nicht, wird der Folgetermin auf dessen letzten Tag gekürzt (z. B. 31.01. plus ein Monat ergibt 28.02.).
 
 ## Text für Anhang A11 (unter die Überschrift „A11 Zustandsdiagramm Termin“)
 
