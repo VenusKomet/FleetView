@@ -4,7 +4,9 @@ Grundlage: `Projektdokumentation.docx`, Stand 19.12.2026, 18:38 Uhr.
 
 Diese 53 Verweise im Haupttext sind bisher normaler Text und deshalb in der PDF nicht klickbar: 30 auf den Anhang, 22 auf Kapitel und einer auf eine Tabelle. Die Verzeichnisse und die übrigen Verweise auf Tabellen, Abbildungen und Listings sind bereits verlinkt und fehlen hier. Der Wortlaut ändert sich nicht.
 
-Dazu kommen 16 Links vom Abkürzungsverzeichnis zur ersten Nennung im Text.
+**Stand 19.12.2026, 22:22 Uhr:** Nr. 1–53 sind eingetragen und geprüft. Offen ist das Abkürzungsverzeichnis (ab Nr. 54).
+
+Dazu kommen 19 Links vom Abkürzungsverzeichnis zur ersten Nennung im Text.
 
 **Stelle finden:** Text aus der Spalte „Textstelle“ (ohne „…“) mit Strg+F suchen. Jede Textstelle kommt nur einmal vor. Die Tabellen folgen der Reihenfolge im Dokument.
 
@@ -90,7 +92,7 @@ Die Kapitelnummern vergibt Word automatisch. Deshalb passt hier ein Querverweis:
 |---|---|---|---|
 | 53 | 2.2 Terminplanung und Ablaufplan | … folgen fünf Phasen aufeinander (siehe Tabelle 1) | **Tabelle 1: Projektphasen mit geplantem Zeitaufwand** |
 
-## Abkürzungsverzeichnis (16)
+## Abkürzungsverzeichnis (19)
 
 Jedes Kürzel im Verzeichnis führt zur Stelle, an der es im Text zum ersten Mal vorkommt. Zuerst alle Textmarken setzen, dann die Links.
 
@@ -106,7 +108,7 @@ Jedes Kürzel im Verzeichnis führt zur Stelle, an der es im Text zum ersten Mal
 | 57 | FIN | 3.4.2 Fahrzeugverwaltung | … vereinheitlicht Kennzeichen und FIN | Abk_FIN |
 | 58 | FK | A8 Relationales Datenmodell | … von einem Fremdschlüssel (FK) | Abk_FK |
 | 59 | HTTP | 3.3.1 Technologieauswahl | … es Routing, Formulare und HTTP | Abk_HTTP |
-| 60 | HTTPS | 3.6 Bereitstellung, Übergabe und Benutzerhinweise | … neuen Versionen erhalten; HTTPS | Abk_HTTPS |
+| 60 | HTTPS | 3.6 Bereitstellung, Übergabe und Benutzerhinweise | … neuen Versionen erhalten. HTTPS | Abk_HTTPS |
 | 61 | HU | 1.2 Ist-Zustand und Projektbegründung | … Inspektion oder Hauptuntersuchung (HU) | Abk_HU |
 | 62 | IT | 1.1 Projektumfeld | … als interner Auftrag in der IT | Abk_IT |
 | 63 | JWT | 3.4.1 Grundgerüst (Container, Datenbank, Anmeldung, Frontend) | … Passwort über JSON Web Tokens (JWT) | Abk_JWT |
@@ -115,7 +117,18 @@ Jedes Kürzel im Verzeichnis führt zur Stelle, an der es im Text zum ersten Mal
 | 66 | SaaS | A5 Wirtschaftlichkeitsrechnung | … Fuhrparksoftware im Mietmodell (SaaS) | Abk_SaaS |
 | 67 | SPA | 3.3.2 Architektur und Bereitstellung | … Die Oberfläche läuft als Single-Page-Application | Abk_SPA |
 | 68 | SQL | 3.3.1 Technologieauswahl | … Schutz gegen Angriffe wie SQL | Abk_SQL |
-| 69 | UK | A8 Relationales Datenmodell | … Tabelle, auf die er verweist; UK | Abk_UK |
+| 69 | UK | A8 Relationales Datenmodell | … Tabelle, auf die er verweist. UK | Abk_UK |
+| 70 | API | A13 Sequenzdiagramm Buchung anlegen | … nginx und der generierte API | Abk_API |
+| 71 | JSON | 3.3.5 Rollen- und Rechtekonzept | … Daten selbst in der JSON | Abk_JSON |
+| 72 | UVV | A17 Testfälle und Testprotokoll | … 103, UVV | Abk_UVV |
+
+Vor dem Verlinken drei Zeilen im Abkürzungsverzeichnis ergänzen:
+
+| Kürzel | Bedeutung | Einsortieren |
+|---|---|---|
+| API | Application Programming Interface | vor CORS |
+| JSON | JavaScript Object Notation | vor JWT |
+| UVV | Unfallverhütungsvorschriften | nach UK |
 
 - **SPA** steht nur im Bild von Abbildung 1. Der Link führt deshalb zur ausgeschriebenen Form im selben Kapitel.
 - **HTTPS** steht ebenfalls schon in Abbildung 1. Ein Link in ein Bild ist nicht möglich, deshalb zählt die erste Nennung im Text.
