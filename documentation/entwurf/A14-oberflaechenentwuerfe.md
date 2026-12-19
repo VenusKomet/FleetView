@@ -7,7 +7,7 @@
      Kontomenü) sind nicht aufgenommen; Kopfleiste und Seitenleiste sind auf jedem Seitenentwurf zu sehen.
      Seitenbudget Anhang (höchstens 30 Seiten) ist knapp: Wird es eng, „Einstellungen“ weglassen (dann 3 Seiten). -->
 
-Die Entwürfe entstanden in der Entwurfsphase (Arbeitspaket 2.3) als klickbarer HTML-Entwurf mit Beispieldaten und legten Aufbau, Texte und Farben der Seiten fest (siehe Kapitel 3.3.4). Sie zeigen den Stand vor der Implementierung; Abweichungen der fertigen Anwendung sind in Anhang A15 und Kapitel 3.7 beschrieben. Die Beispieldaten (Namen, Kennzeichen, Kosten) sind erfunden.
+Die Entwürfe entstanden in der Entwurfsphase (Arbeitspaket 2.3) als klickbarer HTML-Entwurf mit Beispieldaten und legten Aufbau, Texte und Farben der Seiten fest (siehe Kapitel 3.3.4). Nach der Änderung der Anforderungen (Pflichtenheft 1.1) wurden sie um die neuen Funktionen wie Belegungsplan und Selbstbuchung ergänzt. Abweichungen der fertigen Anwendung sind in Anhang A15 und Kapitel 3.7 beschrieben. Die Beispieldaten (Namen, Kennzeichen, Kosten) sind erfunden.
 
 | Nr. | Datei in `fleetview/docs/design/` | Beschriftung | Seite |
 |---|---|---|---|
