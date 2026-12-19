@@ -3,9 +3,12 @@
 ' Grundlage: fleetview.backend/*/models.py, usage/rules.py, usage/services.py, maintenance/services.py
 ' Stammdatenklassen ohne eigene Logik (Hersteller, Modell, Typ, Werkstatt, Pool, Abteilung) sind weggelassen;
 ' sie stehen im ER-Diagramm (A8). "/" = abgeleitetes Attribut (wird berechnet, nicht gespeichert).
+' Sichtbarkeit: "+" = öffentlich, "-" = privat. Python kennt keine Schlüsselwörter dafür; nach Konvention ist alles ohne
+' führenden Unterstrich öffentlich. Aufzählungswerte haben in UML keine Sichtbarkeit.
 ' Die Module rules und services enthalten Funktionen statt Klassen und sind deshalb als <<Modul>> dargestellt.
 hide circle
 hide empty members
+skinparam classAttributeIconSize 0
 skinparam defaultFontName Arial
 skinparam defaultFontSize 11
 skinparam shadowing false
@@ -20,39 +23,37 @@ skinparam class {
 }
 
 class Employee {
-  email : str
-  employee_number : str
-  first_name : str
-  last_name : str
-  --
-  /role_names : list[str]
-  has_role(*names) : bool
+  +email : str
+  +employee_number : str
+  +first_name : str
+  +last_name : str
+  +/role_names : list[str]
+  +has_role(*names) : bool
 }
 class Role {
-  name : RoleName
+  +name : RoleName
 }
-enum RoleName {
+enum RoleName <<enumeration>> {
   employee
   fleet_manager
   admin
 }
 
 class Vehicle {
-  license_plate : str
-  vin : str
-  year_of_manufacture : int
-  mileage : int
-  decommissioned_at : date [0..1]
-  blocked_reason : str [0..1]
-  --
-  /has_open_visit : bool
-  /has_active_booking : bool
-  /status : VehicleStatus
+  +license_plate : str
+  +vin : str
+  +year_of_manufacture : int
+  +mileage : int
+  +decommissioned_at : date [0..1]
+  +blocked_reason : str [0..1]
+  +/has_open_visit : bool
+  +/has_active_booking : bool
+  +/status : VehicleStatus
 }
 class VehicleQuerySet <<Manager>> {
-  with_status()
+  +with_status()
 }
-enum VehicleStatus {
+enum VehicleStatus <<enumeration>> {
   available
   in_use
   in_shop
@@ -61,62 +62,62 @@ enum VehicleStatus {
 }
 
 class Booking {
-  start_at : datetime
-  end_at : datetime
-  purpose : str
-  mileage_start : int [0..1]
-  mileage_end : int [0..1]
-  status : BookingStatus
-  created_at : datetime
+  +start_at : datetime
+  +end_at : datetime
+  +purpose : str
+  +mileage_start : int [0..1]
+  +mileage_end : int [0..1]
+  +status : BookingStatus
+  +created_at : datetime
 }
-enum BookingStatus {
+enum BookingStatus <<enumeration>> {
   reserved
   active
   completed
   cancelled
 }
 class "usage.rules" as Rules <<Modul>> {
-  may_book(driver, vehicle) : bool
-  check_bookable(vehicle, driver, start_at, end_at)
-  check_pickup(booking, mileage)
-  check_return(booking, mileage)
+  +may_book(driver, vehicle) : bool
+  +check_bookable(vehicle, driver, start_at, end_at)
+  +check_pickup(booking, mileage)
+  +check_return(booking, mileage)
+  -_local(value) : str
 }
 class "usage.services" as UsageServices <<Modul>> {
-  pick_up(booking, mileage)
-  return_booking(booking, mileage)
+  +pick_up(booking, mileage)
+  +return_booking(booking, mileage)
 }
 
 class ServiceType {
-  name : str
-  interval_months : int [0..1]
-  interval_km : int [0..1]
+  +name : str
+  +interval_months : int [0..1]
+  +interval_km : int [0..1]
 }
 class Appointment {
-  due_date : date [0..1]
-  due_mileage : int [0..1]
-  status : AppointmentStatus
+  +due_date : date [0..1]
+  +due_mileage : int [0..1]
+  +status : AppointmentStatus
 }
-enum AppointmentStatus {
+enum AppointmentStatus <<enumeration>> {
   open
   scheduled
   done
 }
 class WorkshopVisit {
-  start_date : date
-  end_date : date [0..1]
-  mileage : int
-  notes : str
-  --
-  /is_open : bool
+  +start_date : date
+  +end_date : date [0..1]
+  +mileage : int
+  +notes : str
+  +/is_open : bool
 }
 class VisitItem {
-  description : str
-  cost : Decimal
+  +description : str
+  +cost : Decimal
 }
 class "maintenance.services" as MaintServices <<Modul>> {
-  complete_visit(visit, end_date, appointments)
-  follow_up_for(appointment, visit_end, visit_mileage)
-  add_months(day, months) : date
+  +complete_visit(visit, end_date, appointments)
+  +follow_up_for(appointment, visit_end, visit_mileage)
+  +add_months(day, months) : date
 }
 
 Rules ..> Booking : prüft

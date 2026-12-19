@@ -109,4 +109,4 @@ Eindeutigkeit, Pflichtspalten, die Bedingungen an Zeiträume und Termine sowie d
 
 ## Text für Anhang A9 (unter die Überschrift „A9 Klassendiagramm“)
 
-Das Diagramm zeigt die Fachklassen des Backends mit ihren Attributen und Methoden (siehe Kapitel 3.3.3). Mit „/“ markierte Attribute werden berechnet und nicht gespeichert, darunter der Fahrzeugstatus. Die Regeln für Buchungen und das Abschließen von Werkstattbesuchen liegen in eigenen Modulen mit Funktionen und sind deshalb als «Modul» dargestellt. Stammdatenklassen ohne eigene Logik, etwa Hersteller und Werkstatt, sind nur im Datenmodell (Anhang A8) enthalten.
+Das Diagramm zeigt die Fachklassen des Backends mit ihren Attributen und Methoden (siehe Kapitel 3.3.3). Das „+“ kennzeichnet öffentliche, das „-“ private Elemente. Mit „/“ markierte Attribute werden berechnet und nicht gespeichert, darunter der Fahrzeugstatus. Die Regeln für Buchungen und das Abschließen von Werkstattbesuchen liegen in eigenen Modulen mit Funktionen und sind deshalb als «Modul» dargestellt. Stammdatenklassen ohne eigene Logik, etwa Hersteller und Werkstatt, sind nur im Datenmodell (Anhang A8) enthalten.

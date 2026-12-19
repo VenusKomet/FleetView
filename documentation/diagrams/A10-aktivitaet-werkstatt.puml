@@ -3,6 +3,7 @@
 ' Grundlage: fleetview.backend/maintenance/serializers.py (CompleteVisitSerializer.validate),
 ' maintenance/services.py (complete_visit, follow_up_for, add_months), maintenance/views.py (complete),
 ' Frontend: features/vehicles/ui/workshop-visit-panel
+' Bedingungen stehen als Guards [ ] an den Kanten, die Entscheidungsknoten bleiben leer.
 skinparam defaultFontName Arial
 skinparam defaultFontSize 11
 skinparam shadowing false
@@ -31,28 +32,31 @@ und Enddatum eintragen;
 :„Besuch abschließen“;
 
 |Backend|
-if (Besuch offen, Enddatum ≥ Start,\nmind. eine Position, nur offene\nTermine dieses Fahrzeugs?) then (nein)
+:Eingaben prüfen: Besuch offen,
+Enddatum ≥ Start, mind. eine Position,
+nur offene Termine dieses Fahrzeugs;
+if () then ([Eingaben\nungültig])
   |Fuhrparkleitung|
   :Meldung am Formularfeld,
   Eingaben korrigieren;
   stop
-else (ja)
+else ([Eingaben gültig])
 endif
 
 |Backend|
 partition "eine Transaktion" {
   :Enddatum speichern
   (Fahrzeug nicht mehr „in Werkstatt“);
-  while (weiterer angehakter Termin?) is (ja)
+  while () is ([weiterer\nangehakter Termin])
     :Termin „erledigt“,
     mit Besuch verknüpfen;
-    if (Intervall bei der\nLeistungsart?) then (ja)
+    if () then ([Leistungsart\n  hat Intervall])
       :Folgetermin „offen“:
       Enddatum + Monate,
       km-Stand + km-Intervall;
-    else (nein)
+    else ([Leistungsart hat\nkein Intervall])
     endif
-  endwhile (nein)
+  endwhile ([kein weiterer\nangehakter Termin])
 }
 
 |Fuhrparkleitung|
