@@ -7,7 +7,7 @@
      mit der Logistik abgesprochen und werden nach Projektende behoben.
      Abnahme am 07.12.2026 mit der Leitung der Logistik. Festgehalten ist nur das Gesamtergebnis: Eine Bestätigung je
      Anforderung sowie Termin und Zuständigkeit für die offenen Punkte sind nicht bekannt und stehen deshalb nicht im
-     Protokoll. Unterschriften fehlen noch. -->
+     Protokoll. Unterschriftenfelder entfallen (Entscheidung vom 20.12.2026). -->
 
 Das Protokoll hält das Ergebnis der Abnahme durch die Logistikabteilung fest (siehe Kapitel 4.1).
 
@@ -53,10 +53,6 @@ Das Protokoll hält das Ergebnis der Abnahme durch die Logistikabteilung fest (s
 
 Zur Übergabe gehören der Quellcode im Git-Repository, die Einrichtungshinweise (Anhang A19) und die Benutzerhinweise (Anhang A20).
 
-| Auftraggeber (Logistik) | Auftragnehmer (IT-Abteilung) |
-|---|---|
-| Datum, Unterschrift: | Datum, Unterschrift: |
-
 ---
 
 ## Für dich in Word zu tun
@@ -65,6 +61,6 @@ Zur Übergabe gehören der Quellcode im Git-Repository, die Einrichtungshinweise
 
 - [x] **Lücken füllen:** Datum und Teilnehmer sind eingetragen. Die Zeile „Zuständig / Termin“ ist entfallen, weil dazu nichts festgehalten ist.
 - [x] **Tabelle A18.2:** Die Spalte mit den Kästchen ist entfallen; die Tabelle zeigt das Prüfergebnis aus A17, das Gesamtergebnis der Abnahme steht darunter.
-- [ ] **Unterschriften:** Feld für eine echte Unterschrift frei lassen und das unterschriebene Protokoll einscannen, oder die Unterschriftenzeile ganz weglassen.
+- [x] **Unterschriften:** Die Unterschriftenzeile ist ganz weggelassen.
 - [x] **Einfügen:** Unter die vorhandene Überschrift „A18 Abnahmeprotokoll“ (Hochformat, nach dem Abschnittsumbruch hinter A17). Gestaltung wie A19: Fließtext **8 pt**, Tabellen „Einfache Tabelle 3“ mit 8 pt, „Ergebnis der Abnahme“ 10 pt fett im Stil „Standard“, nicht als Überschrift. Die Unterschriftentabelle ohne Beschriftung, Zeilenhöhe etwa 1,5 cm.
 - [x] **Beschriftungen:** Bei den drei Tabellen die kursive Zeile „Tabelle A18.n: …“ löschen und über **Verweise › Beschriftung einfügen**, „Tabelle“, **„Über dem ausgewählten Element“**, nur den Text nach dem Doppelpunkt eintragen.

@@ -60,12 +60,12 @@ Die Begründung der Technologieauswahl steht in Kapitel 3.3.1, die Architektur i
 |---|---|---|---|---|
 | /F10/ | Fahrzeug anlegen und bearbeiten | Formular mit Kennzeichen, FIN, Hersteller, Modell (abhängig vom Hersteller), Fahrzeugtyp, Pool, Baujahr und km-Stand. Kennzeichen und FIN sind eindeutig und werden auf ihr Format geprüft; der km-Stand darf nicht sinken. | /LF11/ | 1.0 |
 | /F11/ | Fahrzeugstatus anzeigen | Der Status wird nicht gespeichert, sondern bei jeder Abfrage berechnet. Reihenfolge: außer Dienst > in Werkstatt > in Nutzung > gesperrt > verfügbar. | /LF12/ | 1.0 |
-| /F12/ | Fahrzeug sperren und außer Dienst stellen | Sperrgrund als Freitext; Datum „außer Dienst seit“. Fahrzeuge werden nicht gelöscht, damit die Historie erhalten bleibt. | /LF13/, /LF14/ | 1.0 |
+| /F12/ | Fahrzeug sperren und außer Dienst stellen | Sperrgrund als Freitext, Datum „Außer Dienst ab“. Fahrzeuge werden nicht gelöscht, damit die Historie erhalten bleibt. | /LF13/, /LF14/ | 1.0 |
 | /F20/ | Termin planen | Termin mit Fahrzeug, Leistungsart (z. B. HU, Inspektion, Reparatur) und Fälligkeit nach Datum, km-Stand oder beidem; mindestens eine Angabe ist Pflicht. Es zählt, was zuerst eintritt. | /LF21/ | 1.0 |
 | /F21/ | Terminübersicht | Seite „Wartung & Termine“ mit drei Gruppen: überfällig, fällig in den nächsten 30 Tagen bzw. 2.000 km, später. | /LF22/ | 1.0 |
 | /F22/ | Termine am Fahrzeug | Registerkarte „Termine“ im Fahrzeugdetail, nächster Termin in der Fahrzeugliste. | /LF23/ | 1.0 |
 | /F30/ | Werkstattbesuch erfassen | Besuch mit Werkstatt, Beginn, km-Stand und Notiz; Positionen mit Leistungsart, Beschreibung und Kosten. Solange kein Enddatum gesetzt ist, steht das Fahrzeug auf „In Werkstatt“. | /LF31/ | 1.0 |
-| /F31/ | Werkstatthistorie | Registerkarte „Historie“ im Fahrzeugdetail mit allen Besuchen, Positionen und der Kostensumme. | /LF32/ | 1.0 |
+| /F31/ | Werkstatthistorie | Registerkarte „Werkstatthistorie“ im Fahrzeugdetail mit allen Besuchen, Positionen und der Kostensumme. | /LF32/ | 1.0 |
 | /F32/ | Werkstattbesuch abschließen | Beim Abschließen werden die gewählten Termine als erledigt markiert und mit dem Besuch verknüpft. | /LF33/ | 1.0 |
 | /F33/ | Folgetermin anlegen | Hat die Leistungsart ein Intervall in Monaten oder km, wird der nächste Termin automatisch angelegt. | /LF34/ | 1.0 |
 | /F40/ | Fahrzeug buchen | Buchung mit Fahrzeug, Fahrer, Zeitraum und Zweck. Mitarbeiter buchen nur für sich selbst, die Fuhrparkleitung für jeden. | /LF41/ | **1.1** |

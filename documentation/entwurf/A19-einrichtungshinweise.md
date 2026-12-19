@@ -100,7 +100,7 @@ docker compose exec -T db psql -U fleetview -d fleetview < fleetview-sicherung.s
 docker compose up -d
 ```
 
-`docker compose down` hält die Container an, die Daten bleiben erhalten. **Vorsicht:** `docker compose down -v` löscht zusätzlich das Volume und damit alle Daten; das ist nur vor dem Zurückspielen einer Sicherung gewollt.
+`docker compose down` stoppt und entfernt die Container, die Daten bleiben erhalten. **Vorsicht:** `docker compose down -v` löscht zusätzlich das Volume und damit alle Daten; das ist nur vor dem Zurückspielen einer Sicherung gewollt.
 
 ---
 
