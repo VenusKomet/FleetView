@@ -2,7 +2,9 @@
 
 Grundlage: `Projektdokumentation.docx` vom 20.12.2026, 00:57 Uhr, und die Prüfung der PDF gegen `evaluation_criteria/`.
 
-**Erprobt:** Alle Teile wurden in dieser Reihenfolge an einer Kopie durchgespielt. Nach jedem Teil bleibt es bei 52 Seiten (15 Seiten Text, 30 Seiten Anhang), ohne defekte Verweise. `Projektdokumentation.docx` selbst ist unverändert.
+**Erprobt:** Alle Teile wurden in dieser Reihenfolge an einer Kopie durchgespielt. Nach jedem Teil bleibt es bei 52 Seiten (15 Seiten Text, 30 Seiten Anhang), ohne defekte Verweise. 
+
+**Stand 20.12.2026, 01:38 Uhr:** Teil 1 bis 6 sind in `Projektdokumentation.docx` eingetragen und geprüft, Verzeichnisse und Felder sind aktualisiert. Ausnahme ist der Unterschriftenblock in A18. Er entfällt, wie am 20.12.2026 entschieden (siehe `A18-abnahmeprotokoll.md`). Sicherung: `Projektdokumentation_vor-schritt19-word.docx`. Offen sind die Bestätigung der Ansprechpartner (unter „Vorab prüfen“) und der neue PDF-Export.
 
 **So geht es:**
 
@@ -132,7 +134,7 @@ Damit enthält das Verzeichnis eine Quelle, die keine Internetseite ist, und das
 
 ## Teil 5: Anhang
 
-**A18, Unterschriften:** Ans Ende des letzten Satzes („Zur Übergabe gehören …“) gehen, **Enter** drücken und zwei Zeilen anlegen. Die zweite Spalte beginnt jeweils mit einem Tabstopp bei 8,5 cm.
+**A18, Unterschriften (entfällt, nicht eingetragen):** Ans Ende des letzten Satzes („Zur Übergabe gehören …“) gehen, **Enter** drücken und zwei Zeilen anlegen. Die zweite Spalte beginnt jeweils mit einem Tabstopp bei 8,5 cm.
 
 > ______________________________________ → ______________________________________
 >
