@@ -1,8 +1,10 @@
 # Korrekturen vor der Abgabe – Anleitung für Word
 
-Grundlage: `Projektdokumentation.docx` vom 20.12.2026, 00:16 Uhr, und die Prüfung der PDF gegen `evaluation_criteria/`. Die Word-Datei wurde dafür nicht geändert.
+Grundlage: `Projektdokumentation.docx` vom 20.12.2026, 00:16 Uhr, und die Prüfung der PDF gegen `evaluation_criteria/`.
 
-**Getestet:** Teil 1 bis 3, der HTTPS-Satz und die ersten drei Layoutpunkte wurden an einer Kopie in Word eingetragen. Ergebnis: 15 Seiten Text, 30 Seiten Anhang, keine defekten Querverweise. Nicht getestet sind die übrigen Layoutpunkte. Der Text ist damit voll. Wer einen Satz verlängert, muss anderswo kürzen.
+**Stand 20.12.2026: eingetragen.** Teil 1 bis 4 stehen in `Projektdokumentation.docx`. Der Stand davor liegt in `Projektdokumentation_vor-abgabekorrekturen-word.docx`. Offen sind die HTTPS-Frage und die neue PDF.
+
+**Geprüft:** 15 Seiten Text, 30 Seiten Anhang, zusammen 52 Seiten, keine defekten Querverweise, Verzeichnisse aktualisiert. Der Text ist damit voll. Wer einen Satz verlängert, muss anderswo kürzen.
 
 ## Geklärte Angaben
 
@@ -138,17 +140,18 @@ Schaltflächen und Menüpunkte **fett** wie im übrigen A20.
 
 ## Teil 4: Layout
 
-- [ ] **„1 Zielbestimmung“ steht allein am Ende von S. ii:** Überschrift markieren, **Absatz › Zeilen- und Seitenumbruch › „Nicht vom nächsten Absatz trennen“**. Damit A2 trotzdem auf S. iv endet, den Text unter „8 Abnahme- und Testkriterien“ ersetzen:
+- [x] **„1 Zielbestimmung“ steht allein am Ende von S. ii:** Überschrift markieren, **Absatz › Zeilen- und Seitenumbruch › „Nicht vom nächsten Absatz trennen“**. Damit A2 trotzdem auf S. iv endet, den Text unter „8 Abnahme- und Testkriterien“ ersetzen:
 
   > Geprüft wird manuell im Browser mit Beispieldaten nach den drei Prüfschritten des Zeitplans, Regeln und Rechte zusätzlich an der REST-Schnittstelle. Die Abnahme ist erreicht, wenn alle Musskriterien in der Vorführung bei der Logistik nachgewiesen sind.
 
-- [ ] **Kapitel 3 auf neuer Seite beginnen:** Damit die Überschrift nach den Änderungen sicher auf S. 5 bleibt: Überschrift „3 Durchführung und Auftragsbearbeitung“ markieren, **Absatz › Zeilen- und Seitenumbruch › „Seitenumbruch oberhalb“**.
-- [ ] **Tabelle 15 (A5) bricht über zwei Seiten um:** Überschrift „4 Alternative: Fuhrparksoftware im Mietmodell (SaaS)“, Tabellenbeschriftung und die ganze Tabelle markieren, **Absatz › Zeilen- und Seitenumbruch › „Nicht vom nächsten Absatz trennen“**. Der Abschnitt steht dann vollständig auf S. viii.
-- [ ] **Abbildung 3, 4 und 5:** Beschriftung zentrieren (Strg + E) wie bei den übrigen Abbildungen.
-- [ ] **Einleitungen von A3, A4, A6 und A8:** Schriftgröße 8 pt wie in den übrigen Anhängen.
-- [ ] **Deckblatt:** Titel markieren, **Absatz › Zeilen- und Seitenumbruch › „Keine Silbentrennung“**, damit „zentralen“ nicht getrennt wird.
+- [x] **Kapitel 3 auf neuer Seite beginnen:** Damit die Überschrift nach den Änderungen sicher auf S. 5 bleibt: Überschrift „3 Durchführung und Auftragsbearbeitung“ markieren, **Absatz › Zeilen- und Seitenumbruch › „Seitenumbruch oberhalb“**.
+- [x] **Tabelle 15 (A5) bricht über zwei Seiten um:** Überschrift „4 Alternative: Fuhrparksoftware im Mietmodell (SaaS)“, Tabellenbeschriftung und die ganze Tabelle markieren, **Absatz › Zeilen- und Seitenumbruch › „Nicht vom nächsten Absatz trennen“**. Der Abschnitt steht dann vollständig auf S. viii.
+- [x] **Abbildung 3, 4 und 5:** Beschriftung zentrieren (Strg + E) wie bei den übrigen Abbildungen.
+- [x] **Einleitungen von A3, A4, A6 und A8:** Schriftgröße 8 pt wie in den übrigen Anhängen.
+- [x] **Deckblatt:** Titel markieren, **Absatz › Zeilen- und Seitenumbruch › „Keine Silbentrennung“**, damit „zentralen“ nicht getrennt wird.
+- [x] **A4 auf eigener Seite:** Mit der kleineren Einleitung in A3 rutschte die Überschrift von A4 auf S. v. Sie hat deshalb „Seitenumbruch oberhalb“ und steht wieder auf S. vi.
 
-## Optional: HTTPS in Abbildung 1 und A19
+## Offen: HTTPS in Abbildung 1 und A19
 
 Abbildung 1 zeigt HTTPS direkt bis zum Container. A19 nennt einen vorgeschalteten Webserver, der die Verschlüsselung übernimmt. Erst bei der IT-Abteilung klären, was stimmt. Stimmt A19, genügt in 3.6 diese Änderung (passt noch auf S. 13):
 
@@ -158,8 +161,8 @@ Abbildung 1 zeigt HTTPS direkt bis zum Container. A19 nennt einen vorgeschaltete
 
 ## Zum Schluss
 
-- [ ] Nach „07.12.“ und „02.12.“ suchen. Treffer darf es nur noch bei den Planungsdaten (2.2) und als „statt am …“ in 4.2 geben.
-- [ ] **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“.
-- [ ] Nach „Fehler!“ suchen. Es darf keinen Treffer geben.
-- [ ] Seitenzahl prüfen: Der Text endet auf S. 15, der Anhang auf S. xxx, zusammen 52 Seiten.
+- [x] Nach „07.12.“ und „02.12.“ suchen. Treffer darf es nur noch bei den Planungsdaten (2.2) und als „statt am …“ in 4.2 geben.
+- [x] **Strg + A**, dann **F9**, bei Rückfrage „Gesamtes Verzeichnis aktualisieren“.
+- [x] Nach „Fehler!“ suchen. Es darf keinen Treffer geben.
+- [x] Seitenzahl prüfen: Der Text endet auf S. 15, der Anhang auf S. xxx, zusammen 52 Seiten.
 - [ ] PDF neu erzeugen und die Größe prüfen (höchstens 5 MB).
