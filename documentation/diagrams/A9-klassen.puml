@@ -28,7 +28,7 @@ class Employee {
   +first_name : str
   +last_name : str
   +/role_names : list[str]
-  +has_role(*names) : bool
+  +has_role(names : str [0..*]) : bool
 }
 class Role {
   +name : RoleName
@@ -51,7 +51,7 @@ class Vehicle {
   +/status : VehicleStatus
 }
 class VehicleQuerySet <<Manager>> {
-  +with_status()
+  +with_status() : VehicleQuerySet
 }
 enum VehicleStatus <<enumeration>> {
   available
@@ -77,15 +77,15 @@ enum BookingStatus <<enumeration>> {
   cancelled
 }
 class "usage.rules" as Rules <<Modul>> {
-  +may_book(driver, vehicle) : bool
-  +check_bookable(vehicle, driver, start_at, end_at)
-  +check_pickup(booking, mileage)
-  +check_return(booking, mileage)
-  -_local(value) : str
+  +may_book(driver : Employee, vehicle : Vehicle) : bool
+  +check_bookable(vehicle : Vehicle, driver : Employee, start_at : datetime, end_at : datetime, exclude_id : int [0..1] = None) : None
+  +check_pickup(booking : Booking, mileage : int) : None
+  +check_return(booking : Booking, mileage : int) : None
+  -_local(value : datetime) : str
 }
 class "usage.services" as UsageServices <<Modul>> {
-  +pick_up(booking, mileage)
-  +return_booking(booking, mileage)
+  +pick_up(booking : Booking, mileage : int) : Booking
+  +return_booking(booking : Booking, mileage : int) : Booking
 }
 
 class ServiceType {
@@ -115,9 +115,9 @@ class VisitItem {
   +cost : Decimal
 }
 class "maintenance.services" as MaintServices <<Modul>> {
-  +complete_visit(visit, end_date, appointments)
-  +follow_up_for(appointment, visit_end, visit_mileage)
-  +add_months(day, months) : date
+  +complete_visit(visit : WorkshopVisit, end_date : date, appointments : list[Appointment]) : list[Appointment]
+  +follow_up_for(appointment : Appointment, visit_end : date, visit_mileage : int) : Appointment [0..1]
+  +add_months(day : date, months : int) : date
 }
 
 Rules ..> Booking : prüft
